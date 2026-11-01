@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TemplateData } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
 import {
   MapPin,
   Clock,
@@ -526,21 +526,21 @@ export default function MayuraPalaceTemplate({
             </p>
 
             {/* Bride Name */}
-            <h1 className="font-cinzel text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[0.1em] text-[#0b2135] uppercase leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(bride)} font-bold text-[#0b2135] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
             {/* Weds Divider */}
             <div className="flex items-center justify-center gap-3 my-1.5 w-full">
               <div className="h-[1.5px] w-12 bg-gradient-to-r from-transparent via-[#2563eb] to-transparent" />
-              <span className="font-great-vibes text-3xl sm:text-4xl text-[#1e40af] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+              <span className="font-great-vibes text-3xl sm:text-4xl text-[#1e40af] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
                 weds
               </span>
               <div className="h-[1.5px] w-12 bg-gradient-to-l from-transparent via-[#2563eb] to-transparent" />
             </div>
 
             {/* Groom Name */}
-            <h1 className="font-cinzel text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[0.1em] text-[#0b2135] uppercase leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(groom)} font-bold text-[#0b2135] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
 
@@ -1145,7 +1145,7 @@ export default function MayuraPalaceTemplate({
             <span className="font-cinzel text-xs sm:text-sm tracking-[0.26em] text-[#eed57c] block mb-1 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               LOVE • TRADITION • ETERNITY
             </span>
-            <h4 className="font-great-vibes text-4xl sm:text-5xl text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] tracking-wide leading-tight">
+            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 

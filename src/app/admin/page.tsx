@@ -16,7 +16,7 @@ export default async function AdminDashboard() {
   const recordedRevenue = payments.reduce((acc: number, p: any) => acc + (Number(p.amount_inr || p.amount) || 0), 0);
   const totalRevenue = recordedRevenue > 0 ? recordedRevenue : invitations.reduce((acc: number, inv: any) => {
     const template = TEMPLATES.find((t) => t.slug === inv.template_slug);
-    const price = template ? template.price : 999;
+    const price = template ? template.price : 799;
     return acc + price;
   }, 0);
 

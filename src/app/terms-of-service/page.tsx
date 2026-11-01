@@ -92,8 +92,8 @@ export default function TermsOfServicePage() {
             </h2>
             <p>Varnam offers the following one-time license options:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-zinc-800">
-              <li><strong>Classic Template License:</strong> ₹999 per invitation website.</li>
-              <li><strong>Premium 3D Template License:</strong> ₹1,199 per invitation website.</li>
+              <li><strong>Classic Template License:</strong> ₹799 per invitation website.</li>
+              <li><strong>Premium 3D Template License:</strong> ₹999 per invitation website.</li>
             </ul>
             <p>
               These prices are inclusive of applicable taxes, subject to confirmation of tax obligations and checkout configuration.

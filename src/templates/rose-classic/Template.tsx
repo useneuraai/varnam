@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TemplateData } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
 import {
   MapPin,
   Calendar,
@@ -565,7 +565,7 @@ export default function RoseClassicTemplate({
             </p>
 
             {/* Bride Name - Rich Imperial Rosewood Burgundy for Royal Contrast on Cream Canvas */}
-            <h1 className="font-cinzel text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[0.1em] text-[#3d121c] uppercase leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] text-center px-2">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(bride)} font-bold text-[#3d121c] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
@@ -579,7 +579,7 @@ export default function RoseClassicTemplate({
             </div>
 
             {/* Groom Name - Rich Imperial Rosewood Burgundy for Royal Contrast on Cream Canvas */}
-            <h1 className="font-cinzel text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[0.1em] text-[#3d121c] uppercase leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] text-center px-2">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(groom)} font-bold text-[#3d121c] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
 
@@ -1231,7 +1231,7 @@ export default function RoseClassicTemplate({
             <span className="font-cinzel text-xs sm:text-[13px] tracking-[0.26em] text-[#eed57c] block mb-0.5 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               LOVE • TRADITION • ETERNITY
             </span>
-            <h4 className="font-great-vibes text-3xl sm:text-4xl text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] tracking-wide leading-tight">
+            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 

@@ -376,7 +376,7 @@ export default function LandingClient() {
             </p>
 
             <div className="inline-flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#916710] bg-[#fff9f2] px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full sm:rounded-xl border border-[#eed57c]/35 mb-6 sm:mb-8 shadow-xs max-w-full">
-              <span>Customize for free • Plans from ₹999</span>
+              <span>Customize for free • Plans from ₹799</span>
             </div>
 
             <div className="flex items-center justify-center w-full sm:w-auto px-4 sm:px-0">
@@ -746,7 +746,7 @@ export default function LandingClient() {
                 </p>
 
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className="text-4xl sm:text-5xl font-extrabold font-serif text-zinc-900">₹999</span>
+                  <span className="text-4xl sm:text-5xl font-extrabold font-serif text-zinc-900">₹799</span>
                   <span className="text-xs text-zinc-500 font-medium">/ one-time event</span>
                 </div>
 
@@ -774,7 +774,7 @@ export default function LandingClient() {
                   href="/templates"
                   className="w-full py-3.5 sm:py-4 bg-zinc-100 hover:bg-zinc-200 active:scale-[0.98] text-zinc-900 font-bold text-xs tracking-widest uppercase transition-all duration-200 flex items-center justify-center gap-2 rounded-xl min-h-[48px]"
                 >
-                  SELECT CLASSIC (₹999)
+                  SELECT CLASSIC (₹799)
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -800,7 +800,7 @@ export default function LandingClient() {
                 </p>
 
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className="text-4xl sm:text-5xl font-extrabold font-serif text-[#916710]">₹1,199</span>
+                  <span className="text-4xl sm:text-5xl font-extrabold font-serif text-[#916710]">₹999</span>
                   <span className="text-xs text-zinc-500 font-medium">/ one-time event</span>
                 </div>
 
@@ -828,7 +828,7 @@ export default function LandingClient() {
                   href="/templates"
                   className="w-full py-3.5 sm:py-4 bg-zinc-950 hover:bg-zinc-900 active:scale-[0.98] text-white font-extrabold text-xs tracking-widest uppercase transition-all duration-200 border border-[#eed57c] flex items-center justify-center gap-2 group shadow-sm min-h-[48px] rounded-xl"
                 >
-                  SELECT PREMIUM (₹1,199)
+                  SELECT PREMIUM (₹999)
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#eed57c]" />
                 </Link>
               </div>

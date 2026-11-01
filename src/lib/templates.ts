@@ -123,7 +123,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/rose-classic/hero.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -170,7 +170,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/red-classic/hero_ganesha_arch.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -217,7 +217,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/mayura-classic/hero_peacock_arch.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -264,7 +264,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/mayura-palace/hero_peacock_arch.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -311,7 +311,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/kamalam-kalyanam/hero_lotus_arch.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -358,7 +358,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/tamil-classic/swan_lotus_arch_bg.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -405,7 +405,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/tamil-classic/marigold_arch_bg.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -452,7 +452,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Classic",
     religion: "",
     language: "",
-    price: 999,
+    price: 799,
     thumbnailUrl: "/images/tamil-classic/gold_veena_arch_bg.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -499,7 +499,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Premium",
     religion: "",
     language: "",
-    price: 1199,
+    price: 999,
     thumbnailUrl: "/images/kovil/kovil_temple_entrance.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -546,7 +546,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Premium",
     religion: "",
     language: "",
-    price: 1199,
+    price: 999,
     thumbnailUrl: "/images/kalyana-mandapam/mandapam_hall_hero.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -593,7 +593,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     category: "Premium",
     religion: "",
     language: "",
-    price: 1199,
+    price: 999,
     thumbnailUrl: "/images/konaseema/konaseema_door_hero.jpg",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
@@ -745,3 +745,76 @@ export const getEmptyTemplateData = (slug: string): TemplateData => {
     wedding_events: "",
   };
 };
+
+/**
+ * Dynamic font sizing for Bride & Groom names.
+ * Automatically scales down font size and tightens letter tracking when the name is long,
+ * preventing awkward multi-line wraps or header overflow across all viewports.
+ */
+export function getNameFontSizeClass(
+  name?: string,
+  variant: "standard" | "grand" = "standard"
+): string {
+  if (!name) {
+    return variant === "grand"
+      ? "text-4xl sm:text-5xl md:text-6xl tracking-[0.14em] leading-tight"
+      : "text-3xl sm:text-4xl md:text-[42px] tracking-[0.1em] leading-tight";
+  }
+
+  const trimmed = name.trim();
+  const len = trimmed.length;
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  const maxWord = words.length > 0 ? Math.max(...words.map((w) => w.length)) : 0;
+
+  if (variant === "grand") {
+    if (len > 23 || maxWord > 14) {
+      return "text-lg sm:text-xl md:text-2xl tracking-[0.02em] leading-tight";
+    }
+    if (len > 17 || maxWord > 12) {
+      return "text-xl sm:text-2xl md:text-3xl tracking-[0.04em] leading-tight";
+    }
+    if (len > 12 || maxWord > 9) {
+      return "text-2xl sm:text-3xl md:text-4xl tracking-[0.07em] leading-tight";
+    }
+    if (len > 8 || maxWord > 7) {
+      return "text-3xl sm:text-4xl md:text-5xl tracking-[0.11em] leading-tight";
+    }
+    return "text-4xl sm:text-5xl md:text-6xl tracking-[0.14em] leading-tight";
+  }
+
+  // Standard variant (default across templates)
+  if (len > 23 || maxWord > 14) {
+    return "text-base sm:text-lg md:text-xl tracking-[0.01em] leading-tight";
+  }
+  if (len > 17 || maxWord > 12) {
+    return "text-lg sm:text-xl md:text-2xl tracking-[0.03em] leading-tight";
+  }
+  if (len > 12 || maxWord > 9) {
+    return "text-xl sm:text-2xl md:text-[28px] tracking-[0.05em] leading-tight";
+  }
+  if (len > 8 || maxWord > 7) {
+    return "text-2xl sm:text-3xl md:text-[36px] tracking-[0.08em] leading-tight";
+  }
+  return "text-3xl sm:text-4xl md:text-[42px] tracking-[0.1em] leading-tight";
+}
+
+/**
+ * Dynamic font sizing for Footer couple closing statement ("Bride & Groom").
+ */
+export function getCoupleFooterFontSizeClass(
+  bride?: string,
+  groom?: string
+): string {
+  const combined = ((bride || "").trim() + " & " + (groom || "").trim()).length;
+  if (combined > 34) {
+    return "text-2xl sm:text-3xl tracking-normal leading-tight";
+  }
+  if (combined > 24) {
+    return "text-3xl sm:text-4xl tracking-normal leading-tight";
+  }
+  if (combined > 16) {
+    return "text-4xl sm:text-5xl tracking-wide leading-tight";
+  }
+  return "text-4xl sm:text-5xl md:text-6xl tracking-wide leading-tight";
+}
+

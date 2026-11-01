@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { TemplateData } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
 import {
   MapPin,
   Calendar,
@@ -468,7 +468,7 @@ export default function KovilThirumanamTemplate({
             </p>
 
             {/* Bride Name */}
-            <h1 className="font-cinzel text-4xl sm:text-5xl font-bold tracking-[0.18em] text-[#fff9e6] uppercase leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)]">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(bride, "grand")} font-bold text-[#fff9e6] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
@@ -482,7 +482,7 @@ export default function KovilThirumanamTemplate({
             </div>
 
             {/* Groom Name */}
-            <h1 className="font-cinzel text-4xl sm:text-5xl font-bold tracking-[0.18em] text-[#fff9e6] uppercase leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)]">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(groom, "grand")} font-bold text-[#fff9e6] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
 
@@ -1071,7 +1071,7 @@ export default function KovilThirumanamTemplate({
             <span className="font-serif italic text-sm text-[#eed57c] block mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               With love,
             </span>
-            <h4 className="font-great-vibes text-5xl sm:text-6xl text-[#fff9e6] drop-shadow-[0_4px_16px_rgba(0,0,0,1)] tracking-wide leading-tight">
+            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_4px_16px_rgba(0,0,0,1)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 

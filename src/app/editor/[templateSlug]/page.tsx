@@ -1293,29 +1293,51 @@ function EditorPageContent() {
                     </div>
                     <div className="space-y-4">
                       <div>
-                        <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
-                          Bride Name <span className="text-red-500">*</span>
-                        </label>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block">
+                            Bride Name <span className="text-red-500">*</span>
+                          </label>
+                          {(formData?.bride_name || "").trim().length > 12 && (
+                            <span className="font-montserrat text-[9px] text-[#b3811b] font-semibold bg-[#fef9ee] border border-[#eed57c]/50 px-1.5 py-0.5 rounded-md">
+                              Auto-scaled font
+                            </span>
+                          )}
+                        </div>
                         <input
                           type="text"
                           required
                           value={formData?.bride_name || ""}
                           onChange={(e) => handleInputChange("bride_name", e.target.value)}
                           placeholder={templateDefaults.bride_name || "e.g. Ananya"}
-                          className="w-full bg-white border border-neutral-200 text-neutral-800 px-4 py-2.5 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400"
+                          className={`w-full bg-white border border-neutral-200 text-neutral-800 px-4 py-2.5 rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400 transition-all ${
+                            (formData?.bride_name || "").length > 20
+                              ? "text-[11px]"
+                              : "text-xs"
+                          }`}
                         />
                       </div>
                       <div>
-                        <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
-                          Groom Name <span className="text-red-500">*</span>
-                        </label>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block">
+                            Groom Name <span className="text-red-500">*</span>
+                          </label>
+                          {(formData?.groom_name || "").trim().length > 12 && (
+                            <span className="font-montserrat text-[9px] text-[#b3811b] font-semibold bg-[#fef9ee] border border-[#eed57c]/50 px-1.5 py-0.5 rounded-md">
+                              Auto-scaled font
+                            </span>
+                          )}
+                        </div>
                         <input
                           type="text"
                           required
                           value={formData?.groom_name || ""}
                           onChange={(e) => handleInputChange("groom_name", e.target.value)}
                           placeholder={templateDefaults.groom_name || "e.g. Siddharth"}
-                          className="w-full bg-white border border-neutral-200 text-neutral-800 px-4 py-2.5 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400"
+                          className={`w-full bg-white border border-neutral-200 text-neutral-800 px-4 py-2.5 rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400 transition-all ${
+                            (formData?.groom_name || "").length > 20
+                              ? "text-[11px]"
+                              : "text-xs"
+                          }`}
                         />
                       </div>
                     </div>
@@ -1793,9 +1815,9 @@ function EditorPageContent() {
                     </div>
 
                     <div className="space-y-1.5 text-xs">
-                      <div className="flex justify-between">
-                        <span className="text-neutral-500 font-medium">Couple:</span>
-                        <span className="font-bold text-neutral-800">
+                      <div className="flex justify-between items-baseline gap-2">
+                        <span className="text-neutral-500 font-medium shrink-0">Couple:</span>
+                        <span className="font-bold text-neutral-800 text-right truncate">
                           {formData?.bride_name || templateDefaults.bride_name} & {formData?.groom_name || templateDefaults.groom_name}
                         </span>
                       </div>

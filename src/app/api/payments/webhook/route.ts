@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
       const paymentEntity = event.payload?.payment?.entity;
       const providerOrderId = paymentEntity?.order_id;
       const providerPaymentId = paymentEntity?.id;
-      const amountInr = paymentEntity?.amount ? paymentEntity.amount / 100 : 999;
+      const amountInr = paymentEntity?.amount ? paymentEntity.amount / 100 : 799;
 
       if (providerPaymentId) {
         // Idempotency check via payments table

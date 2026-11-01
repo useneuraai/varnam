@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cinzel, Playfair_Display, Inter, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
@@ -143,7 +144,7 @@ const webAppSchema = {
   description: "Craft ultra-premium, interactive, and cinematic digital wedding invitations. Exquisite storytelling for your special day, inspired by luxury brands.",
   offers: {
     "@type": "Offer",
-    price: "999.00",
+    price: "799.00",
     priceCurrency: "INR",
     availability: "https://schema.org/InStock",
     category: "Signature Event License"
@@ -269,6 +270,7 @@ export default function RootLayout({
         <SmoothScroll>
           {children}
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );

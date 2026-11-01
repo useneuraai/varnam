@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { TemplateData } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
 import {
   MapPin,
   Calendar,
@@ -362,7 +362,7 @@ export default function KalyanaMandapamTemplate({
             </p>
 
             {/* Bride Name */}
-            <h1 className="font-cinzel text-4xl sm:text-5xl md:text-6xl font-bold tracking-[0.14em] text-[#220d03] uppercase leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(bride, "grand")} font-bold text-[#220d03] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
@@ -376,7 +376,7 @@ export default function KalyanaMandapamTemplate({
             </div>
 
             {/* Groom Name */}
-            <h1 className="font-cinzel text-4xl sm:text-5xl md:text-6xl font-bold tracking-[0.14em] text-[#220d03] uppercase leading-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]">
+            <h1 className={`font-cinzel ${getNameFontSizeClass(groom, "grand")} font-bold text-[#220d03] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
           </div>
@@ -964,7 +964,7 @@ export default function KalyanaMandapamTemplate({
             <span className="font-cinzel text-xs sm:text-sm tracking-[0.25em] text-[#eed57c] block mb-1 uppercase font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]">
               LOVE • TRADITION • ETERNITY
             </span>
-            <h4 className="font-great-vibes text-5xl sm:text-6xl text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)] tracking-wide leading-tight">
+            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 

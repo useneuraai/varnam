@@ -9,7 +9,7 @@ import { TEMPLATES } from "@/lib/templates";
 import LiveTemplatePreview from "@/components/LiveTemplatePreview";
 import { supabase } from "@/lib/supabase";
 
-const CATEGORIES = ["All", "Classic (₹999)", "Premium (₹1,199)"];
+const CATEGORIES = ["All", "Classic (₹799)", "Premium (₹999)"];
 
 export default function GalleryClient() {
   const router = useRouter();
@@ -45,8 +45,8 @@ export default function GalleryClient() {
   const filteredTemplates = TEMPLATES.filter((tpl) => {
     const matchesCategory =
       selectedCategory === "All" ||
-      (selectedCategory.includes("Classic") && tpl.price === 999) ||
-      (selectedCategory.includes("Premium") && tpl.price === 1199);
+      (selectedCategory.includes("Classic") && (tpl.category === "Classic" || tpl.price === 799)) ||
+      (selectedCategory.includes("Premium") && (tpl.category === "Premium" || tpl.price === 999));
 
     const matchesSearch =
       tpl.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -201,7 +201,7 @@ export default function GalleryClient() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
                       
                       <span className="absolute top-4 right-4 bg-zinc-950/85 backdrop-blur-md text-[#eed57c] text-[10px] tracking-widest uppercase px-3 py-1 font-bold rounded-lg shadow-sm pointer-events-none">
-                        {tpl.price === 1199 ? "PREMIUM" : "CLASSIC"}
+                        {tpl.category === "Premium" || tpl.price === 999 ? "PREMIUM" : "CLASSIC"}
                       </span>
                     </div>
 
@@ -217,7 +217,7 @@ export default function GalleryClient() {
                       <div className="flex flex-col gap-4 border-t border-zinc-100 pt-4 mt-auto">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] text-zinc-400 uppercase tracking-widest font-extrabold">
-                            {tpl.price === 1199 ? "Premium License" : "Classic License"}
+                            {tpl.category === "Premium" || tpl.price === 999 ? "Premium License" : "Classic License"}
                           </span>
                           <span className="text-lg text-zinc-950 font-extrabold font-serif">₹{tpl.price}</span>
                         </div>

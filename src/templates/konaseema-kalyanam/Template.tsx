@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion } from "framer-motion";
-import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass, getVenueMapUrls, getTemplateTimelineEvents } from "@/lib/templates";
 import {
   MapPin,
   Calendar,
@@ -324,16 +324,11 @@ export default function KonaseemaKalyanamTemplate({
   const [rsvpSaved, setRsvpSaved] = useState(false);
 
   // Google Maps navigation link
-  const venueLocation =
-    data.gmap_coordinates ||
-    data.wedding_venue ||
-    "Godavari Riverfront Heritage Mandapam, Andhra Pradesh";
-  const gmapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    venueLocation
-  )}`;
-  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-    venueLocation
-  )}&t=m&z=15&output=embed&iwloc=near`;
+  const { searchUrl: gmapSearchUrl, embedUrl: mapEmbedUrl } = getVenueMapUrls(
+    data.gmap_coordinates,
+    data.wedding_venue,
+    "Godavari Riverfront Heritage Mandapam, Andhra Pradesh"
+  );
 
   return (
     <div
@@ -601,41 +596,7 @@ export default function KonaseemaKalyanamTemplate({
           <RoyalWeddingTimeline
             eyebrow="AUSPICIOUS TIMINGS"
             title="Wedding Program"
-            events={[
-              {
-                id: 1,
-                sequence: 1,
-                time: "06:30 AM",
-                name: "Mangala Snanam",
-                venue: data.wedding_venue || "Godavari Heritage Mandapam",
-                description: "Auspicious sacred bath & dawn prayers",
-              },
-              {
-                id: 2,
-                sequence: 2,
-                time: "07:30 AM",
-                name: "Pelli Veduka",
-                venue: data.wedding_venue || "Godavari Heritage Mandapam",
-                description: "Traditional Telugu pre-wedding festivities",
-              },
-              {
-                id: 3,
-                sequence: 3,
-                time: `${weddingDateInfo.day} ${weddingDateInfo.month} · ${weddingDateInfo.time}`,
-                name: "Kalyana Muhurtham",
-                venue: data.wedding_venue || "Godavari Heritage Mandapam",
-                description: "Jeelakarra Bellam & Mangalyadharana",
-                isMuhurtham: true,
-              },
-              {
-                id: 4,
-                sequence: 4,
-                time: "12:30 PM",
-                name: "Talambralu & Vindu",
-                venue: (data as any).reception_venue || data.wedding_venue || "Godavari Heritage Mandapam",
-                description: "Sacred rice ceremony & grand celebratory feast",
-              },
-            ]}
+            events={getTemplateTimelineEvents(data, data.wedding_venue || "Godavari Riverfront Heritage Mandapam")}
           />
         </section>
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass, getVenueMapUrls, getTemplateTimelineEvents } from "@/lib/templates";
 import {
   MapPin,
   Clock,
@@ -431,14 +431,11 @@ export default function MayuraPalaceTemplate({
   const [guestCount, setGuestCount] = useState("2");
   const [rsvpSaved, setRsvpSaved] = useState(false);
 
-  const venueLocation =
-    data.gmap_coordinates || data.wedding_venue || "The Leela Palace Courtyard, MRC Nagar, Chennai - 600028";
-  const gmapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    venueLocation
-  )}`;
-  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-    venueLocation
-  )}&t=m&z=15&output=embed&iwloc=near`;
+  const { searchUrl: gmapSearchUrl, embedUrl: mapEmbedUrl } = getVenueMapUrls(
+    data.gmap_coordinates,
+    data.wedding_venue,
+    "The Leela Palace Courtyard, MRC Nagar, Chennai - 600028"
+  );
 
   return (
     <div
@@ -731,33 +728,7 @@ export default function MayuraPalaceTemplate({
           <RoyalWeddingTimeline
             eyebrow="AUSPICIOUS TIMINGS"
             title="Wedding Program"
-            events={[
-              {
-                id: 1,
-                sequence: 1,
-                time: "07:00 AM",
-                name: "Mangala Snanam",
-                venue: venueName,
-                description: "Auspicious sacred dawn prayers & ceremonial bath",
-              },
-              {
-                id: 2,
-                sequence: 2,
-                time: weddingDateInfo.time || "08:42 AM",
-                name: "Sacred Muhurtham",
-                venue: venueName,
-                description: "Mangalya Dharanam & Saptapadi",
-                isMuhurtham: true,
-              },
-              {
-                id: 3,
-                sequence: 3,
-                time: "12:30 PM & 06:30 PM",
-                name: "Virundhu & Reception",
-                venue: data.reception_venue || "The Leela Palace Banquet Hall",
-                description: "Traditional royal feast & grand celebrations",
-              },
-            ]}
+            events={getTemplateTimelineEvents(data, venueName)}
           />
         </section>
 

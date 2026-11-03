@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass, getVenueMapUrls, getTemplateTimelineEvents } from "@/lib/templates";
 import {
   MapPin,
   Calendar,
@@ -465,16 +465,11 @@ export default function RoseClassicTemplate({
   const [rsvpSaved, setRsvpSaved] = useState(false);
 
   // Google Maps
-  const venueLocation =
-    data.gmap_coordinates ||
-    data.wedding_venue ||
-    "The Leela Palace Courtyard, MRC Nagar, Chennai - 600028";
-  const gmapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    venueLocation
-  )}`;
-  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-    venueLocation
-  )}&t=m&z=15&output=embed&iwloc=near`;
+  const { searchUrl: gmapSearchUrl, embedUrl: mapEmbedUrl } = getVenueMapUrls(
+    data.gmap_coordinates,
+    data.wedding_venue,
+    "The Leela Palace Courtyard, MRC Nagar, Chennai - 600028"
+  );
 
   return (
     <div
@@ -783,59 +778,11 @@ export default function RoseClassicTemplate({
         >
           <SectionVignette />
 
-          {(() => {
-            const customEvents = parseTimelineEvents(data.wedding_events);
-
-            const weddingDateStr = `${weddingDateInfo.weekday}, ${weddingDateInfo.day} ${weddingDateInfo.month} ${weddingDateInfo.year}`;
-            const receptionDateObj = data.reception_date ? parseDate(data.reception_date) : null;
-            const receptionDateStr = receptionDateObj
-              ? `${receptionDateObj.weekday}, ${receptionDateObj.day} ${receptionDateObj.month} ${receptionDateObj.year}`
-              : weddingDateStr;
-            const receptionTimeStr = receptionDateObj?.time || "06:30 PM Onwards";
-            const receptionVenueStr = data.reception_venue || venueName;
-
-            const defaultPrograms = [
-              {
-                id: "p-wedding",
-                title: "Sacred Wedding",
-                subtitle: "Mangalya Dharanam & Saptapadi",
-                time: weddingDateInfo.time || "08:42 AM",
-                date: weddingDateStr,
-                venue: venueName,
-              },
-              {
-                id: "p-reception",
-                title: "Virundhu & Reception",
-                subtitle: "Traditional Feast & Celebrations",
-                time: receptionTimeStr,
-                date: receptionDateStr,
-                venue: receptionVenueStr,
-              },
-            ];
-
-            const rawList = customEvents.length > 0 ? customEvents : defaultPrograms;
-            const timelineEvents = rawList.map((prog, idx) => ({
-              id: prog.id || idx,
-              sequence: idx + 1,
-              time: prog.time || "Auspicious Time",
-              name: prog.title,
-              venue: prog.venue || venueName,
-              description: prog.subtitle,
-              isMuhurtham:
-                idx === 0 ||
-                prog.title?.toLowerCase().includes("muhurtham") ||
-                prog.title?.toLowerCase().includes("kalyanam") ||
-                prog.title?.toLowerCase().includes("wedding"),
-            }));
-
-            return (
-              <RoyalWeddingTimeline
-                eyebrow="AUSPICIOUS TIMINGS"
-                title="Wedding Program"
-                events={timelineEvents}
-              />
-            );
-          })()}
+          <RoyalWeddingTimeline
+            eyebrow="AUSPICIOUS TIMINGS"
+            title="Wedding Program"
+            events={getTemplateTimelineEvents(data, venueName)}
+          />
         </section>
 
         {/* ===================================================================== */}

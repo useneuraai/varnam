@@ -38,34 +38,232 @@ export interface TimelineEvent {
   subtitle?: string;
   date: string;
   time: string;
+  venue?: string;
+}
+
+export interface FormattedTimelineItem {
+  id: string | number;
+  sequence: number;
+  time: string;
+  name: string;
   venue: string;
+  description?: string;
+  isMuhurtham?: boolean;
 }
 
 export function parseTimelineEvents(raw?: string | any[]): TimelineEvent[] {
   if (!raw) return [];
-  if (Array.isArray(raw)) return raw;
-  try {
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-  } catch {}
-  
-  if (typeof raw === "string") {
-    const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
-    if (lines.length > 0) {
-      return lines.map((l, i) => {
-        const parts = l.split("|").map((p) => p.trim());
-        return {
-          id: `evt-${i + 1}`,
-          title: parts[0] || `Program ${i + 1}`,
-          subtitle: "",
-          date: parts[1] || "",
-          time: "",
-          venue: parts[2] || "",
-        };
-      });
+  let list: any[] = [];
+  if (Array.isArray(raw)) {
+    list = raw;
+  } else {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) list = parsed;
+    } catch {}
+    if (list.length === 0 && typeof raw === "string") {
+      const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (lines.length > 0) {
+        list = lines.map((l, i) => {
+          const parts = l.split("|").map((p) => p.trim());
+          return {
+            id: `evt-${i + 1}`,
+            title: parts[0] || `Program ${i + 1}`,
+            subtitle: "",
+            date: parts[1] || "",
+            time: parts[2] || "",
+            venue: parts[3] || "",
+          };
+        });
+      }
     }
   }
-  return [];
+
+  return list
+    .filter((item) => {
+      const t = String(item.title || item.name || "").toLowerCase();
+      return !t.includes("snanam");
+    })
+    .map((item, idx) => {
+      let title = String(item.title || item.name || `Program ${idx + 1}`).trim();
+      if (title.toLowerCase() === "sacred wedding ceremony") title = "Wedding";
+      if (title.toLowerCase() === "grand reception & feast") title = "Reception";
+      return {
+        id: String(item.id || `evt-${idx + 1}`),
+        title,
+        subtitle: item.subtitle || item.description || "",
+        date: item.date || "",
+        time: item.time || "",
+        venue: item.venue || "",
+      };
+    });
+}
+
+/**
+ * Builds formatted timeline events for RoyalWeddingTimeline across all templates.
+ * If user customized programs in wedding_events, displays those programs.
+ * Otherwise, cleanly defaults to "Wedding" and "Reception" without any Mangala Snanam.
+ */
+export function getTemplateTimelineEvents(
+  data: TemplateData,
+  venueFallback: string = "The Leela Palace Courtyard"
+): FormattedTimelineItem[] {
+  const customEvents = parseTimelineEvents(data.wedding_events);
+
+  if (customEvents.length > 0) {
+    return customEvents.map((prog, idx) => {
+      const name = prog.title || (prog as any).name || `Program ${idx + 1}`;
+      
+      const displayDate = formatDisplayDate(prog.date);
+      const displayTime = formatDisplayTime(prog.time);
+      const timeParts = [displayDate, displayTime].filter(Boolean);
+      const timeStr = timeParts.length > 0 ? timeParts.join(" · ") : (prog.time || "Auspicious Time");
+
+      const venueStr = prog.venue?.trim() || data.wedding_venue?.trim() || venueFallback;
+      const isMuhurtham =
+        idx === 0 ||
+        name.toLowerCase().includes("wedding") ||
+        name.toLowerCase().includes("muhurtham") ||
+        name.toLowerCase().includes("kalyanam");
+
+      return {
+        id: prog.id || `evt-${idx + 1}`,
+        sequence: idx + 1,
+        time: timeStr,
+        name: name,
+        venue: venueStr,
+        description: prog.subtitle || "",
+        isMuhurtham,
+      };
+    });
+  }
+
+  // Default to "Wedding" and "Reception" (No Mangala Snanam)
+  const weddingVenue = data.wedding_venue?.trim() || venueFallback;
+  const receptionVenue = data.reception_venue?.trim() || weddingVenue;
+
+  let weddingTimeStr = "08:42 AM";
+  let weddingDateStr = "";
+  if (data.wedding_date) {
+    try {
+      const d = new Date(data.wedding_date);
+      if (!isNaN(d.getTime())) {
+        weddingDateStr = d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        weddingTimeStr = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+      }
+    } catch {}
+  }
+
+  let receptionTimeStr = "06:30 PM";
+  let receptionDateStr = weddingDateStr;
+  if (data.reception_date) {
+    try {
+      const rd = new Date(data.reception_date);
+      if (!isNaN(rd.getTime())) {
+        receptionDateStr = rd.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        receptionTimeStr = rd.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+      }
+    } catch {}
+  }
+
+  return [
+    {
+      id: "prog-wedding",
+      sequence: 1,
+      time: [weddingDateStr, weddingTimeStr].filter(Boolean).join(" · ") || "08:42 AM",
+      name: "Wedding",
+      venue: weddingVenue,
+      description: "Sacred Muhurtham & Vows",
+      isMuhurtham: true,
+    },
+    {
+      id: "prog-reception",
+      sequence: 2,
+      time: [receptionDateStr, receptionTimeStr].filter(Boolean).join(" · ") || "06:30 PM",
+      name: "Reception",
+      venue: receptionVenue,
+      description: "Grand Celebrations & Feast",
+      isMuhurtham: false,
+    },
+  ];
+}
+
+export function toYMD(val?: string | null): string {
+  if (!val) return "";
+  try {
+    const d = new Date(val);
+    if (!isNaN(d.getTime())) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+  } catch {}
+  const match = String(val).match(/\d{4}-\d{2}-\d{2}/);
+  if (match) return match[0];
+  return "";
+}
+
+export function toHHMM(val?: string | null): string {
+  if (!val) return "09:00";
+  const s = String(val).trim();
+  if (/^\d{2}:\d{2}$/.test(s)) return s;
+  const ampmMatch = s.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+  if (ampmMatch) {
+    let h = parseInt(ampmMatch[1], 10);
+    const m = ampmMatch[2];
+    const meridiem = ampmMatch[3]?.toUpperCase();
+    if (meridiem === "PM" && h < 12) h += 12;
+    if (meridiem === "AM" && h === 12) h = 0;
+    return `${String(h).padStart(2, "0")}:${m}`;
+  }
+  try {
+    const d = new Date(val as string);
+    if (!isNaN(d.getTime())) {
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+  } catch {}
+  return "09:00";
+}
+
+export function formatDisplayTime(hhmm?: string | null): string {
+  if (!hhmm) return "";
+  const s = String(hhmm).trim();
+  if (/AM|PM/i.test(s)) return s;
+  const match = s.match(/(\d{1,2}):(\d{2})/);
+  if (!match) return s;
+  let h = parseInt(match[1], 10);
+  const m = match[2];
+  const ampm = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return `${String(h).padStart(2, "0")}:${m} ${ampm}`;
+}
+
+export function formatDisplayDate(ymd?: string | null): string {
+  if (!ymd) return "";
+  const s = String(ymd).trim();
+  try {
+    const parts = s.split("-");
+    if (parts.length === 3 && parts[0].length === 4) {
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+      }
+    }
+    const d2 = new Date(s);
+    if (!isNaN(d2.getTime())) {
+      return d2.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    }
+  } catch {}
+  return s;
 }
 
 export const SHARED_LICENSE_FIELDS: TemplateConfigField[] = [
@@ -720,7 +918,7 @@ export const getDefaultTemplateData = (slug: string): TemplateData => {
   // Default dates and coordinates
   defaultData["wedding_date"] = new Date(Date.now() + 95 * 24 * 60 * 60 * 1000).toISOString();
   defaultData["reception_date"] = new Date(Date.now() + 95 * 24 * 60 * 60 * 1000 + 4 * 60 * 60 * 1000).toISOString();
-  defaultData["gmap_coordinates"] = "Sri Krishna Mahal Chromepet Chennai";
+  defaultData["gmap_coordinates"] = "";
   defaultData["slideshow_images"] =
     "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&q=80&w=900";
 
@@ -817,4 +1015,85 @@ export function getCoupleFooterFontSizeClass(
   }
   return "text-4xl sm:text-5xl md:text-6xl tracking-wide leading-tight";
 }
+
+/**
+ * Extracts latitude and longitude from any coordinate string, URL, or legacy format:
+ * - "13.081285,80.268547 (Venue Name)"
+ * - "13.081285, 80.268547"
+ * - "@13.081285,80.268547"
+ * - Google Maps URLs containing lat/lng
+ */
+export function extractCoordinates(val?: string | null): { lat: number; lng: number } | null {
+  if (!val || typeof val !== "string") return null;
+  const trimmed = val.trim();
+  if (!trimmed) return null;
+
+  // 1. Google Maps @lat,lng syntax
+  const atMatch = trimmed.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  if (atMatch) {
+    const lat = parseFloat(atMatch[1]);
+    const lng = parseFloat(atMatch[2]);
+    if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      return { lat, lng };
+    }
+  }
+
+  // 2. URL parameters query=lat,lng or q=lat,lng
+  const qMatch = trimmed.match(/[?&](?:query|q)=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  if (qMatch) {
+    const lat = parseFloat(qMatch[1]);
+    const lng = parseFloat(qMatch[2]);
+    if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      return { lat, lng };
+    }
+  }
+
+  // 3. Direct coordinates with optional spaces or trailing label in parentheses:
+  // e.g. "13.081285,80.268547" or "13.081285, 80.268547 (Sri Krishna Mahal)"
+  const coordMatch = trimmed.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+  if (coordMatch) {
+    const lat = parseFloat(coordMatch[1]);
+    const lng = parseFloat(coordMatch[2]);
+    if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      return { lat, lng };
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Builds reliable Google Maps search and embed URLs.
+ * If exact map coordinates are provided, opens Google Maps pinned strictly to the coordinates
+ * without any text/venue label interference (so Google Maps opens exactly where the pointer is placed).
+ * Otherwise falls back to searching by venue name/address.
+ */
+export function getVenueMapUrls(
+  gmapCoordinates?: string | null,
+  weddingVenue?: string | null,
+  fallbackAddress: string = "The Leela Palace Courtyard, MRC Nagar, Chennai - 600028"
+): { searchUrl: string; embedUrl: string; coordinates: { lat: number; lng: number } | null } {
+  const coords = extractCoordinates(gmapCoordinates) || extractCoordinates(weddingVenue);
+
+  if (coords) {
+    const query = `${coords.lat.toFixed(6)},${coords.lng.toFixed(6)}`;
+    return {
+      searchUrl: `https://www.google.com/maps/search/?api=1&query=${query}`,
+      embedUrl: `https://maps.google.com/maps?q=${query}&t=m&z=15&output=embed&iwloc=near`,
+      coordinates: coords,
+    };
+  }
+
+  // Text search fallback: strip any trailing "(...)" if someone had text with parens
+  const cleanVenue = weddingVenue?.trim() || "";
+  const cleanGmap = gmapCoordinates?.trim() || "";
+  const textLocation = cleanVenue || cleanGmap || fallbackAddress;
+
+  return {
+    searchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(textLocation)}`,
+    embedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(textLocation)}&t=m&z=15&output=embed&iwloc=near`,
+    coordinates: null,
+  };
+}
+
 

@@ -110,8 +110,8 @@ export default function InteractiveMapPicker({
     lat: number;
     lng: number;
   }>({
-    title: initial.label || "Wedding Venue",
-    address: initial.label ? `${initial.lat.toFixed(4)}, ${initial.lng.toFixed(4)}` : "Chennai, Tamil Nadu",
+    title: initial.label || (suggestedVenueName && suggestedVenueName.trim()) || "Wedding Venue",
+    address: initial.label ? `${initial.lat.toFixed(4)}, ${initial.lng.toFixed(4)}` : `${initial.lat.toFixed(6)}, ${initial.lng.toFixed(6)}`,
     lat: initial.lat,
     lng: initial.lng,
   });
@@ -124,6 +124,16 @@ export default function InteractiveMapPicker({
   const leafletMapRef = useRef<L.Map | null>(null);
   const leafletMarkerRef = useRef<L.Marker | null>(null);
 
+  // Keep title updated from suggestedVenueName if using default placeholder
+  useEffect(() => {
+    if (suggestedVenueName?.trim() && (selectedPlace.title === "Wedding Venue" || selectedPlace.title === "Selected Location")) {
+      setSelectedPlace((prev) => ({
+        ...prev,
+        title: suggestedVenueName.trim(),
+      }));
+    }
+  }, [suggestedVenueName]);
+
   // Reverse geocoding on pin drag / click
   const handleLocationPicked = useCallback(
     async (lat: number, lng: number) => {
@@ -134,7 +144,8 @@ export default function InteractiveMapPicker({
           if (data.result) {
             const { title, address } = data.result;
             setSelectedPlace({ title, address, lat, lng });
-            onChange(`${lat.toFixed(6)},${lng.toFixed(6)} (${title})`);
+            // Save pure coordinates without trailing name to guarantee Google Maps opens the exact pin
+            onChange(`${lat.toFixed(6)},${lng.toFixed(6)}`);
             return;
           }
         }
@@ -143,14 +154,14 @@ export default function InteractiveMapPicker({
       }
 
       setSelectedPlace({
-        title: "Selected Location",
+        title: suggestedVenueName?.trim() || "Selected Location",
         address: `${lat.toFixed(6)}, ${lng.toFixed(6)}`,
         lat,
         lng,
       });
       onChange(`${lat.toFixed(6)},${lng.toFixed(6)}`);
     },
-    [onChange]
+    [onChange, suggestedVenueName]
   );
 
   // Execute venue search
@@ -229,8 +240,8 @@ export default function InteractiveMapPicker({
       gmapInstanceRef.current.setZoom(16);
     }
 
-    // Update parent formData
-    onChange(`${lat.toFixed(6)},${lng.toFixed(6)} (${title})`);
+    // Update parent formData with pure coordinates
+    onChange(`${lat.toFixed(6)},${lng.toFixed(6)}`);
   };
 
   // GPS Locate Current Position
@@ -441,7 +452,7 @@ export default function InteractiveMapPicker({
     }
   }, [value]);
 
-  const googleMapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${selectedPlace.lat},${selectedPlace.lng}`;
+  const googleMapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${selectedPlace.lat.toFixed(6)},${selectedPlace.lng.toFixed(6)}`;
 
   return (
     <div className="space-y-3">

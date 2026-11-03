@@ -24,9 +24,23 @@ import {
   Clock,
   Sparkle,
   Check,
-  Save
+  Save,
+  ChevronUp,
+  ChevronDown,
+  X
 } from "lucide-react";
-import { getTemplateBySlug, getDefaultTemplateData, getEmptyTemplateData, TemplateData, parseTimelineEvents, TimelineEvent } from "@/lib/templates";
+import {
+  getTemplateBySlug,
+  getDefaultTemplateData,
+  getEmptyTemplateData,
+  TemplateData,
+  parseTimelineEvents,
+  TimelineEvent,
+  toYMD,
+  toHHMM,
+  formatDisplayDate,
+  formatDisplayTime
+} from "@/lib/templates";
 import { templatesMap } from "@/templates";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { loadRazorpayScript } from "@/lib/loadRazorpay";
@@ -129,6 +143,11 @@ function EditorPageContent() {
   const [isDeletingDraft, setIsDeletingDraft] = useState(false);
   const isDraftDeletedRef = useRef<boolean>(false);
 
+  // Save or Delete Modal (Triggered when logged in user navigates back)
+  const [showSaveOrDeleteModal, setShowSaveOrDeleteModal] = useState(false);
+  const [isExitingAction, setIsExitingAction] = useState<"saving" | "deleting" | null>(null);
+  const isExitingRef = useRef<boolean>(false);
+
   const isAutosavingRef = useRef<boolean>(false);
   const pendingSaveRef = useRef<boolean>(false);
   const hasUnsavedChangesRef = useRef<boolean>(false);
@@ -202,6 +221,24 @@ function EditorPageContent() {
       subscription.unsubscribe();
     };
   }, [templateSlug, editSlug, router]);
+
+  // Intercept browser back button / gestures for logged-in users to prompt Save or Delete
+  useEffect(() => {
+    if (!user) return;
+
+    window.history.pushState({ varnamEditor: true }, "", window.location.href);
+
+    const handlePopState = () => {
+      if (isExitingRef.current) return;
+      window.history.pushState({ varnamEditor: true }, "", window.location.href);
+      setShowSaveOrDeleteModal(true);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [user]);
   
   // Wizard steps state
   const initialStepParam = searchParams?.get("step");
@@ -242,7 +279,9 @@ function EditorPageContent() {
       quote: formData.quote?.trim() ? formData.quote : templateDefaults.quote,
       custom_message: formData.custom_message?.trim() ? formData.custom_message : templateDefaults.custom_message,
       rsvp_phone: formData.rsvp_phone?.trim() ? formData.rsvp_phone : templateDefaults.rsvp_phone,
-      gmap_coordinates: formData.gmap_coordinates?.trim() ? formData.gmap_coordinates : templateDefaults.gmap_coordinates,
+      gmap_coordinates: formData.gmap_coordinates?.trim()
+        ? formData.gmap_coordinates
+        : (formData.wedding_venue?.trim() ? "" : templateDefaults.gmap_coordinates),
       wedding_events: formData.wedding_events?.trim() ? formData.wedding_events : templateDefaults.wedding_events,
     };
   }, [formData, templateDefaults]);
@@ -250,6 +289,151 @@ function EditorPageContent() {
   // Asset selection mode overrides: "preset" | "upload" | "url"
   const [musicMode, setMusicMode] = useState("preset");
   const [slideshowMode, setSlideshowMode] = useState("preset");
+
+  // Step 3: Program timeline schedule modal state
+  const [showAddProgramModal, setShowAddProgramModal] = useState(false);
+  const [newProgramName, setNewProgramName] = useState("");
+  const [newProgramDate, setNewProgramDate] = useState("");
+  const [newProgramTime, setNewProgramTime] = useState("");
+  const [newProgramVenue, setNewProgramVenue] = useState("");
+
+  // Program timeline events parsed for Step 3
+  const currentPrograms: TimelineEvent[] = useMemo(() => {
+    const parsed = parseTimelineEvents(formData?.wedding_events);
+    if (parsed && parsed.length > 0) {
+      return parsed;
+    }
+    // Clean default: Wedding & Reception (Mangala Snanam removed)
+    const weddingDateVal = formData?.wedding_date || templateDefaults.wedding_date;
+    const receptionDateVal =
+      formData?.reception_date ||
+      formData?.wedding_date ||
+      templateDefaults.reception_date ||
+      templateDefaults.wedding_date;
+
+    return [
+      {
+        id: "evt-wedding",
+        title: "Wedding",
+        subtitle: "Sacred Muhurtham & Vows",
+        date: toYMD(weddingDateVal),
+        time: toHHMM(weddingDateVal || "09:00"),
+        venue: formData?.wedding_venue || templateDefaults.wedding_venue || "",
+      },
+      {
+        id: "evt-reception",
+        title: "Reception",
+        subtitle: "Grand Celebrations & Feast",
+        date: toYMD(receptionDateVal),
+        time: toHHMM(formData?.reception_date || "18:30"),
+        venue: formData?.reception_venue || formData?.wedding_venue || templateDefaults.reception_venue || "",
+      },
+    ];
+  }, [
+    formData?.wedding_events,
+    formData?.wedding_date,
+    formData?.wedding_venue,
+    formData?.reception_date,
+    formData?.reception_venue,
+    templateDefaults,
+  ]);
+
+  const savePrograms = (updated: TimelineEvent[]) => {
+    hasUnsavedChangesRef.current = true;
+    setFormData((prev) => {
+      if (!prev) return null;
+      const next = {
+        ...prev,
+        wedding_events: JSON.stringify(updated),
+      };
+
+      // Also sync wedding_date and wedding_venue if wedding program was updated
+      const weddingProg = updated.find((p) => p.title.toLowerCase().includes("wedding")) || updated[0];
+      if (weddingProg?.date) {
+        const timeVal = weddingProg.time || "09:00";
+        try {
+          const d = new Date(`${weddingProg.date}T${timeVal.length === 5 ? timeVal : "09:00"}:00`);
+          if (!isNaN(d.getTime())) {
+            next.wedding_date = d.toISOString();
+          }
+        } catch {}
+      }
+      if (weddingProg?.venue) {
+        next.wedding_venue = weddingProg.venue;
+      }
+
+      // Also sync reception_date and reception_venue if reception program was updated
+      const receptionProg = updated.find((p) => p.title.toLowerCase().includes("reception"));
+      if (receptionProg?.date) {
+        const timeVal = receptionProg.time || "18:30";
+        try {
+          const d = new Date(`${receptionProg.date}T${timeVal.length === 5 ? timeVal : "18:30"}:00`);
+          if (!isNaN(d.getTime())) {
+            next.reception_date = d.toISOString();
+          }
+        } catch {}
+      }
+      if (receptionProg?.venue) {
+        next.reception_venue = receptionProg.venue;
+      }
+
+      return next;
+    });
+  };
+
+  const handleUpdateProgram = (index: number, field: keyof TimelineEvent, value: string) => {
+    const updated = currentPrograms.map((prog, idx) => {
+      if (idx !== index) return prog;
+      return {
+        ...prog,
+        [field]: value,
+      };
+    });
+    savePrograms(updated);
+  };
+
+  const handleDeleteProgram = (index: number) => {
+    const updated = currentPrograms.filter((_, idx) => idx !== index);
+    savePrograms(updated);
+  };
+
+  const handleMoveProgram = (index: number, direction: "up" | "down") => {
+    const targetIndex = direction === "up" ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= currentPrograms.length) return;
+    const updated = [...currentPrograms];
+    const [movedItem] = updated.splice(index, 1);
+    updated.splice(targetIndex, 0, movedItem);
+    savePrograms(updated);
+  };
+
+  const handleAddProgramSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const title = newProgramName.trim();
+    if (!title) return;
+
+    const defaultDate =
+      toYMD(formData?.wedding_date || templateDefaults.wedding_date) ||
+      new Date().toISOString().slice(0, 10);
+    const date = newProgramDate.trim() || defaultDate;
+    const time = newProgramTime.trim() || "10:00";
+    const venue = newProgramVenue.trim() || formData?.wedding_venue || templateDefaults.wedding_venue || "";
+
+    const newProg: TimelineEvent = {
+      id: `evt-${Date.now()}`,
+      title,
+      date,
+      time,
+      venue,
+    };
+
+    savePrograms([...currentPrograms, newProg]);
+
+    setNewProgramName("");
+    setNewProgramDate("");
+    setNewProgramTime("");
+    setNewProgramVenue("");
+    setShowAddProgramModal(false);
+  };
 
   // Helper to adjust labels for religion categories (e.g., Nikah/Valima/Mehndi for Muslim template)
   const getAdjustedFieldLabel = (fieldId: string, defaultLabel: string): string => {
@@ -566,7 +750,7 @@ function EditorPageContent() {
   const flushSave = async (force: boolean = false) => {
     if (!user || isArchived || !isDraftLoaded || isDraftDeletedRef.current) return;
     const currentData = formDataRef.current;
-    if (!currentData || (!currentData.bride_name && !currentData.groom_name && !currentData.wedding_venue)) {
+    if (!currentData || (!force && !currentData.bride_name && !currentData.groom_name && !currentData.wedding_venue)) {
       return;
     }
 
@@ -1095,6 +1279,77 @@ function EditorPageContent() {
     }
   };
 
+  const handleBackNavigation = () => {
+    if (user) {
+      setShowSaveOrDeleteModal(true);
+    } else {
+      router.push("/templates");
+    }
+  };
+
+  const handleSaveAndExit = async () => {
+    setIsExitingAction("saving");
+    isExitingRef.current = true;
+
+    try {
+      await flushSave(true);
+      setShowSaveOrDeleteModal(false);
+      router.push("/dashboard");
+    } catch (err: any) {
+      console.error("Error saving draft on exit:", err);
+      alert(err.message || "Failed to save draft.");
+      isExitingRef.current = false;
+      setIsExitingAction(null);
+    }
+  };
+
+  const handleDeleteAndExit = async () => {
+    setIsExitingAction("deleting");
+    isExitingRef.current = true;
+    isDraftDeletedRef.current = true;
+
+    const activeSlug = editSlug || draftSlug;
+
+    try {
+      if (activeSlug && !isEditMode) {
+        const isMockSupabase = !isSupabaseConfigured;
+        const { data: { session } } = await supabase.auth.getSession();
+        const token = isMockSupabase ? "mock-user-token" : session?.access_token || "";
+
+        await fetch(`/api/invitations/${activeSlug}`, {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+      }
+
+      if (activeSlug) {
+        try {
+          localStorage.removeItem(`varnam_draft_${activeSlug}`);
+          localStorage.removeItem(`varnam_offline_draft_${activeSlug}`);
+          const cached = localStorage.getItem("varnam_cached_invitations");
+          if (cached) {
+            const list = JSON.parse(cached);
+            if (Array.isArray(list)) {
+              const updated = list.filter((i: any) => i.slug !== activeSlug);
+              localStorage.setItem("varnam_cached_invitations", JSON.stringify(updated));
+            }
+          }
+        } catch {}
+      }
+
+      setShowSaveOrDeleteModal(false);
+      router.push("/dashboard");
+    } catch (err: any) {
+      console.error("Error deleting draft on exit:", err);
+      setShowSaveOrDeleteModal(false);
+      router.push("/dashboard");
+    } finally {
+      setIsExitingAction(null);
+    }
+  };
+
   if (loadingAuth) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-[#faf8f5] to-[#f3efe9] flex flex-col items-center justify-center font-sans text-neutral-800">
@@ -1113,20 +1368,25 @@ function EditorPageContent() {
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
       {/* Editor Header */}
-      <header className="h-20 border-b border-[#eed57c]/20 bg-white/70 backdrop-blur-md flex items-center justify-between px-6 z-20">
-        <div className="flex items-center gap-3">
-          <Link href="/templates" className="p-2 text-[#8a725d] hover:text-[#c59b27] transition-colors rounded-xl hover:bg-[#b3811b]/5">
+      <header className="h-16 sm:h-20 border-b border-[#eed57c]/20 bg-white/70 backdrop-blur-md flex items-center justify-between px-3 sm:px-6 z-20">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={handleBackNavigation}
+            className="p-1.5 sm:p-2 text-[#8a725d] hover:text-[#c59b27] transition-colors rounded-xl hover:bg-[#b3811b]/5 cursor-pointer shrink-0"
+            title="Go back"
+          >
             <ArrowLeft className="w-5 h-5" />
-          </Link>
-          <div className="flex flex-col">
-            <span className="font-cinzel text-xs text-[#8a725d] font-bold tracking-wider">DESIGN STUDIO</span>
+          </button>
+          <div className="flex flex-col min-w-0">
+            <span className="font-cinzel text-[10px] sm:text-xs text-[#8a725d] font-bold tracking-wider">DESIGN STUDIO</span>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span suppressHydrationWarning className="font-montserrat text-[9px] tracking-widest text-[#8a725d]/70 uppercase">
+              <span suppressHydrationWarning className="font-montserrat text-[8px] sm:text-[9px] tracking-widest text-[#8a725d]/70 uppercase truncate max-w-[100px] xs:max-w-[140px] sm:max-w-[200px]">
                 CUSTOMIZING: {template.name}
               </span>
-              <span className="text-[9px] text-[#8a725d]/40 font-montserrat">•</span>
+              <span className="text-[9px] text-[#8a725d]/40 font-montserrat hidden xs:inline">•</span>
               {saveStatus === "saving" ? (
-                <span className="text-[9px] text-zinc-400 font-bold uppercase tracking-wider animate-pulse flex items-center gap-1">
+                <span className="text-[8px] sm:text-[9px] text-zinc-400 font-bold uppercase tracking-wider animate-pulse flex items-center gap-1 shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 animate-ping" />
                   Saving...
                 </span>
@@ -1134,25 +1394,25 @@ function EditorPageContent() {
                 <button
                   type="button"
                   onClick={() => flushSave(true)}
-                  className="text-[9px] text-amber-600 hover:text-amber-700 font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer"
+                  className="text-[8px] sm:text-[9px] text-amber-600 hover:text-amber-700 font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer shrink-0"
                   title="Saved locally. Click to retry syncing"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                  Offline (Saved Locally) • Retry
+                  Offline • Retry
                 </button>
               ) : saveStatus === "error" ? (
                 <button
                   type="button"
                   id="save-failed-retry-btn"
                   onClick={() => flushSave(true)}
-                  className="text-[9px] text-rose-600 hover:text-rose-700 font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer underline decoration-rose-300 underline-offset-2"
+                  className="text-[8px] sm:text-[9px] text-rose-600 hover:text-rose-700 font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer underline decoration-rose-300 underline-offset-2 shrink-0"
                   title={saveError || "Save failed. Click to retry"}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
-                  Save failed • Retry
+                  Failed • Retry
                 </button>
               ) : (
-                <span className="text-[9px] text-[#b3811b] font-bold uppercase tracking-wider flex items-center gap-1">
+                <span className="text-[8px] sm:text-[9px] text-[#b3811b] font-bold uppercase tracking-wider flex items-center gap-1 shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#b3811b]" />
                   Saved
                 </span>
@@ -1161,18 +1421,22 @@ function EditorPageContent() {
           </div>
         </div>
 
-        <Link href="/" className="font-cinzel text-xl font-bold tracking-widest bg-gradient-to-r from-[#d4b060] to-[#b3811b] bg-clip-text text-transparent hidden sm:block">
+        <button
+          type="button"
+          onClick={handleBackNavigation}
+          className="font-cinzel text-xl font-bold tracking-widest bg-gradient-to-r from-[#d4b060] to-[#b3811b] bg-clip-text text-transparent hidden md:block cursor-pointer hover:opacity-90 transition-opacity"
+        >
           VARNAM
-        </Link>
+        </button>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Manual Save Draft Button */}
           <button
             type="button"
             id="manual-save-draft-btn"
             onClick={() => flushSave(true)}
             disabled={isAutosaving}
-            className="h-9 px-3 rounded-xl border border-[#eed57c]/60 hover:border-[#b3811b] bg-white/80 hover:bg-[#fffbf0] text-[#8a725d] hover:text-[#b3811b] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+            className="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl border border-[#eed57c]/60 hover:border-[#b3811b] bg-white/80 hover:bg-[#fffbf0] text-[#8a725d] hover:text-[#b3811b] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
             title="Save changes now"
           >
             <Save className={`w-3.5 h-3.5 ${isAutosaving ? "animate-spin" : ""}`} />
@@ -1184,7 +1448,7 @@ function EditorPageContent() {
             <button
               type="button"
               onClick={() => setShowDeleteModal(true)}
-              className="h-9 px-3 rounded-xl border border-red-200 hover:border-red-300 text-red-600 hover:bg-red-50 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-8 sm:h-9 px-2 sm:px-3 rounded-xl border border-red-200 hover:border-red-300 text-red-600 hover:bg-red-50 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Delete this draft from database"
             >
               <Trash2 className="w-3.5 h-3.5 text-red-500" />
@@ -1192,7 +1456,7 @@ function EditorPageContent() {
             </button>
           )}
 
-          <div className="bg-[#fffcf9] border border-[#eed57c]/30 px-4 py-1.5 rounded-xl shadow-sm">
+          <div className="bg-[#fffcf9] border border-[#eed57c]/30 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl shadow-sm">
             <span className="font-cinzel text-[#b3811b] font-bold tracking-wide text-xs">₹{template.price}</span>
           </div>
         </div>
@@ -1224,10 +1488,10 @@ function EditorPageContent() {
       {/* Main Split Layout */}
       <div className="flex-grow flex flex-col lg:flex-row min-h-0">
         {/* Left Side: Form controls with 4-Step Wizard */}
-        <div id="editor-form" data-lenis-prevent className="w-full lg:w-[450px] xl:w-[500px] border-r border-[#eed57c]/15 bg-white/40 p-6 overflow-y-auto lg:h-[calc(100vh-80px)] flex flex-col justify-between scroll-mt-24">
+        <div id="editor-form" data-lenis-prevent className="w-full lg:w-[450px] xl:w-[500px] border-r border-[#eed57c]/15 bg-white/40 p-4 sm:p-6 overflow-y-auto lg:h-[calc(100vh-80px)] flex flex-col justify-between scroll-mt-24">
           <div>
             {/* Stepper Header */}
-            <div className="mb-8 flex items-center justify-between relative px-2">
+            <div className="mb-6 sm:mb-8 flex items-center justify-between relative px-1 sm:px-2">
               <div className="absolute left-6 right-6 top-4 h-[1px] bg-[#eed57c]/30 z-0" />
               {[1, 2, 3, 4].map((step) => {
                 const active = currentStep === step;
@@ -1240,7 +1504,7 @@ function EditorPageContent() {
                     className="relative z-10 flex flex-col items-center gap-1.5 group focus:outline-none"
                   >
                     <div
-                      className={`w-9 h-9 rounded-full flex items-center justify-center border font-montserrat text-xs transition-all duration-500 cursor-pointer ${
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border font-montserrat text-[11px] sm:text-xs transition-all duration-500 cursor-pointer ${
                         active
                           ? "bg-gradient-to-r from-[#d4b060] to-[#b3811b] text-white border-[#b3811b] font-bold shadow-[0_0_15px_rgba(212,175,55,0.3)] scale-105"
                           : completed
@@ -1251,7 +1515,7 @@ function EditorPageContent() {
                       {step}
                     </div>
                     <span
-                      className={`font-montserrat text-[8px] tracking-widest uppercase transition-all duration-300 ${
+                      className={`font-montserrat text-[7.5px] sm:text-[8px] tracking-widest uppercase transition-all duration-300 ${
                         active
                           ? "text-[#b3811b] font-bold"
                           : completed
@@ -1520,104 +1784,331 @@ function EditorPageContent() {
                 </div>
               )}
 
-              {/* STEP 3: PROGRAM SCHEDULE (WEDDING & RECEPTION FEATURED) */}
+              {/* STEP 3: PROGRAM SCHEDULE (TIMELINE EDITOR) */}
               {currentStep === 3 && (
                 <div className="space-y-5 animate-in fade-in duration-300">
-                  <div className="flex items-center gap-2 border-b border-[#eed57c]/25 pb-3">
-                    <Calendar className="w-4 h-4 text-[#b3811b]" />
-                    <div>
-                      <h3 className="font-montserrat text-xs tracking-wider uppercase font-bold text-[#8a725d]">
-                        Invitation Program Schedule
-                      </h3>
-                      <p className="text-[10px] text-neutral-400 mt-0.5">
-                        Your sacred wedding ceremony and reception feast appear automatically on the invitation scroll
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#eed57c]/25 pb-3">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-[#b3811b] shrink-0" />
+                      <div>
+                        <h3 className="font-montserrat text-xs tracking-wider uppercase font-bold text-[#8a725d]">
+                          Program Timeline & Schedule
+                        </h3>
+                        <p className="text-[10px] text-neutral-400 mt-0.5">
+                          Manage celebration programs, adjust timings, and customize your invitation scroll
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNewProgramName("");
+                        setNewProgramDate(toYMD(formData?.wedding_date || templateDefaults.wedding_date));
+                        setNewProgramTime("18:00");
+                        setNewProgramVenue(formData?.wedding_venue || "");
+                        setShowAddProgramModal(true);
+                      }}
+                      className="self-start sm:self-auto px-3 py-1.5 bg-[#b3811b]/10 hover:bg-[#b3811b]/20 border border-[#b3811b]/30 text-[#b3811b] hover:text-[#8d630d] rounded-xl font-montserrat text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer shadow-xs shrink-0"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Program
+                    </button>
+                  </div>
+
+                  {/* List of Programs */}
+                  {currentPrograms.length === 0 ? (
+                    <div className="p-6 sm:p-8 text-center bg-[#fffdfa] border border-dashed border-[#eed57c]/50 rounded-2xl space-y-2">
+                      <Calendar className="w-8 h-8 text-[#b3811b]/40 mx-auto" />
+                      <p className="text-xs font-semibold text-neutral-700">No programs added yet</p>
+                      <p className="text-[11px] text-neutral-400">
+                        Click &ldquo;Add Program&rdquo; below to add your Wedding, Reception, or other celebration programs.
                       </p>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="space-y-3 sm:space-y-3.5">
+                      {currentPrograms.map((prog, idx) => {
+                        const isWedding = prog.title.toLowerCase().includes("wedding") || idx === 0;
+                        const isReception = prog.title.toLowerCase().includes("reception");
 
-                  {/* Wedding Ceremony Program Card */}
-                  <div className="p-4 bg-[#fffdfa] border border-[#eed57c]/35 rounded-2xl shadow-xs space-y-2.5">
-                    <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                      <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-[#831843] text-white text-[10px] font-bold flex items-center justify-center font-montserrat shadow-xs">
-                          1
-                        </span>
-                        <div>
-                          <span className="font-montserrat text-xs font-bold text-neutral-800">
-                            {getAdjustedFieldLabel("wedding_date", "Sacred Wedding Ceremony")}
-                          </span>
-                          <span className="ml-2 text-[9px] uppercase tracking-wider text-[#b3811b] font-semibold bg-[#eed57c]/20 px-2 py-0.5 rounded-full">
-                            Featured On Invitation
-                          </span>
+                        return (
+                          <div
+                            key={prog.id || `prog-${idx}`}
+                            className="p-3.5 sm:p-4 bg-[#fffdfa] border border-[#eed57c]/35 rounded-2xl shadow-xs space-y-3 transition-all hover:border-[#eed57c]/60"
+                          >
+                            {/* Card Header & Actions */}
+                            <div className="flex items-start sm:items-center justify-between gap-2 border-b border-neutral-100 pb-2.5">
+                              <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+                                <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full text-white text-[9px] sm:text-[10px] font-bold flex items-center justify-center font-montserrat shadow-xs shrink-0 ${
+                                  isWedding ? "bg-[#831843]" : isReception ? "bg-[#b3811b]" : "bg-[#5c4033]"
+                                }`}>
+                                  {idx + 1}
+                                </span>
+                                <span className="font-montserrat text-xs font-bold text-neutral-800 truncate max-w-[130px] xs:max-w-[180px] sm:max-w-none">
+                                  {prog.title || `Program ${idx + 1}`}
+                                </span>
+                                {isWedding && (
+                                  <span className="text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#831843] font-semibold bg-[#831843]/10 px-2 py-0.5 rounded-full shrink-0">
+                                    Ceremony
+                                  </span>
+                                )}
+                                {isReception && (
+                                  <span className="text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#b3811b] font-semibold bg-[#eed57c]/20 px-2 py-0.5 rounded-full shrink-0">
+                                    Celebration
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="flex items-center gap-1 shrink-0">
+                                <button
+                                  type="button"
+                                  disabled={idx === 0}
+                                  onClick={() => handleMoveProgram(idx, "up")}
+                                  title="Move Up"
+                                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border border-neutral-200 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer flex items-center justify-center"
+                                >
+                                  <ChevronUp className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={idx === currentPrograms.length - 1}
+                                  onClick={() => handleMoveProgram(idx, "down")}
+                                  title="Move Down"
+                                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border border-neutral-200 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer flex items-center justify-center"
+                                >
+                                  <ChevronDown className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteProgram(idx)}
+                                  title="Delete Program"
+                                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border border-red-200/60 text-red-500 hover:text-red-700 hover:bg-red-50 transition-all cursor-pointer ml-0.5 flex items-center justify-center"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
+
+                            {/* Card Editable Fields */}
+                            <div className="space-y-2.5 sm:space-y-3">
+                              <div>
+                                <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                  Program Name <span className="text-red-500">*</span>
+                                </label>
+                                <input
+                                  type="text"
+                                  value={prog.title}
+                                  onChange={(e) => handleUpdateProgram(idx, "title", e.target.value)}
+                                  placeholder="e.g. Wedding, Reception, Haldi, Sangeet"
+                                  className="w-full bg-white border border-neutral-200 text-neutral-800 px-3 sm:px-3.5 py-2 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs"
+                                />
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                                <div>
+                                  <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                    Date
+                                  </label>
+                                  <input
+                                    type="date"
+                                    value={toYMD(prog.date)}
+                                    onChange={(e) => handleUpdateProgram(idx, "date", e.target.value)}
+                                    className="w-full bg-white border border-neutral-200 text-neutral-800 px-3 py-2 min-h-[40px] text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs cursor-pointer"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                    Time
+                                  </label>
+                                  <input
+                                    type="time"
+                                    value={toHHMM(prog.time)}
+                                    onChange={(e) => handleUpdateProgram(idx, "time", e.target.value)}
+                                    className="w-full bg-white border border-neutral-200 text-neutral-800 px-3 py-2 min-h-[40px] text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs cursor-pointer"
+                                  />
+                                </div>
+                              </div>
+
+                              <div>
+                                <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                  Venue Address (Optional)
+                                </label>
+                                <input
+                                  type="text"
+                                  value={prog.venue || ""}
+                                  onChange={(e) => handleUpdateProgram(idx, "venue", e.target.value)}
+                                  placeholder={formData?.wedding_venue || templateDefaults.wedding_venue || "e.g. Grand Ballroom, Chennai"}
+                                  className="w-full bg-white border border-neutral-200 text-neutral-800 px-3 sm:px-3.5 py-2 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Add Program Button */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNewProgramName("");
+                      setNewProgramDate(toYMD(formData?.wedding_date || templateDefaults.wedding_date));
+                      setNewProgramTime("18:00");
+                      setNewProgramVenue(formData?.wedding_venue || "");
+                      setShowAddProgramModal(true);
+                    }}
+                    className="w-full min-h-[46px] py-3 px-4 border-2 border-dashed border-[#b3811b]/40 hover:border-[#b3811b] bg-[#fffcf5] hover:bg-[#fff9ea] text-[#936615] hover:text-[#7d5309] rounded-2xl font-montserrat text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.99]"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Program
+                  </button>
+
+                  {/* Add Program Modal */}
+                  {showAddProgramModal && (
+                    <div
+                      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+                      onClick={() => setShowAddProgramModal(false)}
+                    >
+                      <div
+                        className="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl border border-[#eed57c]/40 space-y-4 sm:space-y-5 animate-in zoom-in-95 duration-200"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+                          <div className="flex items-center gap-2.5">
+                            <div className="w-8 h-8 rounded-full bg-[#fef9ee] border border-[#eed57c] flex items-center justify-center text-[#b3811b] shrink-0">
+                              <Calendar className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <h3 className="font-montserrat text-sm font-bold text-neutral-900 truncate">
+                                Add New Program
+                              </h3>
+                              <p className="text-[10px] sm:text-[11px] text-neutral-500">
+                                Enter program details to show on your invitation scroll
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setShowAddProgramModal(false)}
+                            className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer shrink-0"
+                            title="Close"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
                         </div>
-                      </div>
-                    </div>
-                    
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                      <div className="bg-white p-2.5 rounded-xl border border-neutral-200/80">
-                        <span className="text-[9.5px] uppercase tracking-wider text-neutral-400 font-bold block mb-0.5">
-                          Date & Time
-                        </span>
-                        <span className="font-medium text-neutral-800">
-                          {formData?.wedding_date
-                            ? new Date(formData.wedding_date).toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" })
-                            : templateDefaults.wedding_date
-                            ? new Date(templateDefaults.wedding_date).toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" })
-                            : "Auspicious Morning (Configured in Step 2)"}
-                        </span>
-                      </div>
-                      <div className="bg-white p-2.5 rounded-xl border border-neutral-200/80">
-                        <span className="text-[9.5px] uppercase tracking-wider text-neutral-400 font-bold block mb-0.5">
-                          Venue
-                        </span>
-                        <span className="font-medium text-neutral-800 line-clamp-1">
-                          {formData?.wedding_venue || templateDefaults.wedding_venue || "Configured in Step 2"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Reception Program Card */}
-                  <div className="p-4 bg-[#fffdfa] border border-[#eed57c]/35 rounded-2xl shadow-xs space-y-2.5">
-                    <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                      <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-[#faedd3] border border-[#b8860b] text-[10px] text-[#4a2406] font-bold flex items-center justify-center font-montserrat shadow-xs">
-                          2
-                        </span>
+                        {/* Quick Suggestion Chips */}
                         <div>
-                          <span className="font-montserrat text-xs font-bold text-neutral-800">
-                            {getAdjustedFieldLabel("reception_date", "Grand Reception & Feast")}
-                          </span>
-                          <span className="ml-2 text-[9px] uppercase tracking-wider text-[#b3811b] font-semibold bg-[#eed57c]/20 px-2 py-0.5 rounded-full">
-                            Featured On Invitation
-                          </span>
+                          <label className="font-montserrat text-[10px] tracking-widest uppercase text-neutral-400 font-bold block mb-1.5">
+                            Quick Suggestions
+                          </label>
+                          <div className="flex flex-wrap gap-1.5">
+                            {[
+                              "Sangeet",
+                              "Haldi",
+                              "Mehendi",
+                              "Engagement",
+                              "Nichayathartham",
+                              "Pellikuthuru",
+                              "Cocktail Party",
+                              "Baraat",
+                              "Reception",
+                            ].map((name) => (
+                              <button
+                                key={name}
+                                type="button"
+                                onClick={() => setNewProgramName(name)}
+                                className={`text-[10.5px] sm:text-[11px] px-2.5 py-1.5 rounded-lg border font-medium transition-all cursor-pointer ${
+                                  newProgramName === name
+                                    ? "bg-[#b3811b] text-white border-[#b3811b] shadow-xs"
+                                    : "bg-neutral-50 hover:bg-[#fff9ea] border-neutral-200 text-neutral-700 hover:border-[#eed57c]"
+                                }`}
+                              >
+                                {name}
+                              </button>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                    
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                      <div className="bg-white p-2.5 rounded-xl border border-neutral-200/80">
-                        <span className="text-[9.5px] uppercase tracking-wider text-neutral-400 font-bold block mb-0.5">
-                          Date & Time
-                        </span>
-                        <span className="font-medium text-neutral-800">
-                          {formData?.reception_date
-                            ? new Date(formData.reception_date).toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" })
-                            : "Evening Celebrations • 06:30 PM Onwards"}
-                        </span>
-                      </div>
-                      <div className="bg-white p-2.5 rounded-xl border border-neutral-200/80">
-                        <span className="text-[9.5px] uppercase tracking-wider text-neutral-400 font-bold block mb-0.5">
-                          Venue
-                        </span>
-                        <span className="font-medium text-neutral-800 line-clamp-1">
-                          {formData?.reception_venue || formData?.wedding_venue || templateDefaults.reception_venue || "Grand Ballroom / Banquet Lawn"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Automatic Ready Notification */}
+                        <form onSubmit={handleAddProgramSubmit} className="space-y-3.5 sm:space-y-4">
+                          <div>
+                            <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                              Program Name <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              autoFocus
+                              placeholder="e.g. Sangeet, Haldi, Mehendi"
+                              value={newProgramName}
+                              onChange={(e) => setNewProgramName(e.target.value)}
+                              className="w-full bg-neutral-50/50 border border-neutral-200 text-neutral-800 px-3.5 py-2.5 min-h-[42px] text-xs rounded-xl focus:bg-white focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs"
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                            <div>
+                              <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                Date <span className="text-red-500">*</span>
+                              </label>
+                              <input
+                                type="date"
+                                required
+                                value={newProgramDate}
+                                onChange={(e) => setNewProgramDate(e.target.value)}
+                                className="w-full bg-neutral-50/50 border border-neutral-200 text-neutral-800 px-3 py-2.5 min-h-[42px] text-xs rounded-xl focus:bg-white focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs cursor-pointer"
+                              />
+                            </div>
+                            <div>
+                              <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                Time <span className="text-red-500">*</span>
+                              </label>
+                              <input
+                                type="time"
+                                required
+                                value={newProgramTime}
+                                onChange={(e) => setNewProgramTime(e.target.value)}
+                                className="w-full bg-neutral-50/50 border border-neutral-200 text-neutral-800 px-3 py-2.5 min-h-[42px] text-xs rounded-xl focus:bg-white focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs cursor-pointer"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                              Venue Address (Optional)
+                            </label>
+                            <input
+                              type="text"
+                              placeholder={formData?.wedding_venue || templateDefaults.wedding_venue || "e.g. Grand Ballroom, Chennai"}
+                              value={newProgramVenue}
+                              onChange={(e) => setNewProgramVenue(e.target.value)}
+                              className="w-full bg-neutral-50/50 border border-neutral-200 text-neutral-800 px-3.5 py-2.5 min-h-[42px] text-xs rounded-xl focus:bg-white focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs"
+                            />
+                          </div>
+
+                          <div className="flex items-center justify-end gap-2 pt-3 border-t border-neutral-100">
+                            <button
+                              type="button"
+                              onClick={() => setShowAddProgramModal(false)}
+                              className="min-h-[42px] px-4 py-2 text-xs font-montserrat font-semibold text-neutral-600 hover:text-neutral-900 rounded-xl hover:bg-neutral-100 transition-colors cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="submit"
+                              disabled={!newProgramName.trim()}
+                              className="min-h-[42px] px-5 py-2 bg-[#b3811b] hover:bg-[#996e17] disabled:opacity-50 text-white text-xs font-montserrat font-bold uppercase tracking-wider rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                              Add Program
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Ready Notification */}
                   <div className="p-4 bg-gradient-to-r from-[#fffbf2] to-[#fff8eb] border border-[#eed57c]/40 rounded-2xl text-neutral-700 flex items-start gap-3 shadow-xs">
                     <div className="w-7 h-7 rounded-full bg-[#b3811b]/15 text-[#b3811b] flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-4 h-4 text-[#b3811b]" />
@@ -1627,7 +2118,7 @@ function EditorPageContent() {
                         Schedule Ready For Your Invitation
                       </div>
                       <div className="text-[11px] text-neutral-600 mt-0.5 leading-relaxed">
-                        Both celebrations are automatically styled and presented with auspicious timestamps on your guest invitation scroll. To change dates or venues, simply update them anytime in the <strong>Dates & Venues</strong> section.
+                        All programs are styled and presented with auspicious timestamps on your guest invitation scroll. Changes update immediately in the live preview.
                       </div>
                     </div>
                   </div>
@@ -1978,7 +2469,7 @@ function EditorPageContent() {
       </div>
 
       {/* Mobile Sticky Navigation Toggle */}
-      <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-auto px-4">
+      <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-auto px-4">
         <button
           type="button"
           onClick={() => {
@@ -2005,23 +2496,23 @@ function EditorPageContent() {
       </div>
       {/* Delete Draft Confirmation Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-zinc-150 p-6 rounded-[28px] w-full max-w-sm flex flex-col shadow-2xl relative animate-in fade-in zoom-in duration-200">
+        <div className="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
+          <div className="bg-white border border-zinc-150 p-5 sm:p-6 rounded-[28px] w-full max-w-sm max-h-[92vh] overflow-y-auto flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200">
             <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
               <Trash2 className="w-5 h-5 text-red-600" />
             </div>
-            <h3 className="font-sans text-lg font-bold text-zinc-900 text-center mb-1">
+            <h3 className="font-sans text-base sm:text-lg font-bold text-zinc-900 text-center mb-1">
               DELETE DRAFT
             </h3>
-            <p className="text-zinc-500 text-xs text-center mb-6 leading-relaxed font-sans">
+            <p className="text-zinc-500 text-xs text-center mb-5 leading-relaxed font-sans px-1">
               Are you sure you want to delete this draft? Its data will be permanently deleted from Supabase. This action cannot be undone.
             </p>
-            <div className="flex gap-3 justify-center">
+            <div className="flex gap-2.5 justify-center">
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(false)}
                 disabled={isDeletingDraft}
-                className="min-h-[44px] px-5 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold text-xs tracking-wider uppercase rounded-xl transition-colors cursor-pointer flex-1 font-sans disabled:opacity-50 flex items-center justify-center"
+                className="min-h-[44px] px-4 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-bold text-xs tracking-wider uppercase rounded-xl transition-colors cursor-pointer flex-1 font-sans disabled:opacity-50 flex items-center justify-center"
               >
                 Cancel
               </button>
@@ -2029,7 +2520,7 @@ function EditorPageContent() {
                 type="button"
                 onClick={handleDeleteDraft}
                 disabled={isDeletingDraft}
-                className="min-h-[44px] px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs tracking-wider uppercase rounded-xl transition-all cursor-pointer flex-1 shadow-md font-sans disabled:opacity-50 flex items-center justify-center gap-1.5"
+                className="min-h-[44px] px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs tracking-wider uppercase rounded-xl transition-all cursor-pointer flex-1 shadow-md font-sans disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 {isDeletingDraft ? (
                   <>
@@ -2039,6 +2530,93 @@ function EditorPageContent() {
                 ) : (
                   "Delete"
                 )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Save or Delete Draft Confirmation Modal (When user gets back) */}
+      {showSaveOrDeleteModal && (
+        <div
+          className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
+          onClick={() => setShowSaveOrDeleteModal(false)}
+        >
+          <div
+            className="bg-white border border-[#eed57c]/40 p-5 sm:p-7 rounded-[28px] w-full max-w-sm sm:max-w-md max-h-[92vh] overflow-y-auto flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top-Right Dismiss Button */}
+            <button
+              type="button"
+              onClick={() => setShowSaveOrDeleteModal(false)}
+              className="absolute right-4 top-4 p-1.5 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer"
+              title="Close"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#fef9ee] to-[#faedd3] border border-[#eed57c] text-[#b3811b] flex items-center justify-center mx-auto mb-3 shadow-xs">
+              <Save className="w-5 h-5 sm:w-6 sm:h-6 text-[#b3811b]" />
+            </div>
+
+            <h3 className="font-cinzel text-base sm:text-lg font-bold text-neutral-900 text-center tracking-wide">
+              SAVE OR DELETE DRAFT?
+            </h3>
+
+            <p className="font-sans text-xs text-neutral-600 text-center leading-relaxed mt-1 mb-5 px-1 sm:px-2">
+              Would you like to save your edits as a draft to your dashboard, or delete this draft before leaving?
+            </p>
+
+            <div className="space-y-2.5 sm:space-y-3">
+              {/* Save Draft Option */}
+              <button
+                type="button"
+                onClick={handleSaveAndExit}
+                disabled={isExitingAction !== null}
+                className="w-full min-h-[46px] sm:min-h-[48px] py-3 px-4 bg-gradient-to-r from-[#d4b060] to-[#b3811b] hover:from-[#c59b27] hover:to-[#9e7116] text-white rounded-xl sm:rounded-2xl font-montserrat text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md disabled:opacity-50 active:scale-[0.99]"
+              >
+                {isExitingAction === "saving" ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Saving Draft...</span>
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-4 h-4" />
+                    <span>Save Draft & Exit</span>
+                  </>
+                )}
+              </button>
+
+              {/* Delete Draft Option */}
+              <button
+                type="button"
+                onClick={handleDeleteAndExit}
+                disabled={isExitingAction !== null}
+                className="w-full min-h-[46px] sm:min-h-[48px] py-3 px-4 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-xl sm:rounded-2xl font-montserrat text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 active:scale-[0.99]"
+              >
+                {isExitingAction === "deleting" ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
+                    <span>Deleting Draft...</span>
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="w-4 h-4 text-red-600" />
+                    <span>{isEditMode ? "Discard Changes & Exit" : "Delete Draft & Exit"}</span>
+                  </>
+                )}
+              </button>
+
+              {/* Keep Editing */}
+              <button
+                type="button"
+                onClick={() => setShowSaveOrDeleteModal(false)}
+                disabled={isExitingAction !== null}
+                className="w-full py-2.5 text-neutral-500 hover:text-neutral-800 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer text-center font-montserrat disabled:opacity-50 mt-0.5"
+              >
+                Keep Editing
               </button>
             </div>
           </div>

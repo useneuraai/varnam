@@ -7,7 +7,7 @@ import MusicToggle from "@/components/animations/MusicToggle";
 import DoorReveal from "@/components/animations/DoorReveal";
 import { Calendar, MapPin, Send, MessageSquare, Check, X, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TEMPLATES } from "@/lib/templates";
+import { TEMPLATES, getVenueMapUrls } from "@/lib/templates";
 
 export default function InviteClient({ invitation }: { invitation: InvitationRecord }) {
   const [isDoorOpened, setIsDoorOpened] = useState(false);
@@ -175,9 +175,7 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
 
         {/* Google Maps directions */}
         <a
-          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-            invitation.wedding_venue
-          )}`}
+          href={getVenueMapUrls(invitation.gmap_coordinates, invitation.wedding_venue).searchUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 flex flex-col items-center gap-1 text-gold-300 hover:text-gold-200 transition-colors py-1 text-center"

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass } from "@/lib/templates";
+import { TemplateData, getNameFontSizeClass, getCoupleFooterFontSizeClass, getVenueMapUrls, getTemplateTimelineEvents } from "@/lib/templates";
 import {
   MapPin,
   Calendar,
@@ -289,14 +289,11 @@ export default function KalyanaMandapamTemplate({
   const [rsvpSaved, setRsvpSaved] = useState(false);
 
   // Google Maps navigation link
-  const venueLocation =
-    data.gmap_coordinates || data.wedding_venue || "Sri Krishna Mahal Chromepet Chennai";
-  const gmapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    venueLocation
-  )}`;
-  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-    venueLocation
-  )}&t=m&z=15&output=embed&iwloc=near`;
+  const { searchUrl: gmapSearchUrl, embedUrl: mapEmbedUrl } = getVenueMapUrls(
+    data.gmap_coordinates,
+    data.wedding_venue,
+    "Sri Krishna Mahal Chromepet Chennai"
+  );
 
   return (
     <div
@@ -539,43 +536,7 @@ export default function KalyanaMandapamTemplate({
           <RoyalWeddingTimeline
             eyebrow="AUSPICIOUS TIMINGS"
             title="Wedding Program"
-            events={[
-              {
-                id: 1,
-                sequence: 1,
-                time: "19 DEC · 06:00 PM",
-                name: "Nichayathartham",
-                venue: data.wedding_venue || "Sri Krishna Mahal",
-                description: "Formal engagement & ring exchange ceremony",
-              },
-              {
-                id: 2,
-                sequence: 2,
-                time: "20 DEC · 06:00 AM",
-                name: "Janavasam & Oonjal",
-                venue: data.wedding_venue || "Sri Krishna Mahal",
-                description: "Groom procession & traditional swing rituals",
-              },
-              {
-                id: 3,
-                sequence: 3,
-                time: `${weddingDateInfo.day} ${weddingDateInfo.month} · ${weddingDateInfo.time}`,
-                name: "Kalyana Muhurtham",
-                venue: data.wedding_venue || "Sri Krishna Mahal",
-                description: "Mangalya Dharanam & Saptapadi vows",
-                isMuhurtham: true,
-              },
-              {
-                id: 4,
-                sequence: 4,
-                time: data.reception_date
-                  ? `${parseDate(data.reception_date).day} ${parseDate(data.reception_date).month} · ${parseDate(data.reception_date).time}`
-                  : "20 DEC · 06:30 PM",
-                name: "Nalangu & Reception",
-                venue: (data as any).reception_venue || data.wedding_venue || "Sri Krishna Mahal",
-                description: "Gala reception & grand celebratory feast",
-              },
-            ]}
+            events={getTemplateTimelineEvents(data, data.wedding_venue || "Sri Krishna Mahal")}
           />
         </section>
 

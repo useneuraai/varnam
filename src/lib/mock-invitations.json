@@ -3232,7 +3232,7 @@
     "sangeet_enabled": "no",
     "reception_date": "2027-01-22T16:36:57.168Z",
     "reception_venue": "Grand Ballroom, Sri Krishna Mahal, Chennai",
-    "wedding_events": "[{\"id\":\"evt-1792413700256\",\"title\":\"Mangala Snanam\",\"subtitle\":\"Auspicious Sacred Dawn Prayers\",\"date\":\"22 Jan 2027\",\"time\":\"07:00 AM\",\"venue\":\"The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028\"}]",
+    "wedding_events": "[{\"id\":\"evt-1792413700256\",\"title\":\"Wedding\",\"subtitle\":\"Sacred Muhurtham & Vows\",\"date\":\"22 Jan 2027\",\"time\":\"07:00 AM\",\"venue\":\"The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028\"}]",
     "gmap_coordinates": "Sri Krishna Mahal Chromepet Chennai",
     "music_enabled": "yes",
     "slideshow_enabled": "yes",

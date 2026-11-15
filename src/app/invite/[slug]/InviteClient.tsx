@@ -5,6 +5,7 @@ import { templatesMap } from "@/templates";
 import { InvitationRecord } from "@/lib/db";
 import MusicToggle from "@/components/animations/MusicToggle";
 import DoorReveal from "@/components/animations/DoorReveal";
+import VideoOpeningAnimation, { getOpeningAnimationVideo } from "@/components/animations/VideoOpeningAnimation";
 import { Calendar, MapPin, Send, MessageSquare, Check, X, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TEMPLATES, getVenueMapUrls } from "@/lib/templates";
@@ -136,14 +137,23 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
         </div>
       )}
 
-      {/* 3D Double Door Reveal Entrance */}
+      {/* Opening Animation: Video for supported templates, DoorReveal fallback */}
       {!isDoorOpened && (
-        <DoorReveal
-          brideName={invitation.bride_name}
-          groomName={invitation.groom_name}
-          templateSlug={invitation.template_slug}
-          onOpen={() => setIsDoorOpened(true)}
-        />
+        getOpeningAnimationVideo(invitation.template_slug) ? (
+          <VideoOpeningAnimation
+            templateSlug={invitation.template_slug}
+            brideName={invitation.bride_name}
+            groomName={invitation.groom_name}
+            onComplete={() => setIsDoorOpened(true)}
+          />
+        ) : (
+          <DoorReveal
+            brideName={invitation.bride_name}
+            groomName={invitation.groom_name}
+            templateSlug={invitation.template_slug}
+            onOpen={() => setIsDoorOpened(true)}
+          />
+        )
       )}
 
       {/* Template Component */}
@@ -240,8 +250,8 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
 
 
 
-      {/* Dynamic Background Music - Only play after doors open */}
-      {isDoorOpened && invitation.music_enabled !== "no" && (
+      {/* Dynamic Background Music - Only play for non-video templates (video templates use their native audio in opening animation) */}
+      {isDoorOpened && invitation.music_enabled !== "no" && !getOpeningAnimationVideo(invitation.template_slug) && (
         <MusicToggle audioUrl={invitation.music_url} autoPlay={true} />
       )}
 

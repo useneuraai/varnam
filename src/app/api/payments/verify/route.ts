@@ -3,7 +3,7 @@ import crypto from "crypto";
 import { razorpay } from "@/lib/razorpay";
 import { upsertInvitation, savePayment, updateOrderStatus, getOrderByProviderOrderId, getPaymentByProviderPaymentId } from "@/lib/db";
 import { getTemplateBySlug } from "@/lib/templates";
-import { getUserIdFromAuthHeader } from "@/lib/auth";
+import { getUserIdFromAuthHeader, isFreeAccessUser } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 // In-memory mutex to ensure atomic handling under simultaneous verification requests
@@ -47,6 +47,76 @@ export async function POST(req: NextRequest) {
     const finalUserId = tokenUserId || bodyUserId || undefined;
     if (!finalUserId) {
       return NextResponse.json({ message: "Unauthorized: Missing authenticated session" }, { status: 401 });
+    }
+
+    // Complimentary VIP access bypass for authorized user account
+    if (isFreeAccessUser(finalUserId)) {
+      const freeOrderId = razorpay_order_id || `order_free_${Date.now()}`;
+      const freePaymentId = `pay_free_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+      const finalSlug = existingSlug || Math.random().toString(36).substring(2, 9);
+
+      const savedInvitation = await upsertInvitation({
+        template_slug: template.slug,
+        user_id: finalUserId,
+        slug: finalSlug,
+        status: "published",
+        is_paid: true,
+        payment_id: freePaymentId,
+        order_id: freeOrderId,
+        bride_name: formData.bride_name,
+        groom_name: formData.groom_name,
+        wedding_date: formData.wedding_date,
+        wedding_venue: formData.wedding_venue,
+        quote: formData.quote || undefined,
+        family_names: formData.family_names || undefined,
+        rsvp_phone: formData.rsvp_phone || undefined,
+        custom_message: formData.custom_message || undefined,
+        music_url: formData.music_url || template.previewMusicUrl,
+
+        // Licensed Event Features
+        bg_image_url: formData.bg_image_url || undefined,
+        slideshow_images: formData.slideshow_images || undefined,
+        dress_code: formData.dress_code || undefined,
+        transport_info: formData.transport_info || undefined,
+        scratch_enabled: formData.scratch_enabled || "no",
+        sangeet_enabled: formData.sangeet_enabled || "no",
+        sangeet_date: formData.sangeet_date || undefined,
+        sangeet_venue: formData.sangeet_venue || undefined,
+        reception_date: formData.reception_date || undefined,
+        reception_venue: formData.reception_venue || undefined,
+        wedding_events: formData.wedding_events || undefined,
+        gmap_coordinates: formData.gmap_coordinates || undefined,
+        music_enabled: formData.music_enabled || "yes",
+        slideshow_enabled: formData.slideshow_enabled || "yes",
+        dress_code_enabled: formData.dress_code_enabled || "yes",
+        transport_enabled: formData.transport_enabled || "yes",
+        custom_sections: formData.custom_sections || "",
+        content_json: formData,
+      });
+
+      try {
+        await savePayment({
+          user_id: finalUserId,
+          invitation_slug: finalSlug,
+          amount_inr: 0,
+          currency: "INR",
+          status: "captured",
+          provider_payment_id: freePaymentId,
+          provider_order_id: freeOrderId,
+          metadata: {
+            template_slug: template.slug,
+            account_type: "free_vip",
+          },
+        });
+      } catch (err) {
+        console.warn("Could not save complimentary payment record:", err);
+      }
+
+      return NextResponse.json({
+        success: true,
+        slug: savedInvitation.slug,
+        invitation: savedInvitation,
+      });
     }
 
     // Idempotency check: if this payment has already been verified and processed

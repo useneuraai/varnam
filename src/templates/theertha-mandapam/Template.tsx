@@ -423,31 +423,6 @@ export default function TheerthaMandapamTemplate({
     >
       <LotusAndJasmineOverlay />
 
-      {/* Floating Sound Toggle */}
-      <div className="fixed top-6 right-6 z-50">
-        <button
-          onClick={toggleMusic}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-[#eed57c]/70 shadow-[0_4px_18px_rgba(0,0,0,0.8)] text-[#eed57c] hover:border-white hover:scale-105 transition-all duration-300 cursor-pointer"
-          title="Toggle Music"
-        >
-          {isPlaying ? (
-            <>
-              <Volume2 className="w-3.5 h-3.5 text-[#2dd4bf] animate-pulse" />
-              <span className="text-[10px] tracking-widest font-marcellus font-bold uppercase text-[#fff2b2]">
-                Sound On
-              </span>
-            </>
-          ) : (
-            <>
-              <VolumeX className="w-3.5 h-3.5 text-zinc-400" />
-              <span className="text-[10px] tracking-widest font-marcellus text-zinc-400 uppercase">
-                Sound Off
-              </span>
-            </>
-          )}
-        </button>
-      </div>
-
       {/* Main Unified Responsive Mobile & Tablet Template Container */}
       <div className="relative w-full max-w-[440px] md:max-w-[580px] lg:max-w-[440px] shadow-[0_0_90px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col bg-[#051c1a]">
         {/* ===================================================================== */}

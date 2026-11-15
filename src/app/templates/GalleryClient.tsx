@@ -219,7 +219,9 @@ export default function GalleryClient() {
                           <span className="text-[10px] text-zinc-400 uppercase tracking-widest font-extrabold">
                             {tpl.category === "Premium" || tpl.price === 999 ? "Premium License" : "Classic License"}
                           </span>
-                          <span className="text-lg text-zinc-950 font-extrabold font-serif">₹{tpl.price}</span>
+                          <span className={`text-lg font-extrabold font-serif ${user?.id === "89179c40-dc40-4406-aba2-f598583ce573" ? "text-emerald-600" : "text-zinc-950"}`}>
+                            {user?.id === "89179c40-dc40-4406-aba2-f598583ce573" ? "FREE" : `₹${tpl.price}`}
+                          </span>
                         </div>
                         
                         <div className="flex flex-col gap-2 w-full">

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getInvitationBySlug, publishInvitation } from "@/lib/db";
-import { getUserIdFromAuthHeader } from "@/lib/auth";
+import { getInvitationBySlug, publishInvitation, updateInvitation } from "@/lib/db";
+import { getUserIdFromAuthHeader, isFreeAccessUser } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 export async function POST(
@@ -31,10 +31,14 @@ export async function POST(
     }
 
     if (!invitation.is_paid) {
-      return NextResponse.json(
-        { message: "Payment required. You must complete checkout before publishing this invitation." },
-        { status: 403 }
-      );
+      if (isFreeAccessUser(userId)) {
+        await updateInvitation(slug, { is_paid: true, status: "published" });
+      } else {
+        return NextResponse.json(
+          { message: "Payment required. You must complete checkout before publishing this invitation." },
+          { status: 403 }
+        );
+      }
     }
 
     const published = await publishInvitation(slug, userId);

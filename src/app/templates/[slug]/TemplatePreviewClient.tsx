@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { ArrowLeft, Wand2, Smartphone, Tablet, Monitor } from "lucide-react";
 import { getTemplateBySlug, getDefaultTemplateData } from "@/lib/templates";
 import { templatesMap } from "@/templates";
+import { supabase } from "@/lib/supabase";
 import MusicToggle from "@/components/animations/MusicToggle";
 
 interface TemplatePreviewClientProps {
@@ -23,9 +24,16 @@ export default function TemplatePreviewClient({ slug }: TemplatePreviewClientPro
   const [clientType, setClientType] = useState<"mobile" | "tablet" | "laptop">("laptop");
   const [device, setDevice] = useState<"mobile" | "tablet" | "desktop">("desktop");
   const [mounted, setMounted] = useState(false);
+  const [isFreeUser, setIsFreeUser] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user?.id === "89179c40-dc40-4406-aba2-f598583ce573") {
+        setIsFreeUser(true);
+      }
+    });
 
     const detectDevice = () => {
       const width = window.innerWidth;
@@ -141,7 +149,9 @@ export default function TemplatePreviewClient({ slug }: TemplatePreviewClientPro
 
         {/* Right Side: Price + CTA Button */}
         <div className="flex items-center gap-2 sm:gap-4">
-          <span className="hidden sm:inline text-zinc-800 text-xs sm:text-sm font-bold">₹{template.price}</span>
+          <span className="hidden sm:inline text-zinc-800 text-xs sm:text-sm font-bold">
+            {isFreeUser ? "FREE" : `₹${template.price}`}
+          </span>
           <Link
             href={`/editor/${template.slug}`}
             className="bg-zinc-900 text-white text-[9.5px] sm:text-xs tracking-widest uppercase font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 hover:bg-zinc-800 transition-all duration-300 flex items-center gap-1.5 rounded-full"

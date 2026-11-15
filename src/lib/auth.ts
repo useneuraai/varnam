@@ -23,6 +23,17 @@ function pruneExpiredTokens() {
   }
 }
 
+// Whitelist of accounts with complimentary/free access to all templates
+export const FREE_ACCESS_USER_IDS = new Set<string>([
+  "89179c40-dc40-4406-aba2-f598583ce573",
+  ...(process.env.FREE_ACCESS_USER_IDS ? process.env.FREE_ACCESS_USER_IDS.split(",").map((s) => s.trim()) : []),
+]);
+
+export function isFreeAccessUser(userId?: string | null): boolean {
+  if (!userId) return false;
+  return FREE_ACCESS_USER_IDS.has(userId);
+}
+
 /**
  * Validates the user session from the Authorization header using Supabase Auth.
  * Rejects unverified, forged, or expired tokens.

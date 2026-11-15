@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { razorpay } from "@/lib/razorpay";
 import { getTemplateBySlug } from "@/lib/templates";
 import { createOrder, getInvitationBySlug, updateInvitation } from "@/lib/db";
-import { getUserIdFromAuthHeader } from "@/lib/auth";
+import { getUserIdFromAuthHeader, isFreeAccessUser } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
@@ -28,6 +28,17 @@ export async function POST(req: NextRequest) {
 
     if (!userId) {
       return NextResponse.json({ message: "Unauthorized: Please log in to checkout" }, { status: 401 });
+    }
+
+    // Complimentary VIP access for whitelisted accounts
+    if (isFreeAccessUser(userId)) {
+      return NextResponse.json({
+        id: `order_free_${Date.now()}`,
+        amount: 0,
+        currency: "INR",
+        isFree: true,
+        message: "Free VIP access granted for all templates",
+      });
     }
 
     // Check invitation ownership if invitationSlug provided

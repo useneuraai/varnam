@@ -187,6 +187,7 @@ function EditorPageContent() {
   
   // Auth state
   const [user, setUser] = useState<any>(null);
+  const isFreeUser = user?.id === "89179c40-dc40-4406-aba2-f598583ce573";
   const [loadingAuth, setLoadingAuth] = useState(true);
 
   useEffect(() => {
@@ -1156,6 +1157,30 @@ function EditorPageContent() {
 
       const orderData = await orderRes.json();
 
+      // Free VIP access entitlement: bypass Razorpay modal and publish directly
+      if (orderData.isFree) {
+        const verifyResponse = await authenticatedFetch("/api/payments/verify", {
+          method: "POST",
+          body: JSON.stringify({
+            isFree: true,
+            razorpay_order_id: orderData.id,
+            formData,
+            templateSlug: template.slug,
+            userId: user?.id,
+            existingSlug: editSlug || draftSlug,
+          }),
+        });
+
+        if (!verifyResponse.ok) {
+          const err = await verifyResponse.json();
+          throw new Error(err.message || "Failed to publish complimentary invitation.");
+        }
+
+        const verifyResult = await verifyResponse.json();
+        router.push(`/success/${verifyResult.slug}`);
+        return;
+      }
+
       // 2. Ensure Razorpay client SDK is loaded
       const isLoaded = await loadRazorpayScript();
       if (!isLoaded || !(window as any).Razorpay) {
@@ -1457,7 +1482,7 @@ function EditorPageContent() {
           )}
 
           <div className="bg-[#fffcf9] border border-[#eed57c]/30 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl shadow-sm">
-            <span className="font-cinzel text-[#b3811b] font-bold tracking-wide text-xs">₹{template.price}</span>
+            <span className="font-cinzel text-[#b3811b] font-bold tracking-wide text-xs">{isFreeUser ? "FREE" : `₹${template.price}`}</span>
           </div>
         </div>
       </header>
@@ -2378,7 +2403,13 @@ function EditorPageContent() {
                 ) : (
                   <>
                     <CreditCard className="w-4 h-4" />
-                    {isArchived ? "ARCHIVED (LOCKED)" : isEditMode ? "SAVE CHANGES" : `PROCEED TO PAYMENT (₹${template.price})`}
+                    {isArchived
+                      ? "ARCHIVED (LOCKED)"
+                      : isEditMode
+                      ? "SAVE CHANGES"
+                      : isFreeUser
+                      ? "PUBLISH INVITATION (FREE ACCESS)"
+                      : `PROCEED TO PAYMENT (₹${template.price})`}
                   </>
                 )}
               </button>

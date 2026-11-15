@@ -314,6 +314,100 @@ export interface TemplateDefinition {
 
 export const TEMPLATES: TemplateDefinition[] = [
   {
+    slug: "sage-classic",
+    name: "Sage Classic",
+    description:
+      "Regal sage green classic wedding invitation featuring grand archway with hanging golden bells, white lilies, mint roses, traditional dholak drums, golden wax seal scratch reveal, and royal timings program.",
+    category: "Classic",
+    religion: "",
+    language: "",
+    price: 799,
+    thumbnailUrl: "/images/sage-classic/hero.jpg",
+    previewMusicUrl:
+      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
+    fields: [
+      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Ananya", required: true },
+      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Siddharth", required: true },
+      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
+      {
+        id: "wedding_venue",
+        label: "Wedding Venue",
+        type: "textarea",
+        placeholder: "The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028",
+        required: true,
+      },
+      {
+        id: "quote",
+        label: "Wedding Verse / Quote",
+        type: "text",
+        placeholder: "Two souls united amidst royal sage blossoms and auspicious traditions, embarking on an eternal sacred journey together.",
+        required: false,
+      },
+      {
+        id: "family_names",
+        label: "Welcoming Families",
+        type: "text",
+        placeholder: "The Sundararajan & Ranganathan Families",
+        required: false,
+      },
+      { id: "rsvp_phone", label: "RSVP Contact", type: "text", placeholder: "+91 98401 23456", required: true },
+      {
+        id: "custom_message",
+        label: "Ceremonial Note",
+        type: "textarea",
+        placeholder: "We seek your gracious presence and heartfelt blessings on our special day.",
+        required: false,
+      },
+    ],
+  },
+  {
+    slug: "lavender-classic",
+    name: "Lavender Classic",
+    description:
+      "Regal wisteria classic wedding invitation featuring grand lavender palace archway, 3D hanging wisteria flowers, purple peony blossoms, golden wax seal scratch reveal, and royal timings program.",
+    category: "Classic",
+    religion: "",
+    language: "",
+    price: 799,
+    thumbnailUrl: "/images/lavender-classic/hero.jpg",
+    previewMusicUrl:
+      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
+    fields: [
+      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Ananya", required: true },
+      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Siddharth", required: true },
+      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
+      {
+        id: "wedding_venue",
+        label: "Wedding Venue",
+        type: "textarea",
+        placeholder: "The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028",
+        required: true,
+      },
+      {
+        id: "quote",
+        label: "Wedding Verse / Quote",
+        type: "text",
+        placeholder: "Two souls united amidst royal wisteria blossoms and sacred blessings, embarking on an eternal auspicious journey together.",
+        required: false,
+      },
+      {
+        id: "family_names",
+        label: "Welcoming Families",
+        type: "text",
+        placeholder: "The Sundararajan & Ranganathan Families",
+        required: false,
+      },
+      { id: "rsvp_phone", label: "RSVP Contact", type: "text", placeholder: "+91 98401 23456", required: true },
+      {
+        id: "custom_message",
+        label: "Ceremonial Note",
+        type: "textarea",
+        placeholder: "We seek your gracious presence and heartfelt blessings on our special day.",
+        required: false,
+      },
+    ],
+  },
+  {
     slug: "rose-classic",
     name: "Rose Classic",
     description:
@@ -847,6 +941,12 @@ export const getTemplateBySlug = (slug: string): TemplateDefinition | undefined 
       "marigold-vizha": "marigold-festive",
 
       // Historical name aliases & variants
+      "pista-classic": "sage-classic",
+      "mint-classic": "sage-classic",
+      "emerald-classic": "sage-classic",
+      "lilac-classic": "lavender-classic",
+      "purple-classic": "lavender-classic",
+      "wisteria-classic": "lavender-classic",
       "royal-classic": "red-classic",
       "classic-rose": "rose-classic",
       "swarna-rose": "rose-classic",

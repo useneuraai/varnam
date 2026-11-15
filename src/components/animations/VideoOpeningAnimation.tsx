@@ -25,6 +25,14 @@ const VIDEO_MAP: Record<string, string> = {
   "theertha-mandapam": "/videos/opening-animations/lotus-swans.mp4",
   "palace-garden": "/videos/opening-animations/palace-garden.mp4",
   "mayura-classic": "/videos/opening-animations/mayura-classic.mp4",
+
+  // Crimson Red (uses red classic opening animation)
+  "crimson-red": "/videos/opening-animations/red-classic.mp4",
+  "kamalam-kalyanam": "/videos/opening-animations/red-classic.mp4",
+
+  // Classical Gold
+  "classical-gold": "/videos/opening-animations/classical-gold.mp4",
+  "kadhal-editorial": "/videos/opening-animations/classical-gold.mp4",
 };
 
 /**
@@ -94,6 +102,8 @@ export default function VideoOpeningAnimation({
           sub: "திருக்கல்யாண அழைப்பிதழ்",
         };
       case "red-classic":
+      case "crimson-red":
+      case "kamalam-kalyanam":
         return {
           bg: "bg-gradient-to-br from-[#2a0101] via-[#150000] to-[#000000]",
           text: "text-[#eed57c]",
@@ -133,6 +143,15 @@ export default function VideoOpeningAnimation({
           ring: "border-[#eed57c]/50",
           glow: "shadow-[0_0_40px_rgba(238,213,124,0.3)]",
           sub: "REGAL PEACOCK SANCTUM",
+        };
+      case "classical-gold":
+      case "kadhal-editorial":
+        return {
+          bg: "bg-gradient-to-br from-[#1a1204] via-[#0d0902] to-[#000000]",
+          text: "text-[#eed57c]",
+          ring: "border-[#eed57c]/50",
+          glow: "shadow-[0_0_40px_rgba(238,213,124,0.3)]",
+          sub: "ROYAL GOLDEN SANCTUM",
         };
       default:
         return {

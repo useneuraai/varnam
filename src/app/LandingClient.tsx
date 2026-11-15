@@ -69,6 +69,14 @@ const getCardStyles = (offset: number, isMobile: boolean) => {
 
 const getCoupleName = (slug: string) => {
   switch (slug) {
+    case "sage-classic":
+    case "pista-classic":
+    case "mint-classic":
+    case "emerald-classic":
+    case "lavender-classic":
+    case "lilac-classic":
+    case "purple-classic":
+    case "wisteria-classic":
     case "rose-classic":
     case "classic-rose":
     case "swarna-rose":
@@ -115,6 +123,16 @@ const getCoupleName = (slug: string) => {
 
 const getCategoryName = (template: any) => {
   switch (template.slug) {
+    case "sage-classic":
+    case "pista-classic":
+    case "mint-classic":
+    case "emerald-classic":
+      return "Royal Sage Classic";
+    case "lavender-classic":
+    case "lilac-classic":
+    case "purple-classic":
+    case "wisteria-classic":
+      return "Royal Wisteria Classic";
     case "rose-classic":
     case "classic-rose":
     case "swarna-rose":

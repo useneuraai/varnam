@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Runiga";
+  src: url("/fonts/Runiga.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bilgin";
+  src: url("/fonts/bilgin.otf") format("opentype"),
+       url("/fonts/bilgin.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Meliding";
+  src: url("/fonts/meliding.ttf") format("truetype"),
+       url("/fonts/Maleding.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
@@ -13,6 +39,9 @@
   --font-great-vibes: var(--font-great-vibes);
   --font-suranna: "Suranna", serif;
   --font-ramabhadra: "Ramabhadra", sans-serif;
+  --font-runiga: "Runiga", serif;
+  --font-bilgin: "Bilgin", serif;
+  --font-meliding: "Meliding", cursive;
 
   --color-gold-50: #fefcf3;
   --color-gold-100: #fbf6df;
@@ -43,6 +72,18 @@ body {
   color: var(--foreground);
   overflow-x: clip;
   font-family: var(--font-inter), sans-serif;
+}
+
+.font-runiga {
+  font-family: "Runiga", serif;
+}
+
+.font-bilgin {
+  font-family: "Bilgin", serif;
+}
+
+.font-meliding {
+  font-family: "Meliding", "Maleding", cursive;
 }
 
 /* Custom Scrollbar */

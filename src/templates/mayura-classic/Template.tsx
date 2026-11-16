@@ -534,10 +534,10 @@ export default function MayuraClassicTemplate({
               <span className="text-xs text-[#9c6a1e]">❖</span>
               <div className="w-8 h-[1px] bg-gradient-to-l from-transparent via-[#9c6a1e] to-[#9c6a1e]" />
             </div>
-            <h2 className="font-cinzel text-xs sm:text-sm tracking-[0.3em] text-[#3d1a08] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <h2 className="font-bilgin text-xs sm:text-sm tracking-[0.3em] text-[#3d1a08] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               AN AUSPICIOUS CELEBRATION
             </h2>
-            <span className="font-marcellus text-[9.5px] sm:text-[10.5px] tracking-[0.25em] text-[#783e0a] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <span className="font-bilgin text-[9.5px] sm:text-[10.5px] tracking-[0.25em] text-[#783e0a] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               SHUBHA VIVAHA MUHURTHAM
             </span>
           </div>
@@ -550,30 +550,30 @@ export default function MayuraClassicTemplate({
               transform: `translateY(-${scrollProgress * 45}px)`,
             }}
           >
-            <p className="font-marcellus text-[10.5px] sm:text-[12px] tracking-[0.32em] text-[#783e0a] uppercase font-bold mb-2 drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
+            <p className="font-bilgin text-[10.5px] sm:text-[12px] tracking-[0.32em] text-[#783e0a] uppercase font-bold mb-2 drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
               WE ARE GETTING MARRIED
             </p>
 
             {/* Bride Name - Bigger, Free of Box */}
-            <h1 className={`font-cinzel ${getNameFontSizeClass(bride)} font-bold text-[#200a02] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-runiga ${getNameFontSizeClass(bride)} font-bold text-[#200a02] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
             {/* Weds Divider */}
             <div className="flex items-center justify-center gap-3 my-1.5 w-full">
               <div className="h-[1.5px] w-12 bg-gradient-to-r from-transparent via-[#9c6a1e] to-transparent" />
-              <span className="font-great-vibes text-3xl sm:text-4xl text-[#824610] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+              <span className="font-meliding text-4xl sm:text-5xl text-[#824610] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
                 weds
               </span>
               <div className="h-[1.5px] w-12 bg-gradient-to-l from-transparent via-[#9c6a1e] to-transparent" />
             </div>
 
             {/* Groom Name - Bigger, Free of Box */}
-            <h1 className={`font-cinzel ${getNameFontSizeClass(groom)} font-bold text-[#200a02] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-runiga ${getNameFontSizeClass(groom)} font-bold text-[#200a02] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
 
-            <div className="mt-3 text-[#783e0a] text-[10px] sm:text-[11px] font-cinzel tracking-[0.24em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
+            <div className="mt-3 text-[#783e0a] text-[10px] sm:text-[11px] font-bilgin tracking-[0.24em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
               ❖ ROYAL WEDDING CELEBRATION ❖
             </div>
           </div>
@@ -583,7 +583,7 @@ export default function MayuraClassicTemplate({
             className="relative z-20 flex flex-col items-center gap-1 transition-opacity duration-300 pb-1"
             style={{ opacity: Math.max(0, 1 - scrollProgress * 2) }}
           >
-            <span className="text-[9px] tracking-[0.3em] text-[#422005] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <span className="text-[9px] tracking-[0.3em] text-[#422005] uppercase font-bold font-bilgin drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               SCROLL TO CELEBRATE
             </span>
             <div className="w-4 h-6 rounded-full border border-[#9c6a1e] bg-white/40 flex items-start justify-center p-1 shadow-md">
@@ -710,13 +710,10 @@ export default function MayuraClassicTemplate({
             className="relative z-15 w-full max-w-[320px] flex flex-col items-center py-6 px-3"
           >
             {/* Top Luminous Badge */}
-            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-              ✦ AUSPICIOUS MUHURTHAM ✦
+            <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">✦ AUSPICIOUS MUHURTHAM ✦
             </span>
-            <h3 className="font-cinzel text-xl sm:text-2xl text-[#fff2b2] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-              Counting Down
-            </h3>
-            <span className="font-marcellus text-xs tracking-[0.24em] text-[#5eead4] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+            <h3 className="font-runiga text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Counting Down</h3>
+            <span className="font-bilgin text-xs tracking-[0.24em] text-[#5eead4] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
               To Eternal Togetherness
             </span>
             <GoldDivider className="my-2.5 opacity-90" />
@@ -738,10 +735,10 @@ export default function MayuraClassicTemplate({
                   className="py-4 px-2 rounded-2xl bg-white border border-[#d4af37]/45 shadow-[0_10px_25px_rgba(32,10,2,0.14)] flex flex-col items-center justify-center relative overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" />
-                  <span className="font-cormorant text-4xl sm:text-5xl font-bold text-[#200a02] tabular-nums leading-none">
+                  <span className="font-runiga text-4xl sm:text-5xl font-bold text-[#200a02] tabular-nums leading-none">
                     {String(unit.value).padStart(2, "0")}
                   </span>
-                  <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.22em] text-[#8a6314] uppercase font-bold mt-1.5 text-center">
+                  <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.22em] text-[#8a6314] uppercase font-bold mt-1.5 text-center">
                     {unit.label}
                   </span>
                 </motion.div>
@@ -791,15 +788,10 @@ export default function MayuraClassicTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex flex-col items-center z-15"
           >
-            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-              ✦ CHERISHED GLIMPSES ✦
+            <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">✦ CHERISHED GLIMPSES ✦
             </span>
-            <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-              Sweet Moments
-            </h2>
-            <p className="font-cormorant italic text-sm sm:text-base text-[#faedd0] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
-              Treasured memories of our journey together
-            </p>
+            <h2 className="font-runiga text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">Sweet Moments</h2>
+            <p className="font-bilgin italic text-sm sm:text-base text-[#faedd0] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">Treasured memories of our journey together</p>
 
             {/* 3D Borderless Photo Fan Slideshow */}
             <div
@@ -1020,12 +1012,9 @@ export default function MayuraClassicTemplate({
             <div className="w-full rounded-2xl bg-[#09171f]/95 backdrop-blur-md border-2 border-[#d4af37]/75 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-5 flex flex-col items-center text-center relative overflow-hidden">
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <span className="font-cinzel text-[10px] tracking-[0.24em] text-[#eed57c] uppercase font-bold">
-                ✦ WARM WISHES ✦
+              <span className="font-bilgin text-[10px] tracking-[0.24em] text-[#eed57c] uppercase font-bold">✦ WARM WISHES ✦
               </span>
-              <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-                Blessings &amp; RSVP
-              </h2>
+              <h2 className="font-runiga text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Blessings &amp; RSVP</h2>
               <GoldDivider className="my-2 opacity-90" />
               <p className="font-cormorant text-base sm:text-lg text-[#faedd0] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
                 Please grace our celebration with your presence &amp; blessings
@@ -1176,7 +1165,7 @@ export default function MayuraClassicTemplate({
             <span className="font-cinzel text-xs sm:text-sm tracking-[0.26em] text-[#eed57c] block mb-1 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               LOVE • TRADITION • ETERNITY
             </span>
-            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h4 className={`font-meliding ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 

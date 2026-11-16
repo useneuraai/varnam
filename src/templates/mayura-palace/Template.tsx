@@ -133,7 +133,7 @@ const SectionVignette = ({ hasSeam = true }: { hasSeam?: boolean }) => (
     {hasSeam && (
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/45 to-transparent" />
-        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
+        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-serif shadow-sm">
           ❖
         </span>
       </div>
@@ -440,7 +440,7 @@ export default function MayuraPalaceTemplate({
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen w-full bg-[#0a1824] text-[#faedd0] font-bilgin overflow-x-hidden selection:bg-[#93c5fd] selection:text-black flex flex-col items-center"
+      className="relative min-h-screen w-full bg-[#0a1824] text-[#faedd0] font-serif overflow-x-hidden selection:bg-[#93c5fd] selection:text-black flex flex-col items-center"
       style={{
         backgroundImage: "radial-gradient(ellipse at top, #112d3b 0%, #061117 100%)",
       }}
@@ -477,10 +477,10 @@ export default function MayuraPalaceTemplate({
               <span className="text-xs text-[#8a6314]">❖</span>
               <div className="w-8 h-[1px] bg-gradient-to-l from-transparent via-[#8a6314] to-[#8a6314]" />
             </div>
-            <h2 className="font-bilgin text-sm sm:text-base tracking-[0.32em] text-[#0b2135] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <h2 className="font-cinzel text-xs sm:text-sm tracking-[0.3em] text-[#0b2135] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               AN AUSPICIOUS CELEBRATION
             </h2>
-            <span className="font-bilgin text-[9px] sm:text-[10px] tracking-[0.25em] text-[#783e0a] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <span className="font-marcellus text-[9px] sm:text-[10px] tracking-[0.25em] text-[#783e0a] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               SHUBHA VIVAHA MUHURTHAM
             </span>
           </div>
@@ -493,30 +493,30 @@ export default function MayuraPalaceTemplate({
               transform: `translateY(-${scrollProgress * 45}px)`,
             }}
           >
-            <p className="font-bilgin text-[10.5px] sm:text-[12px] tracking-[0.32em] text-[#783e0a] uppercase font-bold mb-2 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+            <p className="font-marcellus text-[10.5px] sm:text-[12px] tracking-[0.32em] text-[#783e0a] uppercase font-bold mb-2 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
               WE ARE GETTING MARRIED
             </p>
 
             {/* Bride Name */}
-            <h1 className={`font-runiga ${getNameFontSizeClass(bride, "grand")} font-bold text-[#0b2135] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-cinzel ${getNameFontSizeClass(bride)} font-bold text-[#0b2135] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
             {/* Weds Divider */}
             <div className="flex items-center justify-center gap-3 my-1.5 w-full">
               <div className="h-[1.5px] w-12 bg-gradient-to-r from-transparent via-[#2563eb] to-transparent" />
-              <span className="font-meliding text-5xl sm:text-6xl md:text-7xl text-[#1e40af] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+              <span className="font-great-vibes text-3xl sm:text-4xl text-[#1e40af] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
                 weds
               </span>
               <div className="h-[1.5px] w-12 bg-gradient-to-l from-transparent via-[#2563eb] to-transparent" />
             </div>
 
             {/* Groom Name */}
-            <h1 className={`font-runiga ${getNameFontSizeClass(groom, "grand")} font-bold text-[#0b2135] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-cinzel ${getNameFontSizeClass(groom)} font-bold text-[#0b2135] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
 
-            <div className="mt-3 text-[#8a6314] text-xs sm:text-sm font-bilgin tracking-[0.26em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
+            <div className="mt-3 text-[#8a6314] text-[10px] sm:text-[11px] font-cinzel tracking-[0.24em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
               ❖ ROYAL WEDDING CELEBRATION ❖
             </div>
           </div>
@@ -537,7 +537,7 @@ export default function MayuraPalaceTemplate({
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none z-15" />
           <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
             <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/60 to-transparent" />
-            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/85 border border-[#eed57c]/60 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
+            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/85 border border-[#eed57c]/60 text-[8px] text-[#eed57c] font-serif shadow-sm">
               ❖
             </span>
           </div>
@@ -562,11 +562,11 @@ export default function MayuraPalaceTemplate({
           >
             <div className="absolute inset-1.5 border border-[#8f5e1a]/25 rounded-xl pointer-events-none" />
 
-            <span className="font-bilgin text-[10.5px] sm:text-[11px] tracking-[0.26em] text-[#783e0a] uppercase font-bold mb-1">
+            <span className="font-cinzel text-[10.5px] sm:text-[11px] tracking-[0.26em] text-[#783e0a] uppercase font-bold mb-1">
               ✦ DIVINE INVOCATION ✦
             </span>
 
-            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#0b2135] font-bold leading-relaxed tracking-wide drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] my-2 leading-snug">
+            <h2 className="font-cinzel text-lg sm:text-xl text-[#0b2135] font-bold leading-relaxed tracking-wide drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
               &ldquo;United by destiny,
               <br />
               blessed by grace.&rdquo;
@@ -580,16 +580,16 @@ export default function MayuraPalaceTemplate({
               className="w-16 h-[1.5px] bg-gradient-to-r from-transparent via-[#b3811b] to-transparent my-2.5"
             />
 
-            <p className="font-bilgin text-base sm:text-lg md:text-xl text-[#1e293b] leading-relaxed drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)] font-semibold italic font-medium italic max-w-[340px] leading-relaxed">
+            <p className="font-cormorant text-sm sm:text-base text-[#1e293b] leading-relaxed drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)] font-semibold italic">
               {quote}
             </p>
 
             {familyNames && (
               <div className="mt-3.5 pt-2.5 border-t border-[#b3811b]/30 w-full">
-                <span className="text-xs sm:text-sm font-bilgin tracking-widest text-[#783e0a] uppercase font-bold block mb-0.5">
+                <span className="text-[9.5px] font-cinzel tracking-widest text-[#783e0a] uppercase font-bold block mb-0.5">
                   With Heartfelt Blessings
                 </span>
-                <p className="font-runiga text-sm sm:text-base md:text-lg font-bold text-[#0b2135] font-bold tracking-wider leading-snug">
+                <p className="font-marcellus text-xs text-[#0b2135] font-bold tracking-wider leading-snug">
                   {familyNames}
                 </p>
               </div>
@@ -644,13 +644,13 @@ export default function MayuraPalaceTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[320px] flex flex-col items-center py-6 px-3"
           >
-            <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.28em] text-[#8a6314] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#8a6314] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               ✦ AUSPICIOUS MUHURTHAM ✦
             </span>
-            <h3 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#0b2135] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] font-bold">
+            <h3 className="font-cinzel text-xl sm:text-2xl text-[#0b2135] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]">
               Counting Down
             </h3>
-            <span className="font-bilgin text-xs tracking-[0.24em] text-[#1e3a5f] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <span className="font-marcellus text-xs tracking-[0.24em] text-[#1e3a5f] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               To Eternal Togetherness
             </span>
             <MinimalGoldDivider className="my-2.5 opacity-90" />
@@ -671,10 +671,10 @@ export default function MayuraPalaceTemplate({
                   className="py-4 px-2 rounded-2xl bg-white border border-[#d4af37]/45 shadow-[0_10px_25px_rgba(11,33,53,0.14)] flex flex-col items-center justify-center relative overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" />
-                  <span className="font-runiga text-5xl sm:text-6xl font-bold text-[#0b2135] tabular-nums leading-none">
+                  <span className="font-cormorant text-4xl sm:text-5xl font-bold text-[#0b2135] tabular-nums leading-none">
                     {String(unit.value).padStart(2, "0")}
                   </span>
-                  <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.22em] text-[#8a6314] uppercase font-bold mt-1.5 text-center">
+                  <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.22em] text-[#8a6314] uppercase font-bold mt-1.5 text-center">
                     {unit.label}
                   </span>
                 </motion.div>
@@ -682,7 +682,7 @@ export default function MayuraPalaceTemplate({
             </div>
 
             <div className="mt-4 px-4 py-1.5 rounded-full bg-white/92 backdrop-blur-sm border border-[#d4af37]/50 text-center shadow-md">
-              <span className="font-bilgin text-xs text-[#0b2135] font-semibold tracking-wider">
+              <span className="font-marcellus text-xs text-[#0b2135] font-semibold tracking-wider">
                 {weddingDateInfo.weekday}, {weddingDateInfo.day} {weddingDateInfo.month} · {weddingDateInfo.time}
               </span>
             </div>
@@ -724,13 +724,13 @@ export default function MayuraPalaceTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex flex-col items-center z-15"
           >
-            <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               ✦ CHERISHED GLIMPSES ✦
             </span>
-            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] font-bold">
+            <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
               Sweet Moments
             </h2>
-            <p className="font-bilgin italic text-base sm:text-lg md:text-xl text-[#faedd0] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+            <p className="font-cormorant italic text-sm sm:text-base text-[#faedd0] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
               Treasured memories of our journey together
             </p>
 
@@ -764,7 +764,7 @@ export default function MayuraPalaceTemplate({
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-black/85 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-bilgin font-bold">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-black/85 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-marcellus font-bold">
                   {activePhotoIdx + 1} / {momentsList.length}
                 </div>
               </div>
@@ -842,10 +842,10 @@ export default function MayuraPalaceTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[330px] sm:max-w-[350px] flex flex-col items-center"
           >
-            <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               ✦ CEREMONY LOCATION ✦
             </span>
-            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mb-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] font-bold">
+            <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mb-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
               Wedding Venue
             </h2>
             <MinimalGoldDivider className="mb-4 opacity-80" />
@@ -854,17 +854,17 @@ export default function MayuraPalaceTemplate({
             <div className="w-full rounded-2xl bg-[#09171f]/95 border-2 border-[#eed57c]/70 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-4 flex flex-col items-center text-center relative overflow-hidden backdrop-blur-md">
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <h3 className="font-runiga text-xl sm:text-2xl md:text-3xl font-bold text-[#fff2b2] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
+              <h3 className="font-cinzel text-base sm:text-lg font-bold text-[#fff2b2] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
                 {venueName}
               </h3>
 
-              <p className="font-bilgin text-base sm:text-lg md:text-xl text-[#faedd0] font-medium leading-relaxed max-w-[320px]">
+              <p className="font-marcellus text-xs sm:text-[13px] text-[#faedd0]/90 mt-1 mb-3.5 leading-relaxed max-w-[280px]">
                 {venueAddress}
               </p>
 
               <div className="relative w-full h-48 sm:h-52 rounded-xl overflow-hidden border border-[#eed57c]/50 shadow-md bg-[#0a161c] mb-3.5">
                 <div className="absolute top-0 inset-x-0 z-10 px-3 py-1 flex items-center justify-between text-[10px] bg-black/85 backdrop-blur-md border-b border-[#eed57c]/30">
-                  <span className="font-bilgin tracking-wider uppercase font-semibold text-[#fff2b2] flex items-center gap-1">
+                  <span className="font-cinzel tracking-wider uppercase font-semibold text-[#fff2b2] flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-[#eed57c]" />
                     Interactive Map
                   </span>
@@ -872,7 +872,7 @@ export default function MayuraPalaceTemplate({
                     href={gmapSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bilgin tracking-wider uppercase font-semibold text-[#eed57c] hover:underline flex items-center gap-1"
+                    className="font-cinzel tracking-wider uppercase font-semibold text-[#eed57c] hover:underline flex items-center gap-1"
                   >
                     <span>View Larger</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -883,14 +883,14 @@ export default function MayuraPalaceTemplate({
                   {isPreview ? (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-black/85 text-center p-3">
                       <MapPin className="w-7 h-7 text-[#eed57c] mb-1.5 animate-bounce" />
-                      <span className="font-bilgin text-sm text-[#fff2b2] font-semibold line-clamp-1">
+                      <span className="font-cinzel text-sm text-[#fff2b2] font-semibold line-clamp-1">
                         {data.wedding_venue || "The Leela Palace Courtyard"}
                       </span>
                       <a
                         href={gmapSearchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 px-3 py-1 rounded-full bg-[#eed57c]/20 border border-[#eed57c]/60 text-[#eed57c] text-[9.5px] font-bilgin font-semibold uppercase tracking-widest hover:bg-[#eed57c] hover:text-black transition"
+                        className="mt-2 px-3 py-1 rounded-full bg-[#eed57c]/20 border border-[#eed57c]/60 text-[#eed57c] text-[9.5px] font-cinzel font-semibold uppercase tracking-widest hover:bg-[#eed57c] hover:text-black transition"
                       >
                         Open in Maps ↗
                       </a>
@@ -911,7 +911,7 @@ export default function MayuraPalaceTemplate({
                 href={gmapSearchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-bilgin text-xs sm:text-sm font-bold uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-cinzel text-xs font-bold uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
               >
                 <Navigation className="w-3.5 h-3.5 fill-[#1c0f05]" />
                 <span>Get Directions</span>
@@ -940,14 +940,14 @@ export default function MayuraPalaceTemplate({
             <div className="w-full rounded-2xl bg-[#09171f]/95 backdrop-blur-md border-2 border-[#d4af37]/75 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-5 flex flex-col items-center text-center relative overflow-hidden">
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <span className="font-bilgin text-[10px] tracking-[0.24em] text-[#eed57c] uppercase font-bold">
+              <span className="font-cinzel text-[10px] tracking-[0.24em] text-[#eed57c] uppercase font-bold">
                 ✦ WARM WISHES ✦
               </span>
-              <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] font-bold">
+              <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                 Blessings &amp; RSVP
               </h2>
               <MinimalGoldDivider className="my-2 opacity-90" />
-              <p className="font-bilgin text-base sm:text-lg md:text-xl font-medium italic text-[#faedd0] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
+              <p className="font-cormorant text-base sm:text-lg text-[#faedd0] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
                 Please grace our celebration with your presence &amp; blessings
               </p>
 
@@ -956,10 +956,10 @@ export default function MayuraPalaceTemplate({
                   <div className="w-10 h-10 rounded-full bg-[#eed57c]/20 border-2 border-[#eed57c] flex items-center justify-center mx-auto mb-2 text-[#eed57c] shadow-md">
                     <Check className="w-5 h-5 stroke-[3]" />
                   </div>
-                  <h4 className="font-runiga text-lg sm:text-xl font-bold text-[#fff2b2] uppercase tracking-wider font-bold">
+                  <h4 className="font-cinzel text-base text-[#fff2b2] uppercase tracking-wider font-bold">
                     {rsvpStatus === "attending" ? "Thank You!" : "Response Received"}
                   </h4>
-                  <p className="font-bilgin text-sm sm:text-base text-[#faedd0] mt-1.5 leading-relaxed font-medium">
+                  <p className="font-cormorant text-sm sm:text-base text-[#faedd0] mt-1.5 leading-relaxed font-medium">
                     {rsvpStatus === "attending"
                       ? "We eagerly look forward to celebrating with you and receiving your heartfelt blessings."
                       : "Thank you for sending your warm wishes and blessings."}
@@ -971,7 +971,7 @@ export default function MayuraPalaceTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("attending")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-cinzel text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "attending"
                           ? "bg-gradient-to-r from-[#eed57c] to-[#c59a3f] text-[#1c0f05] border-2 border-white ring-2 ring-[#eed57c]/50 scale-[1.02]"
                           : "bg-[#142630] text-[#faedd0] hover:bg-[#1d3542] border border-[#eed57c]/50"
@@ -984,7 +984,7 @@ export default function MayuraPalaceTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("declined")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-cinzel text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "declined"
                           ? "bg-[#541217] text-[#ffe4e6] border-2 border-[#f87171] ring-2 ring-[#f87171]/40 scale-[1.02]"
                           : "bg-[#142630] text-[#faedd0]/80 hover:bg-[#1d3542] border border-[#eed57c]/50"
@@ -1002,7 +1002,7 @@ export default function MayuraPalaceTemplate({
                       className="w-full space-y-3 text-left mt-1"
                     >
                       <div>
-                        <label className="block text-[11px] tracking-[0.2em] font-bilgin text-[#eed57c] uppercase font-bold mb-1">
+                        <label className="block text-[11px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
                           Guest / Family Name
                         </label>
                         <input
@@ -1010,19 +1010,19 @@ export default function MayuraPalaceTemplate({
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="e.g. Sundaram & Family"
-                          className="w-full px-3 py-2 rounded-xl bg-black/80 border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] placeholder-[#faedd0]/50 font-bilgin focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
+                          className="w-full px-3 py-2 rounded-xl bg-black/80 border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] placeholder-[#faedd0]/50 font-cormorant focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
                         />
                       </div>
 
                       {rsvpStatus === "attending" && (
                         <div>
-                          <label className="block text-[11px] tracking-[0.2em] font-bilgin text-[#eed57c] uppercase font-bold mb-1">
+                          <label className="block text-[11px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
                             Number of Guests
                           </label>
                           <select
                             value={guestCount}
                             onChange={(e) => setGuestCount(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl bg-[#0c1c24] border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] font-bilgin focus:outline-none focus:border-[#eed57c]"
+                            className="w-full px-3 py-2 rounded-xl bg-[#0c1c24] border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] font-cormorant focus:outline-none focus:border-[#eed57c]"
                           >
                             <option value="1">1 Guest</option>
                             <option value="2">2 Guests</option>
@@ -1035,7 +1035,7 @@ export default function MayuraPalaceTemplate({
                       <button
                         type="button"
                         onClick={() => setRsvpSaved(true)}
-                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-bilgin text-xs uppercase font-bold tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
+                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-cinzel text-xs uppercase font-bold tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
                       >
                         Confirm RSVP
                       </button>
@@ -1049,7 +1049,7 @@ export default function MayuraPalaceTemplate({
                         className="inline-flex items-center gap-1.5 text-xs text-[#eed57c] hover:text-[#fff2b2] font-semibold transition"
                       >
                         <Phone className="w-3.5 h-3.5" />
-                        <span className="font-bilgin tracking-wider">RSVP Helpline: {rsvpPhone}</span>
+                        <span className="font-marcellus tracking-wider">RSVP Helpline: {rsvpPhone}</span>
                       </a>
                     </div>
                   )}
@@ -1088,10 +1088,10 @@ export default function MayuraPalaceTemplate({
               </div>
             </div>
 
-            <span className="font-bilgin text-xs sm:text-sm tracking-[0.26em] text-[#eed57c] block mb-1 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+            <span className="font-cinzel text-xs sm:text-sm tracking-[0.26em] text-[#eed57c] block mb-1 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               LOVE • TRADITION • ETERNITY
             </span>
-            <h4 className={`font-meliding ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 
@@ -1102,7 +1102,7 @@ export default function MayuraPalaceTemplate({
             </div>
 
             {familyNames && (
-              <p className="font-bilgin text-sm sm:text-base tracking-[0.16em] text-[#faedd0] font-bold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
+              <p className="font-marcellus text-xs sm:text-sm tracking-[0.14em] text-[#faedd0] font-semibold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
                 Warmly Invited By: {familyNames}
               </p>
             )}

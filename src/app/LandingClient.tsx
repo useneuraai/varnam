@@ -31,41 +31,8 @@ import {
 } from "lucide-react";
 import { TEMPLATES } from "@/lib/templates";
 import LiveTemplatePreview from "@/components/LiveTemplatePreview";
+import CurlingHeroCarousel from "@/components/CurlingHeroCarousel";
 import { supabase } from "@/lib/supabase";
-
-// Helpers for the carousel indices
-const getWrappedOffset = (index: number, activeIndex: number, total: number) => {
-  let diff = index - activeIndex;
-  while (diff > total / 2) diff -= total;
-  while (diff < -total / 2) diff += total;
-  return diff;
-};
-
-const getCardStyles = (offset: number, isMobile: boolean) => {
-  const scale = offset === 0 ? 1.0 : offset === 1 || offset === -1 ? 0.85 : 0.72;
-  const opacity = offset === 0 ? 1.0 : offset === 1 || offset === -1 ? 0.95 : 0.85;
-  const brightness = offset === 0 ? 1.0 : offset === 1 || offset === -1 ? 1.00 : 0.95;
-  const grayscale = offset === 0 ? 0 : offset === 1 || offset === -1 ? 0.55 : 0.95;
-  const rotate = offset === 0 ? 0 : offset === 1 ? 3 : offset === -1 ? -3 : 0;
-  const zIndex = offset === 0 ? 30 : offset === 1 || offset === -1 ? 20 : 10;
-  
-  let x = 0;
-  if (isMobile) {
-    x = offset * 135; // Spacing for mobile
-  } else {
-    x = offset * 250; // Spacing for desktop
-  }
-
-  return {
-    scale,
-    opacity,
-    rotate,
-    zIndex,
-    x,
-    brightness,
-    grayscale,
-  };
-};
 
 const getCoupleName = (slug: string) => {
   switch (slug) {
@@ -216,47 +183,7 @@ export default function LandingClient() {
 
     return () => subscription.unsubscribe();
   }, []);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [windowWidth, setWindowWidth] = useState(1200);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      requestAnimationFrame(() => {
-        setWindowWidth(window.innerWidth);
-      });
-      const handleResize = () => {
-        requestAnimationFrame(() => {
-          setWindowWidth(window.innerWidth);
-        });
-      };
-      window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-    }
-  }, []);
-
-  const isMobile = windowWidth < 768;
-
-  useEffect(() => {
-    if (isHovered) return;
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % TEMPLATES.length);
-    }, 6000); // 6.0s balanced medium slideshow interval
-    return () => clearInterval(interval);
-  }, [isHovered]);
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + TEMPLATES.length) % TEMPLATES.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % TEMPLATES.length);
-  };
-
-  const handleCardClick = (idx: number) => {
-    setActiveIndex(idx);
-  };
 
   return (
     <div className="relative min-h-screen bg-white text-zinc-800 flex flex-col selection:bg-gold-200 selection:text-black">
@@ -374,156 +301,43 @@ export default function LandingClient() {
 
         <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative px-4 sm:px-6 pt-8 sm:pt-16 pb-8 sm:pb-12 overflow-hidden flex flex-col items-center justify-start text-center bg-white">
+        <section className="relative px-4 sm:px-6 pt-6 sm:pt-14 pb-6 sm:pb-10 overflow-hidden flex flex-col items-center justify-start text-center bg-white">
           {/* Subtle warm luxury ambient glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[420px] sm:h-[500px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-100/40 via-orange-50/15 to-transparent blur-3xl pointer-events-none -z-0" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[380px] sm:h-[460px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-100/35 via-orange-50/10 to-transparent blur-3xl pointer-events-none -z-0" />
 
-          <div className="max-w-5xl mx-auto flex flex-col items-center relative z-10 select-text">
-            
-            <h1 className="text-[1.65rem] min-[360px]:text-[1.85rem] min-[390px]:text-[2.05rem] min-[430px]:text-[2.25rem] sm:text-5xl md:text-[3.4rem] lg:text-[4rem] xl:text-[4.5rem] font-bold leading-[1.18] sm:leading-[1.12] text-zinc-900 tracking-tight mb-4 sm:mb-6 font-serif max-w-5xl">
-              <span className="hidden sm:block">Premium Digital Wedding Invitations</span>
-              <span className="hidden sm:block gold-gradient-text drop-shadow-sm mt-1 sm:mt-2">Online in Minutes</span>
+          <div className="max-w-3xl mx-auto flex flex-col items-center relative z-10 select-text">
+            {/* Top Badge: Premium */}
+            <span className="text-[11px] sm:text-xs font-medium tracking-[0.28em] text-zinc-500 uppercase mb-3 sm:mb-4 block">
+              Premium
+            </span>
 
-              <span className="block sm:hidden">Premium Digital Wedding</span>
-              <span className="block sm:hidden gold-gradient-text drop-shadow-sm mt-1">Invitations Online</span>
+            {/* Smaller Luxury Title */}
+            <h1 className="font-serif text-3xl min-[420px]:text-[2.1rem] sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] text-zinc-900 font-normal tracking-[-0.01em] leading-[1.14] text-center max-w-3xl">
+              Wedding Invitation
+              <br />
+              Website Templates
             </h1>
 
-            {/* Subtitle: hidden on mobile and tablet, shown only on desktop */}
-            <p className="hidden lg:block max-w-2xl text-zinc-600 sm:text-base lg:text-lg leading-relaxed mb-8 sm:mb-10 font-normal">
-              Thoughtfully crafted digital wedding invitations and websites, ready to customize and share in minutes.
+            {/* Smaller Subtitle */}
+            <p className="text-zinc-500 text-xs sm:text-sm md:text-base font-light max-w-md sm:max-w-xl mx-auto text-center mt-3 sm:mt-4 mb-6 sm:mb-7 leading-relaxed">
+              Choose a template, customise in 10 minutes and share it with your guests.
             </p>
 
-            <div className="inline-flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#916710] bg-[#fff9f2] px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full sm:rounded-xl border border-[#eed57c]/35 mb-6 sm:mb-8 shadow-xs max-w-full">
-              <span>Customize for free • Plans from ₹799</span>
-            </div>
-
-            <div className="flex items-center justify-center w-full sm:w-auto px-4 sm:px-0">
+            {/* Creative Minimal Luxury CTA Button */}
+            <div className="flex items-center justify-center">
               <Link
                 href="/templates"
-                className="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 bg-zinc-950 hover:bg-zinc-900 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm tracking-widest uppercase transition-all duration-200 border border-[#eed57c] shadow-md hover:shadow-lg min-w-0 sm:min-w-[220px] min-h-[48px] flex items-center justify-center gap-2 group rounded-xl max-w-xs sm:max-w-none"
+                className="group px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-zinc-950 hover:bg-zinc-900 active:scale-[0.98] text-white text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 shadow-md hover:shadow-xl inline-flex items-center gap-2 border border-zinc-800"
               >
-                Browse Templates
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#eed57c]" />
+                <span>Choose a template</span>
+                <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:translate-x-1 group-hover:text-[#eed57c] transition-all" />
               </Link>
             </div>
           </div>
 
-          {/* Carousel Section */}
-          <div 
-            className="w-full relative mt-8 sm:mt-16 flex flex-col items-center z-20"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onTouchStart={() => setIsHovered(true)}
-            onTouchEnd={() => {
-              setTimeout(() => setIsHovered(false), 5000);
-            }}
-          >
-            {/* Carousel Container */}
-            <div className="relative w-full h-[450px] sm:h-[600px] flex items-center justify-center overflow-x-clip py-2 sm:py-4">
-              {TEMPLATES.map((tpl, idx) => {
-                const offset = getWrappedOffset(idx, activeIndex, TEMPLATES.length);
-                const isVisible = Math.abs(offset) <= 2;
-
-                if (!isVisible) return null;
-
-                const cardStyles = getCardStyles(offset, isMobile);
-                const isActive = offset === 0;
-
-                return (
-                  <motion.div
-                    key={tpl.slug}
-                    style={{
-                      width: mounted && isMobile ? Math.min(windowWidth - 48, 280) : 340,
-                      height: mounted && isMobile ? Math.min((windowWidth - 48) * 1.55, 435) : 550,
-                      position: "absolute",
-                      borderRadius: 20,
-                      overflow: "hidden",
-                      boxShadow: isActive 
-                        ? "0 20px 40px rgba(0, 0, 0, 0.08)" 
-                        : "0 10px 20px rgba(0, 0, 0, 0.04)",
-                    }}
-                    animate={{
-                      scale: cardStyles.scale,
-                      opacity: cardStyles.opacity,
-                      rotate: cardStyles.rotate,
-                      x: cardStyles.x,
-                      zIndex: cardStyles.zIndex,
-                      filter: `grayscale(${cardStyles.grayscale}) brightness(${cardStyles.brightness})`,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 140,
-                      damping: 24,
-                      mass: 0.8,
-                    }}
-                    drag={isActive ? "x" : false}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.4}
-                    onDragEnd={(e: any, info: PanInfo) => {
-                      const threshold = 50;
-                      if (info.offset.x < -threshold) {
-                        handleNext();
-                      } else if (info.offset.x > threshold) {
-                        handlePrev();
-                      }
-                    }}
-                    onClick={() => handleCardClick(idx)}
-                    className="cursor-pointer bg-white border border-zinc-150/40 origin-center select-none"
-                  >
-                    {isActive ? (
-                      <LiveTemplatePreview slug={tpl.slug} autoScroll={true} />
-                    ) : (
-                      <div className="w-full h-full relative overflow-hidden bg-zinc-950">
-                        <img
-                          src={tpl.thumbnailUrl}
-                          alt={tpl.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover object-center select-none"
-                        />
-                        <div className="absolute inset-0 bg-black/25 pointer-events-none" />
-                      </div>
-                    )}
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Pagination Controls */}
-            <div className="mt-4 sm:mt-8 flex items-center gap-6 sm:gap-8 text-xs tracking-widest text-zinc-500 font-semibold">
-              <button 
-                onClick={handlePrev}
-                className="p-2 hover:text-gold-600 active:scale-90 transition-all text-lg"
-                aria-label="Previous template"
-              >
-                ←
-              </button>
-              <span className="font-bold font-mono">
-                {String(activeIndex + 1).padStart(2, "0")} / {String(TEMPLATES.length).padStart(2, "0")}
-              </span>
-              <button 
-                onClick={handleNext}
-                className="p-2 hover:text-gold-600 active:scale-90 transition-all text-lg"
-                aria-label="Next template"
-              >
-                →
-              </button>
-            </div>
-
-            {/* Active Template Description */}
-            <div className="mt-3 sm:mt-6 text-center select-none max-w-lg px-4 sm:px-6">
-              <div className="text-lg sm:text-xl font-bold text-zinc-900">
-                {getCoupleName(TEMPLATES[activeIndex].slug)}
-              </div>
-              <Link
-                href={`/templates/${TEMPLATES[activeIndex].slug}`}
-                className="mt-1 inline-flex items-center gap-1.5 text-xs text-gold-600 hover:text-gold-700 font-semibold tracking-wider transition-all uppercase group"
-              >
-                <span>{getCategoryName(TEMPLATES[activeIndex])}</span>
-                <span>·</span>
-                <span className="underline decoration-gold-500/30 group-hover:decoration-gold-600">Preview invitation →</span>
-              </Link>
-            </div>
+          {/* 3D Curling Continuous Loop Carousel with All 10 Classic Invitations */}
+          <div className="w-full relative mt-4 sm:mt-8 z-20">
+            <CurlingHeroCarousel />
           </div>
         </section>
 

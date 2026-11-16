@@ -131,7 +131,7 @@ const SectionVignette = ({ hasSeam = true }: { hasSeam?: boolean }) => (
     {hasSeam && (
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/45 to-transparent" />
-        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/85 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
+        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/85 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-serif shadow-sm">
           ❖
         </span>
       </div>
@@ -473,7 +473,7 @@ export default function RedClassicTemplate({
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen w-full bg-[#160203] text-[#faeed3] font-bilgin overflow-x-hidden selection:bg-[#d4af37] selection:text-black flex flex-col items-center"
+      className="relative min-h-screen w-full bg-[#160203] text-[#faeed3] font-serif overflow-x-hidden selection:bg-[#d4af37] selection:text-black flex flex-col items-center"
       style={{
         backgroundImage: "radial-gradient(ellipse at top, #450604 0%, #100102 100%)",
       }}
@@ -513,10 +513,10 @@ export default function RedClassicTemplate({
               <span className="text-xs text-[#eed57c]">❖</span>
               <div className="w-8 h-[1px] bg-gradient-to-l from-transparent via-[#eed57c] to-[#eed57c]" />
             </div>
-            <h2 className="font-bilgin text-sm sm:text-base tracking-[0.32em] text-[#fff2b2] uppercase font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+            <h2 className="font-cinzel text-xs sm:text-sm tracking-[0.3em] text-[#fff2b2] uppercase font-bold drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
               AN AUSPICIOUS CELEBRATION
             </h2>
-            <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-semibold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+            <span className="font-marcellus text-[9.5px] sm:text-[10.5px] tracking-[0.25em] text-[#eed57c] uppercase font-semibold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
               SHUBHA VIVAHA MUHURTHAM
             </span>
           </div>
@@ -529,30 +529,30 @@ export default function RedClassicTemplate({
               transform: `translateY(-${scrollProgress * 40}px)`,
             }}
           >
-            <p className="font-bilgin text-xs sm:text-sm md:text-base tracking-[0.34em] text-[#eed57c] uppercase font-bold mb-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            <p className="font-marcellus text-[10.5px] sm:text-[12px] tracking-[0.32em] text-[#eed57c] uppercase font-bold mb-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
               WE ARE GETTING MARRIED
             </p>
 
             {/* Bride Name */}
-            <h1 className={`font-runiga ${getNameFontSizeClass(bride, "grand")} font-bold text-[#fff5d6] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-cinzel ${getNameFontSizeClass(bride)} font-bold text-[#fff5d6] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
             {/* Weds Divider */}
             <div className="flex items-center justify-center gap-3 my-1.5 w-full">
               <div className="h-[1.5px] w-12 bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
-              <span className="font-meliding text-5xl sm:text-6xl md:text-7xl text-[#eed57c] italic drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+              <span className="font-great-vibes text-3xl sm:text-4xl text-[#eed57c] italic drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
                 weds
               </span>
               <div className="h-[1.5px] w-12 bg-gradient-to-l from-transparent via-[#eed57c] to-transparent" />
             </div>
 
             {/* Groom Name */}
-            <h1 className={`font-runiga ${getNameFontSizeClass(groom, "grand")} font-bold text-[#fff5d6] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-cinzel ${getNameFontSizeClass(groom)} font-bold text-[#fff5d6] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
 
-            <div className="mt-3 text-[#eed57c] text-xs sm:text-sm font-bilgin tracking-[0.26em] uppercase font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+            <div className="mt-3 text-[#eed57c] text-[10px] sm:text-[11px] font-cinzel tracking-[0.24em] uppercase font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
               ❖ ROYAL WEDDING CELEBRATION ❖
             </div>
           </div>
@@ -562,7 +562,7 @@ export default function RedClassicTemplate({
             className="relative z-20 flex flex-col items-center gap-1 transition-opacity duration-300 pb-1"
             style={{ opacity: Math.max(0, 1 - scrollProgress * 2) }}
           >
-            <span className="text-xs sm:text-[13px] tracking-[0.3em] text-[#fff2b2] uppercase font-bold font-bilgin drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+            <span className="text-[9px] tracking-[0.3em] text-[#fff2b2] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               SCROLL TO CELEBRATE
             </span>
             <div className="w-4 h-6 rounded-full border border-[#eed57c] bg-black/40 flex items-start justify-center p-1 shadow-md">
@@ -574,7 +574,7 @@ export default function RedClassicTemplate({
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none z-15" />
           <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
             <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/60 to-transparent" />
-            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/85 border border-[#eed57c]/60 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
+            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/85 border border-[#eed57c]/60 text-[8px] text-[#eed57c] font-serif shadow-sm">
               ❖
             </span>
           </div>
@@ -606,12 +606,12 @@ export default function RedClassicTemplate({
             }}
           >
             {/* Top Invocation Header in Radiant Gold */}
-            <span className="font-bilgin text-sm sm:text-base tracking-[0.3em] text-[#fff2b2] uppercase font-bold mb-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            <span className="font-cinzel text-xs sm:text-[13px] tracking-[0.28em] text-[#fff2b2] uppercase font-bold mb-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
               ✦ DIVINE INVOCATION ✦
             </span>
 
             {/* Sacred Marriage Verse */}
-            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff9e6] font-bold leading-snug tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.95)] my-2">
+            <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl text-[#fff9e6] font-bold leading-relaxed tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
               &ldquo;United by destiny,
               <br />
               blessed by grace.&rdquo;
@@ -627,17 +627,17 @@ export default function RedClassicTemplate({
             />
 
             {/* Custom Quote */}
-            <p className="font-bilgin text-base sm:text-lg md:text-xl text-[#fff5db] leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium italic max-w-[340px]">
+            <p className="font-cormorant text-sm sm:text-base md:text-lg text-[#fff5db] leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-semibold italic max-w-[290px]">
               {quote}
             </p>
 
             {/* Welcoming Parents & Families Note if present */}
             {familyNames && (
               <div className="mt-4 pt-3 border-t border-[#eed57c]/40 w-full max-w-[280px]">
-                <span className="text-xs sm:text-sm font-bilgin tracking-widest text-[#eed57c] uppercase font-bold block mb-0.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                <span className="text-[10px] font-cinzel tracking-widest text-[#eed57c] uppercase font-bold block mb-0.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
                   With Heartfelt Blessings
                 </span>
-                <p className="font-runiga text-sm sm:text-base md:text-lg font-bold text-[#faedd0] font-bold tracking-wider leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                <p className="font-marcellus text-xs sm:text-sm text-[#faedd0] font-bold tracking-wider leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
                   {familyNames}
                 </p>
               </div>
@@ -690,10 +690,13 @@ export default function RedClassicTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[320px] flex flex-col items-center py-6 px-3"
           >
-            <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">✦ AUSPICIOUS MUHURTHAM ✦
+            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+              ✦ AUSPICIOUS MUHURTHAM ✦
             </span>
-            <h3 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Counting Down</h3>
-            <span className="font-bilgin text-sm sm:text-base tracking-[0.24em] font-bold text-[#eed57c] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+            <h3 className="font-cinzel text-xl sm:text-2xl text-[#fff2b2] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              Counting Down
+            </h3>
+            <span className="font-marcellus text-xs tracking-[0.24em] text-[#eed57c] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
               To Eternal Togetherness
             </span>
             <GoldDivider className="my-2.5 opacity-90" />
@@ -714,10 +717,10 @@ export default function RedClassicTemplate({
                   className="py-4 px-2 rounded-2xl bg-white border border-[#d4af37]/45 shadow-[0_10px_25px_rgba(122,13,24,0.14)] flex flex-col items-center justify-center relative overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" />
-                  <span className="font-runiga text-5xl sm:text-6xl font-bold text-[#7a0d18] tabular-nums leading-none">
+                  <span className="font-cormorant text-4xl sm:text-5xl font-bold text-[#7a0d18] tabular-nums leading-none">
                     {String(unit.value).padStart(2, "0")}
                   </span>
-                  <span className="font-bilgin text-xs sm:text-sm tracking-[0.22em] text-[#9a6a24] uppercase font-bold mt-1.5 text-center">
+                  <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.22em] text-[#9a6a24] uppercase font-bold mt-1.5 text-center">
                     {unit.label}
                   </span>
                 </motion.div>
@@ -725,7 +728,8 @@ export default function RedClassicTemplate({
             </div>
 
             <div className="mt-4 px-4 py-1.5 rounded-full bg-white/92 backdrop-blur-sm border border-[#d4af37]/50 text-center shadow-md">
-              <span className="font-bilgin text-xs sm:text-sm font-semibold text-[#7a0d18] font-semibold tracking-wider">{weddingDateInfo.weekday}, {weddingDateInfo.day} {weddingDateInfo.month} · {weddingDateInfo.time}
+              <span className="font-marcellus text-xs text-[#7a0d18] font-semibold tracking-wider">
+                {weddingDateInfo.weekday}, {weddingDateInfo.day} {weddingDateInfo.month} · {weddingDateInfo.time}
               </span>
             </div>
           </motion.div>
@@ -765,10 +769,15 @@ export default function RedClassicTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex flex-col items-center z-15"
           >
-            <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">✦ CHERISHED GLIMPSES ✦
+            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+              ✦ CHERISHED GLIMPSES ✦
             </span>
-            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">Sweet Moments</h2>
-            <p className="font-bilgin italic text-base sm:text-lg md:text-xl text-[#faedd0] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">Treasured memories of our journey together</p>
+            <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              Sweet Moments
+            </h2>
+            <p className="font-cormorant italic text-sm sm:text-base text-[#faedd0] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+              Treasured memories of our journey together
+            </p>
 
             <div
               onTouchStart={handleTouchStart}
@@ -803,7 +812,7 @@ export default function RedClassicTemplate({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-black/85 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-bilgin font-bold">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-black/85 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-marcellus font-bold">
                   {activePhotoIdx + 1} / {momentsList.length}
                 </div>
               </div>
@@ -881,10 +890,10 @@ export default function RedClassicTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[330px] sm:max-w-[350px] flex flex-col items-center"
           >
-            <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+            <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               ✦ CEREMONY LOCATION ✦
             </span>
-            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mb-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+            <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mb-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
               Wedding Venue
             </h2>
             <GoldDivider className="mb-4 opacity-80" />
@@ -892,17 +901,17 @@ export default function RedClassicTemplate({
             <div className="w-full rounded-2xl bg-[#1a0304]/95 border-2 border-[#eed57c]/70 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-4 flex flex-col items-center text-center relative overflow-hidden backdrop-blur-md">
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <h3 className="font-runiga text-xl sm:text-2xl md:text-3xl font-bold text-[#fff2b2] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
+              <h3 className="font-cinzel text-base sm:text-lg font-bold text-[#fff2b2] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
                 {venueName}
               </h3>
 
-              <p className="font-bilgin text-base sm:text-lg md:text-xl font-medium text-[#faedd0]/90 mt-1 mb-3.5 leading-relaxed max-w-[280px] leading-relaxed">
+              <p className="font-marcellus text-xs sm:text-[13px] text-[#faedd0]/90 mt-1 mb-3.5 leading-relaxed max-w-[280px]">
                 {venueAddress}
               </p>
 
               <div className="relative w-full h-48 sm:h-52 rounded-xl overflow-hidden border border-[#eed57c]/50 shadow-md bg-[#180304] mb-3.5">
                 <div className="absolute top-0 inset-x-0 z-10 px-3 py-1 flex items-center justify-between text-[10px] bg-black/85 backdrop-blur-md border-b border-[#eed57c]/30">
-                  <span className="font-bilgin tracking-wider uppercase font-bold text-[#fff2b2] flex items-center gap-1 text-xs">
+                  <span className="font-cinzel tracking-wider uppercase font-semibold text-[#fff2b2] flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-[#eed57c]" />
                     Interactive Map
                   </span>
@@ -910,7 +919,7 @@ export default function RedClassicTemplate({
                     href={gmapSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bilgin tracking-wider uppercase font-bold text-[#eed57c] hover:underline flex items-center gap-1 text-xs"
+                    className="font-cinzel tracking-wider uppercase font-semibold text-[#eed57c] hover:underline flex items-center gap-1"
                   >
                     <span>View Larger</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -921,14 +930,14 @@ export default function RedClassicTemplate({
                   {isPreview ? (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-black/85 text-center p-3">
                       <MapPin className="w-7 h-7 text-[#eed57c] mb-1.5 animate-bounce" />
-                      <span className="font-runiga text-base text-[#fff2b2] font-bold line-clamp-1">
+                      <span className="font-cinzel text-sm text-[#fff2b2] font-semibold line-clamp-1">
                         {data.wedding_venue || "The Leela Palace Courtyard"}
                       </span>
                       <a
                         href={gmapSearchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 px-3 py-1 rounded-full bg-[#eed57c]/20 border border-[#eed57c]/60 text-[#eed57c] text-[9.5px] font-bilgin font-bold uppercase tracking-widest hover:bg-[#eed57c] hover:text-black transition"
+                        className="mt-2 px-3 py-1 rounded-full bg-[#eed57c]/20 border border-[#eed57c]/60 text-[#eed57c] text-[9.5px] font-cinzel font-semibold uppercase tracking-widest hover:bg-[#eed57c] hover:text-black transition"
                       >
                         Open in Maps ↗
                       </a>
@@ -949,7 +958,7 @@ export default function RedClassicTemplate({
                 href={gmapSearchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-bilgin text-xs font-bold uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-cinzel text-xs font-bold uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
               >
                 <Navigation className="w-3.5 h-3.5 fill-[#1c0f05]" />
                 <span>Get Directions</span>
@@ -978,11 +987,14 @@ export default function RedClassicTemplate({
             <div className="w-full rounded-2xl bg-[#1a0304]/95 backdrop-blur-md border-2 border-[#d4af37]/75 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-5 flex flex-col items-center text-center relative overflow-hidden">
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold">✦ WARM WISHES ✦
+              <span className="font-cinzel text-[10px] tracking-[0.24em] text-[#eed57c] uppercase font-bold">
+                ✦ WARM WISHES ✦
               </span>
-              <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Blessings &amp; RSVP</h2>
+              <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                Blessings &amp; RSVP
+              </h2>
               <GoldDivider className="my-2 opacity-90" />
-              <p className="font-bilgin text-base sm:text-lg md:text-xl font-medium italic text-[#faedd0] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
+              <p className="font-cormorant text-base sm:text-lg text-[#faedd0] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
                 Please grace our celebration with your presence &amp; blessings
               </p>
 
@@ -991,10 +1003,10 @@ export default function RedClassicTemplate({
                   <div className="w-10 h-10 rounded-full bg-[#eed57c]/20 border-2 border-[#eed57c] flex items-center justify-center mx-auto mb-2 text-[#eed57c] shadow-md">
                     <Check className="w-5 h-5 stroke-[3]" />
                   </div>
-                  <h4 className="font-runiga text-lg sm:text-xl font-bold text-[#fff2b2] uppercase tracking-wider font-bold">
+                  <h4 className="font-cinzel text-base text-[#fff2b2] uppercase tracking-wider font-bold">
                     {rsvpStatus === "attending" ? "Thank You!" : "Response Received"}
                   </h4>
-                  <p className="font-bilgin text-base sm:text-lg text-[#faedd0] mt-2 leading-relaxed font-medium">
+                  <p className="font-cormorant text-sm sm:text-base text-[#faedd0] mt-1.5 leading-relaxed font-medium">
                     {rsvpStatus === "attending"
                       ? "We eagerly look forward to celebrating with you and receiving your heartfelt blessings."
                       : "Thank you for sending your warm wishes and blessings."}
@@ -1006,7 +1018,7 @@ export default function RedClassicTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("attending")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs sm:text-sm font-bold uppercase tracking-wider py-3 transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-cinzel text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "attending"
                           ? "bg-gradient-to-r from-[#eed57c] to-[#c59a3f] text-[#1c0f05] border-2 border-white ring-2 ring-[#eed57c]/50 scale-[1.02]"
                           : "bg-[#2a0405] text-[#faedd0] hover:bg-[#380608] border border-[#eed57c]/50"
@@ -1019,7 +1031,7 @@ export default function RedClassicTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("declined")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs sm:text-sm font-bold uppercase tracking-wider py-3 transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-cinzel text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "declined"
                           ? "bg-[#6b0b0d] text-[#ffe4e6] border-2 border-[#f87171] ring-2 ring-[#f87171]/40 scale-[1.02]"
                           : "bg-[#2a0405] text-[#faedd0]/80 hover:bg-[#380608] border border-[#eed57c]/50"
@@ -1037,7 +1049,7 @@ export default function RedClassicTemplate({
                       className="w-full space-y-3 text-left mt-1"
                     >
                       <div>
-                        <label className="block text-[11px] tracking-[0.2em] font-bilgin text-xs sm:text-sm text-[#eed57c] uppercase font-bold mb-1 tracking-[0.2em]">
+                        <label className="block text-[11px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
                           Guest / Family Name
                         </label>
                         <input
@@ -1045,19 +1057,19 @@ export default function RedClassicTemplate({
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="e.g. Sundaram & Family"
-                          className="w-full px-3 py-2 rounded-xl bg-black/80 border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] placeholder-[#faedd0]/50 font-bilgin text-base focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
+                          className="w-full px-3 py-2 rounded-xl bg-black/80 border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] placeholder-[#faedd0]/50 font-cormorant focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
                         />
                       </div>
 
                       {rsvpStatus === "attending" && (
                         <div>
-                          <label className="block text-[11px] tracking-[0.2em] font-bilgin text-xs sm:text-sm text-[#eed57c] uppercase font-bold mb-1 tracking-[0.2em]">
+                          <label className="block text-[11px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
                             Number of Guests
                           </label>
                           <select
                             value={guestCount}
                             onChange={(e) => setGuestCount(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl bg-[#220304] border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] font-bilgin text-base focus:outline-none focus:border-[#eed57c]"
+                            className="w-full px-3 py-2 rounded-xl bg-[#220304] border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] font-cormorant focus:outline-none focus:border-[#eed57c]"
                           >
                             <option value="1">1 Guest</option>
                             <option value="2">2 Guests</option>
@@ -1070,7 +1082,7 @@ export default function RedClassicTemplate({
                       <button
                         type="button"
                         onClick={() => setRsvpSaved(true)}
-                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-bilgin text-xs sm:text-sm uppercase font-bold tracking-[0.22em] py-3 hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
+                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-cinzel text-xs uppercase font-bold tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
                       >
                         Confirm RSVP
                       </button>
@@ -1084,7 +1096,7 @@ export default function RedClassicTemplate({
                         className="inline-flex items-center gap-1.5 text-xs text-[#eed57c] hover:text-[#fff2b2] font-semibold transition"
                       >
                         <Phone className="w-3.5 h-3.5" />
-                        <span className="font-bilgin text-xs sm:text-sm font-semibold tracking-wider">RSVP Helpline: {rsvpPhone}</span>
+                        <span className="font-marcellus tracking-wider">RSVP Helpline: {rsvpPhone}</span>
                       </a>
                     </div>
                   )}
@@ -1123,10 +1135,10 @@ export default function RedClassicTemplate({
               </div>
             </div>
 
-            <span className="font-bilgin text-xs sm:text-sm tracking-[0.26em] text-[#eed57c] block mb-1 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+            <span className="font-cinzel text-xs sm:text-sm tracking-[0.26em] text-[#eed57c] block mb-1 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               LOVE • TRADITION • ETERNITY
             </span>
-            <h4 className={`font-meliding ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 
@@ -1137,7 +1149,7 @@ export default function RedClassicTemplate({
             </div>
 
             {familyNames && (
-              <p className="font-bilgin text-xs sm:text-sm tracking-[0.14em] text-[#faedd0] font-semibold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
+              <p className="font-marcellus text-xs sm:text-sm tracking-[0.14em] text-[#faedd0] font-semibold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
                 Warmly Invited By: {familyNames}
               </p>
             )}

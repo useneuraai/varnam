@@ -373,18 +373,18 @@ export default function GoldenWaxSealCard({
           alt="Gold Flower"
           className="w-8 h-8 object-contain mb-1 drop-shadow-sm pointer-events-none select-none"
         />
-        <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#9a6a24] uppercase font-bold drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+        <span className="font-cinzel text-[9.5px] sm:text-[10px] tracking-[0.28em] text-[#9a6a24] uppercase font-bold drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
           ✦ A MOMENT TO REMEMBER ✦
         </span>
-        <h2 className="font-runiga text-3xl sm:text-4xl font-bold text-[#240e02] tracking-[0.14em] uppercase mt-1 leading-tight">
+        <h2 className="font-cinzel text-2xl sm:text-[26px] font-bold text-[#240e02] tracking-[0.14em] uppercase mt-1 leading-tight">
           Save the Date
         </h2>
-        <p className="font-bilgin italic text-base sm:text-lg text-[#6f4b23] mt-0.5 font-medium">
+        <p className="font-cormorant italic text-sm sm:text-[15px] text-[#6f4b23] mt-0.5">
           A beautiful beginning awaits
         </p>
         <div className="flex items-center justify-center gap-2 mt-2 text-[#b38827]">
           <div className="w-10 h-[1px] bg-gradient-to-r from-transparent via-[#b38827] to-transparent" />
-          <span className="text-[10px]">❖</span>
+          <span className="text-[8px]">❖</span>
           <div className="w-10 h-[1px] bg-gradient-to-l from-transparent via-[#b38827] to-transparent" />
         </div>
       </motion.div>
@@ -394,7 +394,7 @@ export default function GoldenWaxSealCard({
       {/* ===================================================================== */}
       <div className="relative flex flex-col items-center justify-center my-1">
         {/* Subtle Label Above Seal */}
-        <span className="font-bilgin text-xs sm:text-sm tracking-[0.26em] text-[#936625] uppercase font-bold mb-2">
+        <span className="font-cinzel text-[9px] tracking-[0.26em] text-[#936625] uppercase font-bold mb-2">
           {isScratched ? "THE WEDDING DAY" : "OUR SPECIAL DATE"}
         </span>
 
@@ -406,25 +406,25 @@ export default function GoldenWaxSealCard({
           {/* UNDERNEATH LAYER: The Hidden Wedding Date on Warm Ivory Parchment */}
           <div className="absolute inset-0 rounded-full bg-[#fcfaf5] border border-[#d4af37]/45 shadow-[inset_0_2px_8px_rgba(30,15,4,0.08)] flex flex-col items-center justify-center text-center p-3 select-none">
             {/* Grand Auspicious Day Number */}
-            <div className="font-runiga text-5xl sm:text-6xl md:text-7xl font-bold leading-none text-[#240e02] tracking-tight my-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
+            <div className="font-cormorant text-5xl sm:text-6xl font-bold leading-none text-[#240e02] tracking-tight my-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
               {weddingDateInfo.day}
             </div>
 
             {/* Auspicious Month & Year */}
-            <div className="font-bilgin text-sm sm:text-base tracking-[0.22em] font-bold text-[#8c6227] uppercase mt-1 leading-tight">
+            <div className="font-cinzel text-xs sm:text-[13px] tracking-[0.22em] font-bold text-[#8c6227] uppercase mt-1 leading-tight">
               {weddingDateInfo.month} {weddingDateInfo.year}
             </div>
 
             {/* Weekday / Time if available */}
             {weddingDateInfo.weekday && (
-              <div className="font-bilgin text-xs sm:text-sm tracking-[0.16em] text-[#633a17] font-semibold uppercase mt-1">
+              <div className="font-marcellus text-[9px] sm:text-[9.5px] tracking-[0.16em] text-[#633a17] uppercase mt-1">
                 {weddingDateInfo.weekday}
                 {weddingDateInfo.time ? ` · ${weddingDateInfo.time}` : ""}
               </div>
             )}
 
             {/* Filigree Ornament */}
-            <div className="text-[10px] text-[#b38827] mt-1.5 opacity-80">❖</div>
+            <div className="text-[8px] text-[#b38827] mt-1.5 opacity-80">❖</div>
           </div>
 
           {/* TOP LAYER: Golden Wax Seal Canvas (Scratches to reveal, then dissolves) */}
@@ -499,9 +499,9 @@ export default function GoldenWaxSealCard({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
                 transition={{ duration: 0.4 }}
-                className="flex items-center gap-2 text-[#936625] text-xs sm:text-sm font-bilgin font-bold tracking-[0.2em] uppercase"
+                className="flex items-center gap-1.5 text-[#936625] text-[9.5px] sm:text-[10px] font-cinzel font-semibold tracking-[0.2em] uppercase"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#b38827] animate-pulse" />
+                <Sparkles className="w-3 h-3 text-[#b38827] animate-pulse" />
                 <span>Gently scratch the seal to reveal</span>
               </motion.div>
             ) : (
@@ -512,10 +512,10 @@ export default function GoldenWaxSealCard({
                 transition={{ duration: 0.6, delay: 0.15 }}
                 className="flex flex-col items-center text-center"
               >
-                <span className="font-bilgin italic text-base sm:text-lg text-[#4a2609] font-medium leading-tight">
+                <span className="font-cormorant italic text-[15px] sm:text-base text-[#4a2609] font-medium leading-tight">
                   A date worth waiting for
                 </span>
-                <span className="font-bilgin text-xs sm:text-sm tracking-[0.24em] text-[#936625] uppercase font-bold mt-1">
+                <span className="font-cinzel text-[8.5px] sm:text-[9px] tracking-[0.24em] text-[#936625] uppercase font-bold mt-0.5">
                   ✦ We can&apos;t wait to celebrate with you ✦
                 </span>
               </motion.div>

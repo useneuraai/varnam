@@ -72,10 +72,10 @@ export default function RoyalWeddingTimeline({
           alt="Gold Flower"
           className="w-8 h-8 object-contain mb-1 drop-shadow-sm pointer-events-none select-none"
         />
-        <span className="font-cinzel text-[9.5px] sm:text-[10px] tracking-[0.28em] text-[#9a6a24] uppercase font-bold drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+        <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#9a6a24] uppercase font-bold drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
           ✦ {eyebrow} ✦
         </span>
-        <h2 className="font-cinzel text-xl sm:text-[22px] font-bold text-[#240e02] tracking-[0.14em] uppercase mt-1 leading-tight">
+        <h2 className="font-runiga text-2xl sm:text-3xl md:text-4xl font-bold text-[#240e02] tracking-[0.16em] uppercase mt-1 leading-tight">
           {title}
         </h2>
         <div className="flex items-center justify-center gap-2 mt-2 text-[#b38827]">
@@ -121,8 +121,8 @@ export default function RoyalWeddingTimeline({
                 <div
                   className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 shadow-sm border ${
                     evt.isMuhurtham
-                      ? "bg-gradient-to-br from-[#7a0d18] to-[#991b1b] border-[#eed57c] text-[#fff2b2] text-[10px] ring-2 ring-[#eed57c]/40 font-bold"
-                      : "bg-gradient-to-br from-[#f8df8c] via-[#d4af37] to-[#aa7d1e] border-[#fff6d1] text-[#2a1204] text-[10px] font-cinzel font-bold"
+                      ? "bg-gradient-to-br from-[#7a0d18] to-[#991b1b] border-[#eed57c] text-[#fff2b2] text-xs ring-2 ring-[#eed57c]/40 font-bold"
+                      : "bg-gradient-to-br from-[#f8df8c] via-[#d4af37] to-[#aa7d1e] border-[#fff6d1] text-[#2a1204] text-xs font-bilgin font-bold"
                   }`}
                 >
                   {evt.isMuhurtham ? "❖" : evt.sequence}
@@ -137,13 +137,13 @@ export default function RoyalWeddingTimeline({
                   }`}
                 >
                   {/* 2. Time: Small uppercase text, muted gold */}
-                  <div className="font-cinzel text-[9.5px] sm:text-[10px] tracking-[0.2em] text-[#936625] font-bold uppercase leading-none">
+                  <div className="font-bilgin text-xs sm:text-[13px] tracking-[0.2em] text-[#936625] font-bold uppercase leading-none">
                     {evt.time}
                   </div>
 
                   {/* 3. Event name: Elegant serif, larger and dark brown */}
                   <h3
-                    className={`font-cormorant text-lg sm:text-xl font-bold leading-tight mt-1 ${
+                    className={`font-runiga text-xl sm:text-2xl font-bold leading-tight mt-1 ${
                       evt.isMuhurtham ? "text-[#5e0710]" : "text-[#240e02]"
                     }`}
                   >
@@ -152,14 +152,14 @@ export default function RoyalWeddingTimeline({
 
                   {/* Optional short description */}
                   {evt.description && (
-                    <p className="font-marcellus text-[10.5px] text-[#633a17] italic leading-tight mt-0.5">
+                    <p className="font-bilgin text-xs sm:text-sm text-[#633a17] italic leading-tight mt-0.5">
                       {evt.description}
                     </p>
                   )}
 
                   {/* 4. Venue: Small location icon + readable venue name */}
-                  <div className="font-marcellus text-[11px] sm:text-xs text-[#522b10] font-semibold flex items-center gap-1.5 mt-1.5">
-                    <MapPin className="w-3 h-3 text-[#9a6a24] shrink-0" />
+                  <div className="font-bilgin text-xs sm:text-sm text-[#522b10] font-semibold flex items-center gap-1.5 mt-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#9a6a24] shrink-0" />
                     <span className="line-clamp-1">{evt.venue}</span>
                   </div>
                 </div>

@@ -171,7 +171,7 @@ const SectionVignette = ({ hasSeam = true }: { hasSeam?: boolean }) => (
     {hasSeam && (
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/45 to-transparent" />
-        <span className="absolute px-2.5 py-0.5 rounded-full bg-[#10291d]/90 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-serif shadow-sm">
+        <span className="absolute px-2.5 py-0.5 rounded-full bg-[#10291d]/90 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
           ❖
         </span>
       </div>
@@ -466,10 +466,10 @@ export default function SageClassicTemplate({
               <span className="text-xs text-[#a87422]">❖</span>
               <div className="w-8 h-[1px] bg-gradient-to-l from-transparent via-[#a87422] to-[#a87422]" />
             </div>
-            <h2 className="font-bilgin text-xs sm:text-sm tracking-[0.3em] text-[#133324] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <h2 className="font-bilgin text-sm sm:text-base tracking-[0.32em] text-[#133324] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               AN AUSPICIOUS CELEBRATION
             </h2>
-            <span className="font-bilgin text-[9.5px] sm:text-[10.5px] tracking-[0.25em] text-[#8c5d19] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#8c5d19] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               SHUBHA VIVAHA MUHURTHAM
             </span>
           </div>
@@ -482,7 +482,7 @@ export default function SageClassicTemplate({
               transform: `translateY(-${scrollProgress * 40}px)`,
             }}
           >
-            <p className="font-bilgin text-[10.5px] sm:text-[12px] tracking-[0.32em] text-[#24523b] uppercase font-bold mb-2 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <p className="font-bilgin text-xs sm:text-sm md:text-base tracking-[0.34em] text-[#24523b] uppercase font-bold mb-2 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               WE ARE GETTING MARRIED
             </p>
 
@@ -498,7 +498,7 @@ export default function SageClassicTemplate({
             {/* Weds Divider */}
             <div className="flex items-center justify-center gap-3 my-1.5 w-full">
               <div className="h-[1.5px] w-12 bg-gradient-to-r from-transparent via-[#a87422] to-transparent" />
-              <span className="font-meliding text-4xl sm:text-5xl text-[#3b7557] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+              <span className="font-meliding text-5xl sm:text-6xl md:text-7xl text-[#3b7557] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
                 weds
               </span>
               <div className="h-[1.5px] w-12 bg-gradient-to-l from-transparent via-[#a87422] to-transparent" />
@@ -513,7 +513,7 @@ export default function SageClassicTemplate({
               {groom}
             </h1>
 
-            <div className="mt-3 text-[#8c5d19] text-[10px] sm:text-[11px] font-bilgin tracking-[0.24em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+            <div className="mt-3 text-[#8c5d19] text-xs sm:text-sm font-bilgin tracking-[0.26em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
               ❖ ROYAL WEDDING CELEBRATION ❖
             </div>
           </div>
@@ -523,7 +523,7 @@ export default function SageClassicTemplate({
             className="relative z-20 flex flex-col items-center gap-1 transition-opacity duration-300 pb-1"
             style={{ opacity: Math.max(0, 1 - scrollProgress * 2) }}
           >
-            <span className="text-[9px] tracking-[0.3em] text-[#1c4732] uppercase font-bold font-bilgin drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <span className="text-xs sm:text-[13px] tracking-[0.3em] text-[#1c4732] uppercase font-bold font-bilgin drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               SCROLL TO CELEBRATE
             </span>
             <div className="w-4 h-6 rounded-full border border-[#8c5d19] bg-white/40 flex items-start justify-center p-1 shadow-md">
@@ -535,7 +535,7 @@ export default function SageClassicTemplate({
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0a1811] via-[#0a1811]/50 to-transparent pointer-events-none z-15" />
           <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
             <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/60 to-transparent" />
-            <span className="absolute px-2.5 py-0.5 rounded-full bg-[#10291d] border border-[#eed57c]/60 text-[8px] text-[#eed57c] font-serif shadow-sm">
+            <span className="absolute px-2.5 py-0.5 rounded-full bg-[#10291d] border border-[#eed57c]/60 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
               ❖
             </span>
           </div>
@@ -570,7 +570,7 @@ export default function SageClassicTemplate({
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-15 flex flex-col items-center justify-center text-center px-5 py-6 max-w-[340px] sm:max-w-[360px] rounded-3xl bg-[#0f281c]/85 backdrop-blur-md border border-[#eed57c]/50 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+            className="relative z-15 flex flex-col items-center justify-center text-center px-5 py-6 max-w-[370px] sm:max-w-[410px] rounded-3xl bg-[#0f281c]/85 backdrop-blur-md border border-[#eed57c]/50 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
           >
             {/* Top 3D Lily & Mint Rose Flower Emblem */}
             <div className="w-16 h-16 -mt-8 mb-2 drop-shadow-[0_8px_20px_rgba(16,185,129,0.5)]">
@@ -582,12 +582,12 @@ export default function SageClassicTemplate({
             </div>
 
             {/* Top Invocation Header in Radiant Gold */}
-            <span className="font-bilgin text-xs sm:text-[13px] tracking-[0.28em] text-[#fff2b2] uppercase font-bold mb-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            <span className="font-bilgin text-sm sm:text-base tracking-[0.3em] text-[#fff2b2] uppercase font-bold mb-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
               ✦ SACRED BLESSINGS &amp; INVOCATION ✦
             </span>
 
             {/* Sacred Marriage Verse */}
-            <h2 className="font-bilgin text-lg sm:text-xl md:text-2xl text-[#fff9e6] font-bold leading-relaxed tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff9e6] font-bold leading-snug tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.95)] my-2">
               &ldquo;United by destiny,
               <br />
               blessed by grace.&rdquo;
@@ -603,17 +603,17 @@ export default function SageClassicTemplate({
             />
 
             {/* Custom Quote */}
-            <p className="font-cormorant text-sm sm:text-base md:text-lg text-[#ecfdf5] leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-semibold italic max-w-[290px]">
+            <p className="font-bilgin text-base sm:text-lg md:text-xl text-[#ecfdf5] leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium italic max-w-[340px]">
               {quote}
             </p>
 
             {/* Welcoming Parents & Families Note */}
             {familyNames && (
               <div className="mt-4 pt-3 border-t border-[#eed57c]/40 w-full max-w-[280px]">
-                <span className="text-[10px] font-cinzel tracking-widest text-[#eed57c] uppercase font-bold block mb-0.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                <span className="text-xs sm:text-sm font-bilgin tracking-widest text-[#eed57c] uppercase font-bold block mb-0.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
                   With Heartfelt Blessings
                 </span>
-                <p className="font-marcellus text-xs sm:text-sm text-[#faedd0] font-bold tracking-wider leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                <p className="font-runiga text-sm sm:text-base md:text-lg font-bold text-[#faedd0] font-bold tracking-wider leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
                   {familyNames}
                 </p>
               </div>
@@ -685,10 +685,10 @@ export default function SageClassicTemplate({
               />
             </div>
 
-            <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">✦ AUSPICIOUS MUHURTHAM ✦
+            <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">✦ AUSPICIOUS MUHURTHAM ✦
             </span>
-            <h3 className="font-runiga text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">Counting Down</h3>
-            <span className="font-bilgin text-xs tracking-[0.24em] text-[#d1fae5] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+            <h3 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.2em] uppercase font-bold mt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">Counting Down</h3>
+            <span className="font-bilgin text-sm sm:text-base tracking-[0.24em] font-bold text-[#d1fae5] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
               To Eternal Togetherness
             </span>
             <GoldDivider className="my-2.5 opacity-90" />
@@ -710,10 +710,10 @@ export default function SageClassicTemplate({
                   className="py-3.5 px-2 rounded-2xl bg-[#143525]/90 border border-[#eed57c]/45 shadow-[0_10px_25px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center relative overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
-                  <span className="font-runiga text-4xl sm:text-5xl font-bold text-[#fff9e6] tabular-nums leading-none">
+                  <span className="font-runiga text-5xl sm:text-6xl font-bold text-[#fff9e6] tabular-nums leading-none">
                     {String(unit.value).padStart(2, "0")}
                   </span>
-                  <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.22em] text-[#eed57c] uppercase font-bold mt-1.5 text-center">
+                  <span className="font-bilgin text-xs sm:text-sm tracking-[0.22em] text-[#eed57c] uppercase font-bold mt-1.5 text-center">
                     {unit.label}
                   </span>
                 </motion.div>
@@ -721,8 +721,7 @@ export default function SageClassicTemplate({
             </div>
 
             <div className="mt-4 px-4 py-1.5 rounded-full bg-[#0a1811]/90 border border-[#eed57c]/50 text-center shadow-md">
-              <span className="font-marcellus text-xs text-[#faedd0] font-semibold tracking-wider">
-                {weddingDateInfo.weekday}, {weddingDateInfo.day} {weddingDateInfo.month} · {weddingDateInfo.time}
+              <span className="font-bilgin text-xs sm:text-sm font-semibold text-[#faedd0] font-semibold tracking-wider">{weddingDateInfo.weekday}, {weddingDateInfo.day} {weddingDateInfo.month} · {weddingDateInfo.time}
               </span>
             </div>
           </motion.div>
@@ -777,10 +776,10 @@ export default function SageClassicTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex flex-col items-center z-15"
           >
-            <span className="font-bilgin text-[10px] sm:text-[11px] tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">✦ CHERISHED GLIMPSES ✦
+            <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">✦ CHERISHED GLIMPSES ✦
             </span>
-            <h2 className="font-runiga text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">Sweet Moments</h2>
-            <p className="font-bilgin italic text-sm sm:text-base text-[#d1fae5] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">Treasured memories of our journey together</p>
+            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">Sweet Moments</h2>
+            <p className="font-bilgin italic text-base sm:text-lg md:text-xl text-[#d1fae5] font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">Treasured memories of our journey together</p>
 
             <div
               onTouchStart={handleTouchStart}
@@ -815,7 +814,7 @@ export default function SageClassicTemplate({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#0a1f14]/85 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-marcellus font-bold">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#0a1f14]/85 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-bilgin font-bold">
                   {activePhotoIdx + 1} / {momentsList.length}
                 </div>
               </div>
@@ -907,17 +906,17 @@ export default function SageClassicTemplate({
                 />
               </div>
 
-              <span className="font-bilgin text-[10px] tracking-[0.24em] text-[#eed57c] uppercase font-bold">✦ AUSPICIOUS LOCATION ✦
+              <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold">✦ AUSPICIOUS LOCATION ✦
               </span>
-              <h2 className="font-runiga text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Sacred Venue</h2>
+              <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Sacred Venue</h2>
               <GoldDivider className="my-2.5 opacity-90" />
 
               <div className="w-12 h-12 rounded-full bg-[#1b4430]/80 border border-[#eed57c] flex items-center justify-center my-2 text-[#eed57c] shadow-lg">
                 <MapPin className="w-6 h-6 stroke-[1.8]" />
               </div>
 
-              <h3 className="font-runiga text-lg sm:text-xl font-bold text-[#fff9e6] mt-2 mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{venueName}</h3>
-              <p className="font-cormorant text-sm sm:text-base text-[#d1fae5] leading-relaxed mb-5 max-w-[280px] font-medium">
+              <h3 className="font-runiga text-xl sm:text-2xl md:text-3xl font-bold text-[#fff9e6] mt-2 mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{venueName}</h3>
+              <p className="font-bilgin text-base sm:text-lg md:text-xl font-medium text-[#d1fae5] leading-relaxed mb-5 max-w-[280px] font-medium leading-relaxed">
                 {venueAddress}
               </p>
 
@@ -927,7 +926,7 @@ export default function SageClassicTemplate({
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-cinzel text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)]"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-bilgin text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)]"
                 >
                   <ExternalLink className="w-4 h-4 stroke-[2.5]" />
                   <span>Open in Google Maps</span>
@@ -937,7 +936,7 @@ export default function SageClassicTemplate({
                   href={navigateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#143d27] text-[#fff2b2] border border-[#eed57c]/50 font-cinzel text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#1d5235] active:scale-98 transition shadow-md"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#143d27] text-[#fff2b2] border border-[#eed57c]/50 font-bilgin text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#1d5235] active:scale-98 transition shadow-md"
                 >
                   <Navigation className="w-4 h-4" />
                   <span>Get Driving Directions</span>
@@ -969,11 +968,11 @@ export default function SageClassicTemplate({
             <div className="w-full rounded-2xl bg-[#0e271c]/95 backdrop-blur-md border-2 border-[#eed57c]/75 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-5 flex flex-col items-center text-center relative overflow-hidden">
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <span className="font-bilgin text-[10px] tracking-[0.24em] text-[#eed57c] uppercase font-bold">✦ WARM WISHES ✦
+              <span className="font-bilgin text-xs sm:text-sm tracking-[0.28em] text-[#eed57c] uppercase font-bold">✦ WARM WISHES ✦
               </span>
-              <h2 className="font-runiga text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Blessings &amp; RSVP</h2>
+              <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.18em] uppercase font-bold mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Blessings &amp; RSVP</h2>
               <GoldDivider className="my-2 opacity-90" />
-              <p className="font-cormorant text-base sm:text-lg text-[#ecfdf5] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
+              <p className="font-bilgin text-base sm:text-lg md:text-xl font-medium italic text-[#ecfdf5] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
                 Please grace our celebration with your presence &amp; blessings
               </p>
 
@@ -982,10 +981,10 @@ export default function SageClassicTemplate({
                   <div className="w-10 h-10 rounded-full bg-[#eed57c]/20 border-2 border-[#eed57c] flex items-center justify-center mx-auto mb-2 text-[#eed57c] shadow-md">
                     <Check className="w-5 h-5 stroke-[3]" />
                   </div>
-                  <h4 className="font-cinzel text-base text-[#fff2b2] uppercase tracking-wider font-bold">
+                  <h4 className="font-runiga text-lg sm:text-xl font-bold text-[#fff2b2] uppercase tracking-wider font-bold">
                     {rsvpStatus === "attending" ? "Thank You!" : "Response Received"}
                   </h4>
-                  <p className="font-cormorant text-sm sm:text-base text-[#faedd0] mt-1.5 leading-relaxed font-medium">
+                  <p className="font-bilgin text-base sm:text-lg text-[#faedd0] mt-2 leading-relaxed font-medium">
                     {rsvpStatus === "attending"
                       ? "We eagerly look forward to celebrating with you and receiving your heartfelt blessings."
                       : "Thank you for sending your warm wishes and blessings."}
@@ -997,7 +996,7 @@ export default function SageClassicTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("attending")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-cinzel text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs sm:text-sm font-bold uppercase tracking-wider py-3 transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "attending"
                           ? "bg-gradient-to-r from-[#eed57c] to-[#c59a3f] text-[#1c0f05] border-2 border-white ring-2 ring-[#eed57c]/50 scale-[1.02]"
                           : "bg-[#143d27] text-[#faedd0] hover:bg-[#1d5235] border border-[#eed57c]/50"
@@ -1010,7 +1009,7 @@ export default function SageClassicTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("declined")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-cinzel text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs sm:text-sm font-bold uppercase tracking-wider py-3 transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "declined"
                           ? "bg-[#6b0b23] text-[#ffe4e6] border-2 border-[#f87171] ring-2 ring-[#f87171]/40 scale-[1.02]"
                           : "bg-[#143d27] text-[#faedd0]/80 hover:bg-[#1d5235] border border-[#eed57c]/50"
@@ -1028,7 +1027,7 @@ export default function SageClassicTemplate({
                       className="w-full space-y-3 text-left mt-1"
                     >
                       <div>
-                        <label className="block text-[11px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
+                        <label className="block text-[11px] tracking-[0.2em] font-bilgin text-xs sm:text-sm text-[#eed57c] uppercase font-bold mb-1 tracking-[0.2em]">
                           Guest / Family Name
                         </label>
                         <input
@@ -1036,19 +1035,19 @@ export default function SageClassicTemplate({
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="e.g. Sundaram & Family"
-                          className="w-full px-3 py-2 rounded-xl bg-black/80 border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] placeholder-[#faedd0]/50 font-cormorant focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
+                          className="w-full px-3 py-2 rounded-xl bg-black/80 border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] placeholder-[#faedd0]/50 font-bilgin text-base focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
                         />
                       </div>
 
                       {rsvpStatus === "attending" && (
                         <div>
-                          <label className="block text-[11px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
+                          <label className="block text-[11px] tracking-[0.2em] font-bilgin text-xs sm:text-sm text-[#eed57c] uppercase font-bold mb-1 tracking-[0.2em]">
                             Number of Guests
                           </label>
                           <select
                             value={guestCount}
                             onChange={(e) => setGuestCount(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl bg-[#133322] border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] font-cormorant focus:outline-none focus:border-[#eed57c]"
+                            className="w-full px-3 py-2 rounded-xl bg-[#133322] border-2 border-[#eed57c]/50 text-sm text-[#fff9e6] font-bilgin text-base focus:outline-none focus:border-[#eed57c]"
                           >
                             <option value="1">1 Guest</option>
                             <option value="2">2 Guests</option>
@@ -1061,7 +1060,7 @@ export default function SageClassicTemplate({
                       <button
                         type="button"
                         onClick={() => setRsvpSaved(true)}
-                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-cinzel text-xs uppercase font-bold tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
+                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-bilgin text-xs sm:text-sm uppercase font-bold tracking-[0.22em] py-3 hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
                       >
                         Confirm RSVP
                       </button>
@@ -1075,7 +1074,7 @@ export default function SageClassicTemplate({
                         className="inline-flex items-center gap-1.5 text-xs text-[#eed57c] hover:text-[#fff2b2] font-semibold transition"
                       >
                         <Phone className="w-3.5 h-3.5" />
-                        <span className="font-marcellus tracking-wider">RSVP Helpline: {rsvpPhone}</span>
+                        <span className="font-bilgin text-xs sm:text-sm font-semibold tracking-wider">RSVP Helpline: {rsvpPhone}</span>
                       </a>
                     </div>
                   )}
@@ -1130,7 +1129,7 @@ export default function SageClassicTemplate({
               </div>
             </div>
 
-            <span className="font-bilgin text-xs sm:text-[13px] tracking-[0.26em] text-[#eed57c] block mb-0.5 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">LOVE • TRADITION • ETERNITY</span>
+            <span className="font-bilgin text-sm sm:text-base tracking-[0.28em] text-[#eed57c] block mb-1 uppercase font-bold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">LOVE • TRADITION • ETERNITY</span>
             <h4
               className={`font-meliding ${getCoupleFooterFontSizeClass(
                 bride,
@@ -1147,7 +1146,7 @@ export default function SageClassicTemplate({
             </div>
 
             {familyNames && (
-              <p className="font-bilgin text-xs sm:text-[13px] tracking-[0.14em] text-[#faedd0] font-semibold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
+              <p className="font-bilgin text-sm sm:text-base tracking-[0.16em] text-[#faedd0] font-bold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
                 Warmly Invited By: {familyNames}
               </p>
             )}

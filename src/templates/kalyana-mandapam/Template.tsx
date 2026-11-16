@@ -113,7 +113,7 @@ const SectionVignette = ({ hasSeam = true }: { hasSeam?: boolean }) => (
     {hasSeam && (
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/40 to-transparent" />
-        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/40 text-[8px] text-[#eed57c] font-serif shadow-sm">
+        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/40 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
           ❖
         </span>
       </div>
@@ -298,7 +298,7 @@ export default function KalyanaMandapamTemplate({
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen w-full bg-[#160f09] text-[#faeed3] font-serif overflow-x-hidden selection:bg-[#c69238] selection:text-black flex flex-col items-center"
+      className="relative min-h-screen w-full bg-[#160f09] text-[#faeed3] font-bilgin overflow-x-hidden selection:bg-[#c69238] selection:text-black flex flex-col items-center"
       style={{
         backgroundImage: "radial-gradient(ellipse at top, #261a10 0%, #0d0704 100%)",
       }}
@@ -338,10 +338,10 @@ export default function KalyanaMandapamTemplate({
               <span className="text-xs">❖</span>
               <div className="w-8 h-[1px] bg-gradient-to-l from-transparent via-[#a87422] to-[#a87422]" />
             </div>
-            <h2 className="font-cinzel text-base sm:text-lg tracking-[0.25em] text-[#260e05] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <h2 className="font-bilgin text-lg sm:text-xl tracking-[0.28em] text-[#260e05] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               ROYAL PALACE MANDAPAM
             </h2>
-            <span className="font-marcellus text-[10px] sm:text-[11px] tracking-[0.3em] text-[#8a4b08] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
+            <span className="font-bilgin text-xs sm:text-sm tracking-[0.3em] text-[#8a4b08] uppercase font-semibold mt-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]">
               AN AUSPICIOUS UNION
             </span>
           </div>
@@ -354,26 +354,26 @@ export default function KalyanaMandapamTemplate({
               transform: `translateY(-${scrollProgress * 50}px)`,
             }}
           >
-            <p className="font-marcellus text-xs sm:text-[13px] tracking-[0.32em] text-[#783e0a] uppercase font-bold mb-2.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+            <p className="font-bilgin text-xs sm:text-sm md:text-base tracking-[0.34em] text-[#783e0a] uppercase font-bold mb-2.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
               WE&apos;RE GETTING MARRIED
             </p>
 
             {/* Bride Name */}
-            <h1 className={`font-cinzel ${getNameFontSizeClass(bride, "grand")} font-bold text-[#220d03] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-runiga ${getNameFontSizeClass(bride, "grand")} font-bold text-[#220d03] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
             {/* Weds Divider */}
             <div className="flex items-center justify-center gap-3 my-2.5 w-full">
               <div className="h-[1.5px] w-12 bg-gradient-to-r from-transparent via-[#b45309] to-transparent" />
-              <span className="font-great-vibes text-3xl sm:text-4xl text-[#8a4412] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+              <span className="font-meliding text-5xl sm:text-6xl md:text-7xl text-[#8a4412] italic drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
                 weds
               </span>
               <div className="h-[1.5px] w-12 bg-gradient-to-l from-transparent via-[#b45309] to-transparent" />
             </div>
 
             {/* Groom Name */}
-            <h1 className={`font-cinzel ${getNameFontSizeClass(groom, "grand")} font-bold text-[#220d03] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-runiga ${getNameFontSizeClass(groom, "grand")} font-bold text-[#220d03] uppercase drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
           </div>
@@ -395,7 +395,7 @@ export default function KalyanaMandapamTemplate({
           <div className="absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none z-15" />
           <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
             <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/45 to-transparent" />
-            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-serif shadow-sm">
+            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
               ❖
             </span>
           </div>
@@ -416,10 +416,10 @@ export default function KalyanaMandapamTemplate({
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-[78%] max-w-[320px] flex flex-col items-center px-3 py-6 my-auto"
+            className="relative z-10 w-[88%] max-w-[380px] flex flex-col items-center px-3 py-6 my-auto"
           >
             {/* Sacred English Marriage Blessing */}
-            <h2 className="font-cinzel text-xl sm:text-2xl text-[#fff9e6] font-semibold leading-relaxed tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)]">
+            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff9e6] font-semibold leading-relaxed tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] my-2 leading-snug font-bold">
               &ldquo;Two hearts united in love,
               <br />
               blessed for a lifetime.&rdquo;
@@ -434,7 +434,7 @@ export default function KalyanaMandapamTemplate({
             />
 
             {/* Custom Quote in English */}
-            <p className="font-cormorant text-base sm:text-lg text-[#faedd0] leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] font-medium italic">
+            <p className="font-bilgin text-base sm:text-lg md:text-xl text-[#faedd0] leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] font-medium italic font-medium italic max-w-[340px] leading-relaxed">
               {quote}
             </p>
 
@@ -486,12 +486,8 @@ export default function KalyanaMandapamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-[290px] sm:max-w-[310px] flex flex-col items-center py-6 px-3"
           >
-            <h3 className="font-cinzel text-xl sm:text-2xl text-[#220d03] tracking-[0.2em] uppercase font-bold drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]">
-              AUSPICIOUS MUHURTHAM
-            </h3>
-            <span className="font-marcellus text-[11px] sm:text-xs tracking-[0.24em] text-[#b45309] uppercase font-semibold mt-1 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
-              Counting Down to Forever
-            </span>
+            <h3 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#220d03] tracking-[0.2em] uppercase font-bold drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] font-bold">Counting Down</h3>
+            <span className="font-bilgin text-sm sm:text-base tracking-[0.24em] font-bold text-[#b45309] uppercase font-semibold mt-1 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">To Eternal Togetherness</span>
             <GoldDivider className="my-2.5 opacity-90" />
 
             {/* 4 White Countdown Boxes */}
@@ -511,10 +507,10 @@ export default function KalyanaMandapamTemplate({
                   className="py-4 px-2 rounded-2xl bg-white border border-[#d4af37]/45 shadow-[0_10px_25px_rgba(34,13,3,0.14)] flex flex-col items-center justify-center relative overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" />
-                  <span className="font-cormorant text-4xl sm:text-5xl font-bold text-[#220d03] tabular-nums leading-none">
+                  <span className="font-runiga text-5xl sm:text-6xl font-bold text-[#220d03] tabular-nums leading-none">
                     {String(unit.value).padStart(2, "0")}
                   </span>
-                  <span className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-[#783e0a] uppercase font-semibold mt-1.5 text-center">
+                  <span className="font-bilgin text-xs sm:text-sm tracking-[0.22em] text-[#783e0a] uppercase font-semibold mt-1.5 text-center">
                     {unit.label}
                   </span>
                 </motion.div>
@@ -557,10 +553,8 @@ export default function KalyanaMandapamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex flex-col items-center z-15"
           >
-            <h2 className="font-cinzel text-2xl sm:text-3xl text-[#1a0f07] tracking-[0.2em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
-              SWEET MOMENTS
-            </h2>
-            <p className="font-cormorant italic text-sm sm:text-base text-[#4a2e12] font-semibold mb-6 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#1a0f07] tracking-[0.2em] uppercase font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] font-bold">Sweet Moments</h2>
+            <p className="font-bilgin italic text-sm sm:text-base text-[#4a2e12] font-semibold mb-6 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
               Cherished glimpses of our beautiful journey together
             </p>
 
@@ -599,7 +593,7 @@ export default function KalyanaMandapamTemplate({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
                 {/* Counter Badge */}
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-marcellus font-bold">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-[#eed57c]/60 text-[10px] tracking-widest text-[#eed57c] font-bilgin font-bold">
                   {activePhotoIdx + 1} / {momentsList.length}
                 </div>
               </div>
@@ -678,10 +672,8 @@ export default function KalyanaMandapamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[320px] sm:max-w-[340px] flex flex-col items-center"
           >
-            <h2 className="font-cinzel text-2xl sm:text-3xl text-[#1a0f07] tracking-[0.2em] uppercase font-bold mb-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
-              WEDDING VENUE
-            </h2>
-            <p className="font-cormorant italic text-sm sm:text-base text-[#4a2e12] font-semibold mb-4 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#1a0f07] tracking-[0.2em] uppercase font-bold mb-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)] font-bold">Wedding Venue</h2>
+            <p className="font-bilgin italic text-sm sm:text-base text-[#4a2e12] font-semibold mb-4 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               We look forward to welcoming you
             </p>
 
@@ -690,7 +682,7 @@ export default function KalyanaMandapamTemplate({
               <div className="relative w-full aspect-square rounded-2xl overflow-hidden border-2 border-[#eed57c] shadow-[0_15px_40px_rgba(0,0,0,0.65)] bg-[#150d06]">
                 {/* Map top bar */}
                 <div className="absolute top-0 inset-x-0 z-10 px-3 py-1.5 flex items-center justify-between text-xs bg-black/80 backdrop-blur-md border-b border-[#eed57c]/40">
-                  <span className="font-cinzel text-[10px] tracking-wider uppercase font-semibold text-[#fff2b2] flex items-center gap-1">
+                  <span className="font-bilgin text-[10px] tracking-wider uppercase font-semibold text-[#fff2b2] flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-[#eed57c]" />
                     Interactive Map
                   </span>
@@ -698,7 +690,7 @@ export default function KalyanaMandapamTemplate({
                     href={gmapSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] font-cinzel tracking-wider uppercase font-semibold text-[#eed57c] hover:underline flex items-center gap-1"
+                    className="text-[10px] font-bilgin tracking-wider uppercase font-semibold text-[#eed57c] hover:underline flex items-center gap-1"
                   >
                     <span>View Larger</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -709,17 +701,17 @@ export default function KalyanaMandapamTemplate({
                   {isPreview ? (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-black/85 text-center p-4">
                       <MapPin className="w-8 h-8 text-[#eed57c] mb-2 animate-bounce" />
-                      <span className="font-cinzel text-base sm:text-lg text-[#fff2b2] font-semibold">
+                      <span className="font-bilgin text-base sm:text-lg text-[#fff2b2] font-semibold">
                         {data.wedding_venue || "Sri Krishna Mahal"}
                       </span>
-                      <span className="font-marcellus text-xs sm:text-sm text-[#eed57c]/90 mt-1 max-w-[240px]">
+                      <span className="font-bilgin text-xs sm:text-sm text-[#eed57c]/90 mt-1 max-w-[240px]">
                         {data.wedding_venue || "123, GST Road, Chromepet, Chennai - 600044"}
                       </span>
                       <a
                         href={gmapSearchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 px-4 py-1.5 rounded-full bg-[#eed57c]/20 border border-[#eed57c]/60 text-[#eed57c] text-[10px] font-cinzel font-semibold uppercase tracking-widest hover:bg-[#eed57c] hover:text-black transition"
+                        className="mt-3 px-4 py-1.5 rounded-full bg-[#eed57c]/20 border border-[#eed57c]/60 text-[#eed57c] text-[10px] font-bilgin font-semibold uppercase tracking-widest hover:bg-[#eed57c] hover:text-black transition"
                       >
                         Open in Maps ↗
                       </a>
@@ -744,17 +736,17 @@ export default function KalyanaMandapamTemplate({
                   <div className="w-6 h-[1px] bg-current opacity-60" />
                 </div>
 
-                <h3 className="font-cinzel text-base sm:text-lg font-semibold text-[#fff2b2] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]">
+                <h3 className="font-runiga text-xl sm:text-2xl md:text-3xl font-semibold text-[#fff2b2] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] font-bold">
                   {data.wedding_venue || "Sri Krishna Mahal"}
                 </h3>
-                <p className="font-marcellus text-xs sm:text-[13px] text-[#faedd0] mt-1.5 leading-relaxed max-w-[280px]">
+                <p className="font-bilgin text-xs sm:text-[13px] text-[#faedd0] mt-1.5 leading-relaxed max-w-[280px]">
                   {data.wedding_venue || "123, GST Road, Chromepet, Chennai, Tamil Nadu 600044"}
                 </p>
                 <a
                   href={gmapSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3.5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-cinzel text-xs font-bold uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
+                  className="mt-3.5 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-bilgin text-xs sm:text-sm font-bold uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
                 >
                   <Navigation className="w-3.5 h-3.5 fill-[#1c0f05]" />
                   <span>Get Directions</span>
@@ -786,11 +778,9 @@ export default function KalyanaMandapamTemplate({
               {/* Top Inner Gold Accent Line */}
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <h2 className="font-cinzel text-2xl sm:text-3xl text-[#fff2b2] tracking-[0.2em] uppercase font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)]">
-                BLESSINGS &amp; RSVP
-              </h2>
+              <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff2b2] tracking-[0.2em] uppercase font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] font-bold">Blessings &amp; RSVP</h2>
               <GoldDivider className="my-2 opacity-90" />
-              <p className="font-cormorant text-base sm:text-lg text-[#faeed3] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
+              <p className="font-bilgin text-base sm:text-lg text-[#faeed3] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium italic">
                 We would love to have you celebrate with us!
               </p>
 
@@ -799,10 +789,10 @@ export default function KalyanaMandapamTemplate({
                   <div className="w-10 h-10 rounded-full bg-[#eed57c]/20 border-2 border-[#eed57c] flex items-center justify-center mx-auto mb-2 text-[#eed57c] shadow-md">
                     <Check className="w-5 h-5 stroke-[3]" />
                   </div>
-                  <h4 className="font-marcellus text-sm text-[#fff2b2] uppercase tracking-wider font-bold">
+                  <h4 className="font-runiga text-lg sm:text-xl text-[#fff2b2] uppercase tracking-wider font-bold">
                     {rsvpStatus === "attending" ? "Joyfully Confirmed!" : "Response Received"}
                   </h4>
-                  <p className="font-cormorant text-xs sm:text-sm text-[#faedd0] mt-1.5 leading-relaxed">
+                  <p className="font-bilgin text-xs sm:text-sm text-[#faedd0] mt-1.5 leading-relaxed">
                     {rsvpStatus === "attending"
                       ? "Thank you warmly! We look forward to receiving your gracious blessings."
                       : "We will miss your presence, and carry your warm wishes in our hearts."}
@@ -815,7 +805,7 @@ export default function KalyanaMandapamTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("attending")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-marcellus text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "attending"
                           ? "bg-gradient-to-r from-[#eed57c] to-[#c59a3f] text-[#1c0f05] border-2 border-white ring-2 ring-[#eed57c]/50 scale-[1.02]"
                           : "bg-[#251508]/85 text-[#faedd0] hover:bg-[#341d0b] border border-[#eed57c]/50"
@@ -828,7 +818,7 @@ export default function KalyanaMandapamTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("declined")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-marcellus text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "declined"
                           ? "bg-[#541217] text-[#ffe4e6] border-2 border-[#f87171] ring-2 ring-[#f87171]/40 scale-[1.02]"
                           : "bg-[#251508]/85 text-[#faedd0]/80 hover:bg-[#341d0b] border border-[#eed57c]/50"
@@ -847,7 +837,7 @@ export default function KalyanaMandapamTemplate({
                       className="w-full space-y-3 text-left mt-1"
                     >
                       <div>
-                        <label className="block text-[10px] tracking-[0.2em] font-marcellus text-[#eed57c] uppercase font-bold mb-1">
+                        <label className="block text-[10px] tracking-[0.2em] font-bilgin text-[#eed57c] uppercase font-bold mb-1">
                           Guest / Family Name(s)
                         </label>
                         <input
@@ -855,19 +845,19 @@ export default function KalyanaMandapamTemplate({
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="E.g. Sundaram & Family"
-                          className="w-full px-3 py-2 rounded-xl bg-black/75 border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] placeholder-[#faedd0]/60 font-cormorant focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
+                          className="w-full px-3 py-2 rounded-xl bg-black/75 border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] placeholder-[#faedd0]/60 font-bilgin focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
                         />
                       </div>
 
                       {rsvpStatus === "attending" && (
                         <div>
-                          <label className="block text-[10px] tracking-[0.2em] font-marcellus text-[#eed57c] uppercase font-bold mb-1">
+                          <label className="block text-[10px] tracking-[0.2em] font-bilgin text-[#eed57c] uppercase font-bold mb-1">
                             Number of Attendees
                           </label>
                           <select
                             value={guestCount}
                             onChange={(e) => setGuestCount(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl bg-[#1c1006] border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] font-cormorant focus:outline-none focus:border-[#eed57c]"
+                            className="w-full px-3 py-2 rounded-xl bg-[#1c1006] border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] font-bilgin focus:outline-none focus:border-[#eed57c]"
                           >
                             <option value="1">1 Person</option>
                             <option value="2">2 Persons</option>
@@ -880,7 +870,7 @@ export default function KalyanaMandapamTemplate({
                       <button
                         type="button"
                         onClick={() => setRsvpSaved(true)}
-                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-marcellus text-xs uppercase font-bold tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
+                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-bilgin text-xs uppercase font-bold tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
                       >
                         Confirm Response
                       </button>
@@ -922,10 +912,10 @@ export default function KalyanaMandapamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[320px] flex flex-col items-center px-4 py-6 rounded-3xl bg-black/45 backdrop-blur-[2px] border border-[#eed57c]/30 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
           >
-            <span className="font-cinzel text-xs sm:text-sm tracking-[0.25em] text-[#eed57c] block mb-1 uppercase font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]">
+            <span className="font-bilgin text-xs sm:text-sm tracking-[0.25em] text-[#eed57c] block mb-1 uppercase font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]">
               LOVE • TRADITION • ETERNITY
             </span>
-            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h4 className={`font-meliding ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 
@@ -936,7 +926,7 @@ export default function KalyanaMandapamTemplate({
             </div>
 
             {data.family_names && (
-              <p className="font-marcellus text-xs sm:text-sm tracking-[0.14em] text-[#faedd0] font-semibold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
+              <p className="font-bilgin text-sm sm:text-base tracking-[0.16em] text-[#faedd0] font-bold my-1 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] leading-relaxed uppercase">
                 Warmly Invited By: {data.family_names}
               </p>
             )}

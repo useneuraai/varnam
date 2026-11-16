@@ -94,7 +94,7 @@ const SectionVignette = ({ hasSeam = true }: { hasSeam?: boolean }) => (
     {hasSeam && (
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/40 to-transparent" />
-        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/40 text-[8px] text-[#eed57c] font-serif shadow-sm">
+        <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/40 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
           ❖
         </span>
       </div>
@@ -404,7 +404,7 @@ export default function KovilThirumanamTemplate({
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen w-full bg-[#120b06] text-[#faedd0] font-serif overflow-x-hidden selection:bg-[#c69238] selection:text-black flex flex-col items-center"
+      className="relative min-h-screen w-full bg-[#120b06] text-[#faedd0] font-bilgin overflow-x-hidden selection:bg-[#c69238] selection:text-black flex flex-col items-center"
       style={{
         backgroundImage: "radial-gradient(ellipse at top, #241407 0%, #0d0704 100%)",
       }}
@@ -444,10 +444,10 @@ export default function KovilThirumanamTemplate({
               <div className="w-1.5 h-8 bg-gradient-to-b from-[#e52d27] to-[#b31217] rounded-full shadow-[0_0_12px_rgba(229,45,39,0.95)]" />
               <div className="w-1.5 h-6 bg-gradient-to-b from-white to-[#f5ebd2] rounded-full shadow-[0_0_10px_rgba(255,255,255,0.9)]" />
             </div>
-            <p className="font-serif text-[11px] tracking-[0.22em] text-[#faedd0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+            <p className="font-bilgin text-[11px] tracking-[0.22em] text-[#faedd0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               With the blessings of
             </p>
-            <p className="font-serif text-[11px] tracking-[0.22em] text-[#faedd0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+            <p className="font-bilgin text-[11px] tracking-[0.22em] text-[#faedd0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               Lord Venkateswara
             </p>
           </div>
@@ -460,31 +460,31 @@ export default function KovilThirumanamTemplate({
               transform: `translateY(-${scrollProgress * 50}px)`,
             }}
           >
-            <p className="font-serif text-[10px] tracking-[0.35em] text-[#eed57c] uppercase font-bold mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+            <p className="font-bilgin text-[10px] tracking-[0.35em] text-[#eed57c] uppercase font-bold mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               WE&apos;RE GETTING MARRIED
             </p>
 
             {/* Bride Name */}
-            <h1 className={`font-cinzel ${getNameFontSizeClass(bride, "grand")} font-bold text-[#fff9e6] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-runiga ${getNameFontSizeClass(bride, "grand")} font-bold text-[#fff9e6] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride}
             </h1>
 
             {/* Weds Divider */}
             <div className="flex items-center justify-center gap-3 my-2 w-full">
               <div className="h-[1px] w-12 bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
-              <span className="font-serif text-xs tracking-[0.25em] text-[#eed57c] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-                WEDS
+              <span className="font-meliding text-5xl sm:text-6xl md:text-7xl text-[#eed57c] italic drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                weds
               </span>
               <div className="h-[1px] w-12 bg-gradient-to-l from-transparent via-[#eed57c] to-transparent" />
             </div>
 
             {/* Groom Name */}
-            <h1 className={`font-cinzel ${getNameFontSizeClass(groom, "grand")} font-bold text-[#fff9e6] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h1 className={`font-runiga ${getNameFontSizeClass(groom, "grand")} font-bold text-[#fff9e6] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {groom}
             </h1>
 
             {/* Subtitle */}
-            <p className="font-serif text-[11px] tracking-[0.16em] text-[#faedd0]/95 mt-2.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+            <p className="font-bilgin text-[11px] tracking-[0.16em] text-[#faedd0]/95 mt-2.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               Two hearts · One journey · A lifetime together
             </p>
           </div>
@@ -506,7 +506,7 @@ export default function KovilThirumanamTemplate({
           <div className="absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none z-15" />
           <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center pointer-events-none">
             <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#eed57c]/45 to-transparent" />
-            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-serif shadow-sm">
+            <span className="absolute px-2.5 py-0.5 rounded-full bg-black/80 border border-[#eed57c]/50 text-[8px] text-[#eed57c] font-bilgin shadow-sm">
               ❖
             </span>
           </div>
@@ -527,10 +527,10 @@ export default function KovilThirumanamTemplate({
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-[58%] max-w-[260px] flex flex-col items-center px-2 py-6 my-auto"
+            className="relative z-10 w-[88%] max-w-[360px] flex flex-col items-center px-2 py-6 my-auto"
           >
             {/* Sacred English Quote in Glistening Gold */}
-            <h2 className="font-serif text-lg sm:text-xl text-[#fff9e6] font-medium leading-relaxed tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)]">
+            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#fff9e6] font-medium leading-relaxed tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] my-2 leading-snug font-bold">
               &ldquo;Two Hearts United in Sacred Love,
               <br />
               Blessed for Eternity.&rdquo;
@@ -545,7 +545,7 @@ export default function KovilThirumanamTemplate({
             />
 
             {/* Custom English Quote */}
-            <p className="font-serif italic text-xs sm:text-sm text-[#eed57c] leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+            <p className="font-bilgin text-base sm:text-lg md:text-xl text-[#eed57c] leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] font-medium italic max-w-[340px]">
               {quote}
             </p>
 
@@ -596,10 +596,10 @@ export default function KovilThirumanamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex flex-col items-center z-15"
           >
-            <h2 className="font-cinzel text-xl sm:text-2xl text-[#2e1d0f] tracking-wider uppercase font-bold">
+            <h2 className="font-runiga text-3xl sm:text-4xl md:text-5xl text-[#2e1d0f] tracking-wider uppercase font-bold font-bold">
               Our Moments
             </h2>
-            <p className="font-serif italic text-xs text-[#5c3e16] mb-6">
+            <p className="font-bilgin italic text-xs text-[#5c3e16] mb-6">
               A few glimpses of our journey
             </p>
 
@@ -717,7 +717,7 @@ export default function KovilThirumanamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-[280px] sm:max-w-[300px] flex flex-col items-center py-6 px-3"
           >
-            <h3 className="font-cinzel text-lg sm:text-xl text-[#2e1a0d] tracking-wider uppercase font-extrabold drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+            <h3 className="font-bilgin text-lg sm:text-xl text-[#2e1a0d] tracking-wider uppercase font-extrabold drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
               Counting Down to Forever
             </h3>
             <GoldDivider className="my-2.5 opacity-90" />
@@ -739,10 +739,10 @@ export default function KovilThirumanamTemplate({
                   className="py-4 px-2 rounded-2xl bg-white border border-[#d4af37]/45 shadow-[0_10px_25px_rgba(46,26,13,0.14)] flex flex-col items-center justify-center relative overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" />
-                  <span className="font-cinzel text-3xl font-extrabold text-[#2e1a0d] tabular-nums leading-none">
+                  <span className="font-runiga text-5xl sm:text-6xl font-bold text-[#2e1a0d] tabular-nums leading-none">
                     {String(unit.value).padStart(2, "0")}
                   </span>
-                  <span className="font-serif text-[9px] tracking-[0.18em] text-[#936625] uppercase font-bold mt-1 text-center">
+                  <span className="font-bilgin text-xs sm:text-sm tracking-[0.22em] text-[#936625] uppercase font-bold mt-1 text-center">
                     {unit.label}
                   </span>
                 </motion.div>
@@ -785,10 +785,10 @@ export default function KovilThirumanamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[320px] sm:max-w-[340px] flex flex-col items-center"
           >
-            <h2 className="font-cinzel text-xl sm:text-2xl text-[#1a0f07] tracking-wider uppercase font-black mb-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+            <h2 className="font-bilgin text-xl sm:text-2xl text-[#1a0f07] tracking-wider uppercase font-black mb-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
               Venue
             </h2>
-            <p className="font-serif italic text-xs text-[#4a2e12] font-bold mb-4 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
+            <p className="font-bilgin italic text-xs text-[#4a2e12] font-bold mb-4 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
               We look forward to welcoming you
             </p>
 
@@ -797,7 +797,7 @@ export default function KovilThirumanamTemplate({
               <div className="relative w-full aspect-square rounded-2xl overflow-hidden border-2 border-[#eed57c] shadow-[0_15px_40px_rgba(0,0,0,0.65)] bg-[#150d06]">
                 {/* Map top bar */}
                 <div className="absolute top-0 inset-x-0 z-10 px-3 py-1.5 flex items-center justify-between text-xs bg-black/80 backdrop-blur-md border-b border-[#eed57c]/40">
-                  <span className="font-serif text-[10px] tracking-wider uppercase font-bold text-[#fff2b2] flex items-center gap-1">
+                  <span className="font-bilgin text-[10px] tracking-wider uppercase font-bold text-[#fff2b2] flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-[#eed57c]" />
                     Interactive Map
                   </span>
@@ -816,10 +816,10 @@ export default function KovilThirumanamTemplate({
                   {isPreview ? (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-black/85 text-center p-4">
                       <MapPin className="w-8 h-8 text-[#eed57c] mb-2 animate-bounce" />
-                      <span className="font-cinzel text-base text-[#fff2b2] font-bold">
+                      <span className="font-bilgin text-base text-[#fff2b2] font-bold">
                         {data.wedding_venue || "Sri Krishna Mahal"}
                       </span>
-                      <span className="font-serif text-xs text-[#eed57c]/80 mt-1 max-w-[220px]">
+                      <span className="font-bilgin text-xs text-[#eed57c]/80 mt-1 max-w-[220px]">
                         {data.wedding_venue || "123, GST Road, Chromepet, Chennai - 600044"}
                       </span>
                       <a
@@ -851,17 +851,17 @@ export default function KovilThirumanamTemplate({
                   <div className="w-6 h-[1px] bg-current opacity-60" />
                 </div>
 
-                <h3 className="font-cinzel text-base sm:text-lg font-bold text-[#fff2b2] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                <h3 className="font-runiga text-xl sm:text-2xl md:text-3xl font-bold text-[#fff2b2] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] font-bold">
                   {data.wedding_venue || "Sri Krishna Mahal"}
                 </h3>
-                <p className="font-serif text-xs sm:text-[13px] text-[#faedd0] mt-1 leading-relaxed max-w-[280px]">
+                <p className="font-bilgin text-xs sm:text-[13px] text-[#faedd0] mt-1 leading-relaxed max-w-[280px]">
                   {data.wedding_venue || "123, GST Road, Chromepet, Chennai, Tamil Nadu 600044"}
                 </p>
                 <a
                   href={gmapSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3.5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-serif text-xs font-black uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
+                  className="mt-3.5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#1c0f05] font-bilgin text-xs font-black uppercase tracking-wider hover:brightness-110 active:scale-98 transition shadow-[0_4px_15px_rgba(212,175,55,0.4)] cursor-pointer"
                 >
                   <Navigation className="w-3.5 h-3.5 fill-[#1c0f05]" />
                   <span>Get Directions</span>
@@ -893,11 +893,11 @@ export default function KovilThirumanamTemplate({
               {/* Top Inner Gold Accent Line */}
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#eed57c] to-transparent" />
 
-              <h2 className="font-cinzel text-xl sm:text-2xl text-[#fff2b2] tracking-[0.18em] uppercase font-black drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+              <h2 className="font-bilgin text-xl sm:text-2xl text-[#fff2b2] tracking-[0.18em] uppercase font-black drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
                 RSVP
               </h2>
               <GoldDivider className="my-2 opacity-90" />
-              <p className="font-serif italic text-xs text-[#faeed3] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+              <p className="font-bilgin italic text-xs text-[#faeed3] mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
                 We would love to have you with us!
               </p>
 
@@ -906,10 +906,10 @@ export default function KovilThirumanamTemplate({
                   <div className="w-10 h-10 rounded-full bg-[#eed57c]/20 border-2 border-[#eed57c] flex items-center justify-center mx-auto mb-2 text-[#eed57c] shadow-md">
                     <Check className="w-5 h-5 stroke-[3]" />
                   </div>
-                  <h4 className="font-cinzel text-sm text-[#fff2b2] uppercase tracking-wider font-extrabold">
+                  <h4 className="font-runiga text-lg sm:text-xl text-[#fff2b2] uppercase tracking-wider font-bold">
                     {rsvpStatus === "attending" ? "Joyfully Confirmed!" : "Response Received"}
                   </h4>
-                  <p className="font-serif text-xs text-[#faedd0] mt-1.5 leading-relaxed">
+                  <p className="font-bilgin text-xs text-[#faedd0] mt-1.5 leading-relaxed">
                     {rsvpStatus === "attending"
                       ? "Thank you warmly! We look forward to receiving your gracious blessings."
                       : "We will miss your presence, and carry your warm wishes in our hearts."}
@@ -922,7 +922,7 @@ export default function KovilThirumanamTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("attending")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-serif text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "attending"
                           ? "bg-gradient-to-r from-[#eed57c] to-[#c59a3f] text-[#1c0f05] border-2 border-white ring-2 ring-[#eed57c]/50 scale-[1.02]"
                           : "bg-[#251508]/85 text-[#faedd0] hover:bg-[#341d0b] border border-[#eed57c]/50"
@@ -935,7 +935,7 @@ export default function KovilThirumanamTemplate({
                     <button
                       type="button"
                       onClick={() => setRsvpStatus("declined")}
-                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-serif text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
+                      className={`py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 font-bilgin text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                         rsvpStatus === "declined"
                           ? "bg-[#541217] text-[#ffe4e6] border-2 border-[#f87171] ring-2 ring-[#f87171]/40 scale-[1.02]"
                           : "bg-[#251508]/85 text-[#faedd0]/80 hover:bg-[#341d0b] border border-[#eed57c]/50"
@@ -954,7 +954,7 @@ export default function KovilThirumanamTemplate({
                       className="w-full space-y-3 text-left mt-1"
                     >
                       <div>
-                        <label className="block text-[10px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
+                        <label className="block text-[10px] tracking-[0.2em] font-bilgin text-[#eed57c] uppercase font-bold mb-1">
                           Guest / Family Name(s)
                         </label>
                         <input
@@ -962,19 +962,19 @@ export default function KovilThirumanamTemplate({
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
                           placeholder="E.g. Sundaram & Family"
-                          className="w-full px-3 py-2 rounded-xl bg-black/75 border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] placeholder-[#faedd0]/60 font-serif focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
+                          className="w-full px-3 py-2 rounded-xl bg-black/75 border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] placeholder-[#faedd0]/60 font-bilgin focus:outline-none focus:border-[#eed57c] focus:ring-1 focus:ring-[#eed57c]"
                         />
                       </div>
 
                       {rsvpStatus === "attending" && (
                         <div>
-                          <label className="block text-[10px] tracking-[0.2em] font-cinzel text-[#eed57c] uppercase font-bold mb-1">
+                          <label className="block text-[10px] tracking-[0.2em] font-bilgin text-[#eed57c] uppercase font-bold mb-1">
                             Number of Attendees
                           </label>
                           <select
                             value={guestCount}
                             onChange={(e) => setGuestCount(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl bg-[#1c1006] border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] font-serif focus:outline-none focus:border-[#eed57c]"
+                            className="w-full px-3 py-2 rounded-xl bg-[#1c1006] border-2 border-[#eed57c]/50 text-xs sm:text-sm text-[#fff9e6] font-bilgin focus:outline-none focus:border-[#eed57c]"
                           >
                             <option value="1">1 Person</option>
                             <option value="2">2 Persons</option>
@@ -987,7 +987,7 @@ export default function KovilThirumanamTemplate({
                       <button
                         type="button"
                         onClick={() => setRsvpSaved(true)}
-                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-serif text-xs uppercase font-black tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
+                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#eed57c] via-[#f5e6a8] to-[#c59a3f] text-[#1c0f05] font-bilgin text-xs uppercase font-black tracking-[0.2em] hover:brightness-110 active:scale-98 transition shadow-[0_4px_16px_rgba(238,213,124,0.4)] cursor-pointer mt-1"
                       >
                         Confirm Response
                       </button>
@@ -1029,10 +1029,10 @@ export default function KovilThirumanamTemplate({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-15 w-full max-w-[320px] flex flex-col items-center px-4 py-6 rounded-3xl bg-black/45 backdrop-blur-[2px] border border-[#eed57c]/30 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
           >
-            <span className="font-serif italic text-sm text-[#eed57c] block mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+            <span className="font-bilgin italic text-sm text-[#eed57c] block mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               With love,
             </span>
-            <h4 className={`font-great-vibes ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_4px_16px_rgba(0,0,0,1)] max-w-full break-words text-center px-2 transition-all duration-300`}>
+            <h4 className={`font-meliding ${getCoupleFooterFontSizeClass(bride, groom)} text-[#fff9e6] drop-shadow-[0_4px_16px_rgba(0,0,0,1)] max-w-full break-words text-center px-2 transition-all duration-300`}>
               {bride} &amp; {groom}
             </h4>
 
@@ -1043,7 +1043,7 @@ export default function KovilThirumanamTemplate({
             </div>
 
             {data.family_names && (
-              <p className="font-serif text-xs sm:text-[13px] tracking-[0.2em] text-[#faedd0] uppercase font-bold my-1 text-center drop-shadow-[0_2px_6px_rgba(0,0,0,1)] leading-relaxed">
+              <p className="font-bilgin text-xs sm:text-[13px] tracking-[0.2em] text-[#faedd0] uppercase font-bold my-1 text-center drop-shadow-[0_2px_6px_rgba(0,0,0,1)] leading-relaxed">
                 Cordially invited by {data.family_names}
               </p>
             )}

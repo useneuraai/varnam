@@ -1055,8 +1055,8 @@ export function getNameFontSizeClass(
 ): string {
   if (!name) {
     return variant === "grand"
-      ? "text-4xl sm:text-5xl md:text-6xl tracking-[0.14em] leading-tight"
-      : "text-3xl sm:text-4xl md:text-[42px] tracking-[0.1em] leading-tight";
+      ? "text-5xl sm:text-6xl md:text-7xl tracking-[0.14em] leading-tight"
+      : "text-4xl sm:text-5xl md:text-6xl tracking-[0.1em] leading-tight";
   }
 
   const trimmed = name.trim();
@@ -1066,34 +1066,34 @@ export function getNameFontSizeClass(
 
   if (variant === "grand") {
     if (len > 23 || maxWord > 14) {
-      return "text-lg sm:text-xl md:text-2xl tracking-[0.02em] leading-tight";
+      return "text-xl sm:text-2xl md:text-3xl tracking-[0.02em] leading-tight";
     }
     if (len > 17 || maxWord > 12) {
-      return "text-xl sm:text-2xl md:text-3xl tracking-[0.04em] leading-tight";
+      return "text-2xl sm:text-3xl md:text-4xl tracking-[0.04em] leading-tight";
     }
     if (len > 12 || maxWord > 9) {
-      return "text-2xl sm:text-3xl md:text-4xl tracking-[0.07em] leading-tight";
+      return "text-3xl sm:text-4xl md:text-5xl tracking-[0.07em] leading-tight";
     }
     if (len > 8 || maxWord > 7) {
-      return "text-3xl sm:text-4xl md:text-5xl tracking-[0.11em] leading-tight";
+      return "text-4xl sm:text-5xl md:text-6xl tracking-[0.11em] leading-tight";
     }
-    return "text-4xl sm:text-5xl md:text-6xl tracking-[0.14em] leading-tight";
+    return "text-5xl sm:text-6xl md:text-7xl tracking-[0.14em] leading-tight";
   }
 
   // Standard variant (default across templates)
   if (len > 23 || maxWord > 14) {
-    return "text-base sm:text-lg md:text-xl tracking-[0.01em] leading-tight";
+    return "text-lg sm:text-xl md:text-2xl tracking-[0.01em] leading-tight";
   }
   if (len > 17 || maxWord > 12) {
-    return "text-lg sm:text-xl md:text-2xl tracking-[0.03em] leading-tight";
+    return "text-xl sm:text-2xl md:text-3xl tracking-[0.03em] leading-tight";
   }
   if (len > 12 || maxWord > 9) {
-    return "text-xl sm:text-2xl md:text-[28px] tracking-[0.05em] leading-tight";
+    return "text-2xl sm:text-3xl md:text-4xl tracking-[0.05em] leading-tight";
   }
   if (len > 8 || maxWord > 7) {
-    return "text-2xl sm:text-3xl md:text-[36px] tracking-[0.08em] leading-tight";
+    return "text-3xl sm:text-4xl md:text-5xl tracking-[0.08em] leading-tight";
   }
-  return "text-3xl sm:text-4xl md:text-[42px] tracking-[0.1em] leading-tight";
+  return "text-4xl sm:text-5xl md:text-6xl tracking-[0.1em] leading-tight";
 }
 
 /**
@@ -1105,15 +1105,15 @@ export function getCoupleFooterFontSizeClass(
 ): string {
   const combined = ((bride || "").trim() + " & " + (groom || "").trim()).length;
   if (combined > 34) {
-    return "text-2xl sm:text-3xl tracking-normal leading-tight";
-  }
-  if (combined > 24) {
     return "text-3xl sm:text-4xl tracking-normal leading-tight";
   }
-  if (combined > 16) {
-    return "text-4xl sm:text-5xl tracking-wide leading-tight";
+  if (combined > 24) {
+    return "text-4xl sm:text-5xl tracking-normal leading-tight";
   }
-  return "text-4xl sm:text-5xl md:text-6xl tracking-wide leading-tight";
+  if (combined > 16) {
+    return "text-5xl sm:text-6xl tracking-wide leading-tight";
+  }
+  return "text-5xl sm:text-6xl md:text-7xl tracking-wide leading-tight";
 }
 
 /**

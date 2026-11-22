@@ -32,6 +32,7 @@ import {
 import { TEMPLATES } from "@/lib/templates";
 import LiveTemplatePreview from "@/components/LiveTemplatePreview";
 import CurlingHeroCarousel from "@/components/CurlingHeroCarousel";
+import ComparisonSection from "@/components/ComparisonSection";
 import { supabase } from "@/lib/supabase";
 
 const getCoupleName = (slug: string) => {
@@ -305,22 +306,18 @@ export default function LandingClient() {
           {/* Subtle warm luxury ambient glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[380px] sm:h-[460px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-100/35 via-orange-50/10 to-transparent blur-3xl pointer-events-none -z-0" />
 
-          <div className="max-w-3xl mx-auto flex flex-col items-center relative z-10 select-text">
-            {/* Top Badge: Premium */}
-            <span className="text-[11px] sm:text-xs font-medium tracking-[0.28em] text-zinc-500 uppercase mb-3 sm:mb-4 block">
-              Premium
-            </span>
+          <div className="max-w-4xl mx-auto flex flex-col items-center relative z-10 select-text">
 
-            {/* Smaller Luxury Title */}
-            <h1 className="font-serif text-3xl min-[420px]:text-[2.1rem] sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] text-zinc-900 font-normal tracking-[-0.01em] leading-[1.14] text-center max-w-3xl">
-              Wedding Invitation
-              <br />
-              Website Templates
+            {/* Thick Hero Title */}
+            <h1 className="font-serif text-3xl min-[420px]:text-[2.1rem] sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] text-zinc-900 font-bold tracking-tight leading-[1.15] text-center max-w-4xl">
+              Your Wedding Deserves
+              <br className="hidden sm:inline" />{" "}
+              A Beautiful Invitation.
             </h1>
 
-            {/* Smaller Subtitle */}
-            <p className="text-zinc-500 text-xs sm:text-sm md:text-base font-light max-w-md sm:max-w-xl mx-auto text-center mt-3 sm:mt-4 mb-6 sm:mb-7 leading-relaxed">
-              Choose a template, customise in 10 minutes and share it with your guests.
+            {/* Thick Subtitle */}
+            <p className="text-zinc-700 text-xs sm:text-sm md:text-base font-semibold max-w-xl sm:max-w-2xl mx-auto text-center mt-2.5 sm:mt-3 mb-5 sm:mb-6 leading-relaxed">
+              Explore premium wedding invitation websites, personalise your favourite design in minutes, and share your special announcement with everyone you love.
             </p>
 
             {/* Creative Minimal Luxury CTA Button */}
@@ -336,7 +333,7 @@ export default function LandingClient() {
           </div>
 
           {/* 3D Curling Continuous Loop Carousel with All 10 Classic Invitations */}
-          <div className="w-full relative mt-4 sm:mt-8 z-20">
+          <div className="w-full relative mt-3 sm:mt-5 mb-2 sm:mb-4 z-20">
             <CurlingHeroCarousel />
           </div>
         </section>
@@ -484,6 +481,9 @@ export default function LandingClient() {
             </div>
           </div>
         </section>
+
+        {/* Minimal Luxury Comparison Section (Printed Cards vs WhatsApp Videos vs Varnam) */}
+        <ComparisonSection />
 
         {/* How it works Section */}
         <section id="how-it-works" className="py-16 sm:py-24 px-4 sm:px-6 z-10 border-y border-zinc-800 bg-[#0c0a09] text-white relative scroll-mt-20 overflow-hidden">

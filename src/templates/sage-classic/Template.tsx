@@ -647,11 +647,11 @@ export default function SageClassicTemplate({
             />
           </div>
 
-          {/* Golden Wax Seal on Warm Ivory Parchment Card */}
+          {/* Heart Sticker Scratch-to-Reveal Date Card */}
           <ScratchHeartCard
             weddingDateInfo={weddingDateInfo}
             venueName={venueName}
-            templateType="classic"
+            templateType="sage"
             isScratched={isScratched}
             setIsScratched={setIsScratched}
             title="Save the Date"

@@ -317,7 +317,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "sage-classic",
     name: "Sage Classic",
     description:
-      "Regal sage green classic wedding invitation featuring grand archway with hanging golden bells, white lilies, mint roses, traditional dholak drums, golden wax seal scratch reveal, and royal timings program.",
+      "Perfect for serene garden celebrations, royal daytime muhurthams, and couples desiring botanical sage aesthetics with timeless South Indian elegance.",
     category: "Classic",
     religion: "",
     language: "",
@@ -364,7 +364,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "lavender-classic",
     name: "Lavender Classic",
     description:
-      "Regal wisteria classic wedding invitation featuring grand lavender palace archway, 3D hanging wisteria flowers, purple peony blossoms, golden wax seal scratch reveal, and royal timings program.",
+      "Perfect for enchanting evening soirees, whimsical floral mandapams, and romantic celebrations framed by cascading wisteria and soft pastel blooms.",
     category: "Classic",
     religion: "",
     language: "",
@@ -411,7 +411,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "rose-classic",
     name: "Rose Classic",
     description:
-      "Regal romance classic wedding invitation featuring grand chandelier floral archway, delicate blush roses, gold foil scratch-to-reveal card, and antique parchment program.",
+      "Perfect for fairytale ballroom celebrations, grand palace receptions, and couples who treasure timeless floral romance, blush roses, and candlelit luxury.",
     category: "Classic",
     religion: "",
     language: "",
@@ -458,7 +458,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "red-classic",
     name: "Red Classic",
     description:
-      "Regal temple classic wedding invitation featuring sacred Lord Ganesha archway, royal gold mandala date reveal, and rich crimson red textures.",
+      "Perfect for auspicious temple thirumanams, sacred Vedic ceremonies, and families honouring traditional crimson silk heritage and Lord Ganesha blessings.",
     category: "Classic",
     religion: "",
     language: "",
@@ -505,7 +505,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "mayura-classic",
     name: "Mayura Classic",
     description:
-      "Regal peacock classic wedding invitation featuring carved palace jharokha archway, gold mandala sunburst timeline, and jewel-toned peacock plumes.",
+      "Perfect for majestic heritage courtyards, vibrant royal sangeets, and celebrations adorned with jewel-toned peacock plumes and opulent palace jharokhas.",
     category: "Classic",
     religion: "",
     language: "",
@@ -552,7 +552,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "palace-garden",
     name: "Palace Garden",
     description:
-      "Regal palace garden wedding invitation featuring carved marble jharokha, blue hydrangeas, crystal chandelier, and royal peacock motifs.",
+      "Perfect for royal lakeside palace weddings, open-air pavilion ceremonies, and destination celebrations surrounded by carved marble arches and blooming hydrangeas.",
     category: "Classic",
     religion: "",
     language: "",
@@ -599,7 +599,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "crimson-red",
     name: "Crimson Red",
     description:
-      "Minimalist royal crimson wedding invitation framed with golden lotus archway, elegant typography, and smooth scroll motion.",
+      "Perfect for intimate classical ceremonies, auspicious temple unions, and couples wanting sacred golden lotus motifs paired with minimalist royal luxury.",
     category: "Classic",
     religion: "",
     language: "",
@@ -646,7 +646,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "lotus-swans",
     name: "Lotus & Swans",
     description:
-      "Serene sacred water wedding invitation adorned with royal swans, floating lotus blossoms, and traditional hanging bells.",
+      "Perfect for serene waterfront ceremonies, temple theertha mandapams, and sacred unions celebrated with graceful white swans and floating lotus flowers.",
     category: "Classic",
     religion: "",
     language: "",
@@ -693,7 +693,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "marigold-festive",
     name: "Marigold Festive",
     description:
-      "Joyous celebration adorned with cascading marigold garlands, peacock archway motifs, and glowing terracotta lamps.",
+      "Perfect for joyful haldi and mehendi rituals, temple courtyard weddings, and festive gatherings filled with vibrant marigold garlands and glowing diyas.",
     category: "Classic",
     religion: "",
     language: "",
@@ -740,7 +740,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "classical-gold",
     name: "Classical Gold",
     description:
-      "Graceful classical wedding invitation adorned with royal gold filigree archway, divine Veena and Mridangam melodies.",
+      "Perfect for Carnatic music connoisseurs, grand ancestral homes, and couples honoring classical veena melodies, divine traditions, and gold filigree heritage.",
     category: "Classic",
     religion: "",
     language: "",
@@ -787,7 +787,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "temple-heritage",
     name: "Temple Heritage",
     description:
-      "Grand temple wedding invitation featuring carved stone architecture, sacred oil lamps, and cinematic gold foil reveal.",
+      "Perfect for grand Dravidian temple weddings, sacred traditional vows, and couples deeply inspired by carved stone gopurams and ceremonial sanctity.",
     category: "Premium",
     religion: "",
     language: "",
@@ -834,7 +834,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "royal-palace",
     name: "Royal Palace",
     description:
-      "Palace mandapam wedding invitation with carved heritage pillars, traditional scroll timeline, and gold filigree animations.",
+      "Perfect for grand heritage palace banquets, majestic evening receptions, and couples desiring imperial Rajasthani grandeur with antique lantern ambiance.",
     category: "Premium",
     religion: "",
     language: "",
@@ -881,7 +881,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     slug: "heritage-courtyard",
     name: "Heritage Courtyard",
     description:
-      "River heritage wedding invitation featuring ancestral wooden doorway reveal, brass deepams, and festive courtyard celebration.",
+      "Perfect for traditional ancestral courtyard weddings, coastal grove celebrations, and families cherishing warm Konaseema hospitality, brass urlis, and heirloom customs.",
     category: "Premium",
     religion: "",
     language: "",

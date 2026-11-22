@@ -210,7 +210,7 @@ export default function GalleryClient() {
                       <h2 suppressHydrationWarning className="text-xl text-zinc-900 font-bold font-serif tracking-wide mb-2">
                         {tpl.name}
                       </h2>
-                      <p suppressHydrationWarning className="text-sm text-zinc-600 leading-relaxed mb-6 flex-grow font-normal line-clamp-2">
+                      <p suppressHydrationWarning className="text-sm text-zinc-600 leading-relaxed mb-6 flex-grow font-normal line-clamp-3 sm:line-clamp-none">
                         {tpl.description}
                       </p>
 

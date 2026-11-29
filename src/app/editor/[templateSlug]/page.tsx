@@ -436,9 +436,9 @@ function EditorPageContent() {
     setShowAddProgramModal(false);
   };
 
-  // Helper to adjust labels for religion categories (e.g., Nikah/Valima/Mehndi for Muslim template)
+  // Helper to adjust labels for religion categories
   const getAdjustedFieldLabel = (fieldId: string, defaultLabel: string): string => {
-    const isMuslim = templateSlug === "elegant-muslim" || template?.religion?.toLowerCase() === "muslim";
+    const isMuslim = template?.religion?.toLowerCase() === "muslim";
     if (!isMuslim) return defaultLabel;
 
     switch (fieldId) {
@@ -467,7 +467,7 @@ function EditorPageContent() {
   };
 
   const getAdjustedFieldPlaceholder = (fieldId: string, defaultPlaceholder: string): string => {
-    const isMuslim = templateSlug === "elegant-muslim" || template?.religion?.toLowerCase() === "muslim";
+    const isMuslim = template?.religion?.toLowerCase() === "muslim";
     if (!isMuslim) return defaultPlaceholder;
 
     switch (fieldId) {

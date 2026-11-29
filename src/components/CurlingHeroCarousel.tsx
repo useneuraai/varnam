@@ -8,7 +8,7 @@ export interface ClassicTemplateItem {
   thumbnailUrl: string;
 }
 
-export const CLASSIC_10_TEMPLATES: ClassicTemplateItem[] = [
+export const CLASSIC_TEMPLATES: ClassicTemplateItem[] = [
   {
     slug: "sage-classic",
     name: "Sage Classic",
@@ -25,11 +25,6 @@ export const CLASSIC_10_TEMPLATES: ClassicTemplateItem[] = [
     thumbnailUrl: "/images/rose-classic/hero.jpg",
   },
   {
-    slug: "red-classic",
-    name: "Red Classic",
-    thumbnailUrl: "/images/red-classic/hero_ganesha_arch.jpg",
-  },
-  {
     slug: "mayura-classic",
     name: "Mayura Classic",
     thumbnailUrl: "/images/mayura-classic/hero_peacock_arch.jpg",
@@ -38,26 +33,6 @@ export const CLASSIC_10_TEMPLATES: ClassicTemplateItem[] = [
     slug: "palace-garden",
     name: "Palace Garden",
     thumbnailUrl: "/images/mayura-palace/hero_peacock_arch.jpg",
-  },
-  {
-    slug: "crimson-red",
-    name: "Crimson Red",
-    thumbnailUrl: "/images/kamalam-kalyanam/hero_lotus_arch.jpg",
-  },
-  {
-    slug: "lotus-swans",
-    name: "Lotus & Swans",
-    thumbnailUrl: "/images/tamil-classic/swan_lotus_arch_bg.jpg",
-  },
-  {
-    slug: "marigold-festive",
-    name: "Marigold Festive",
-    thumbnailUrl: "/images/tamil-classic/marigold_arch_bg.jpg",
-  },
-  {
-    slug: "classical-gold",
-    name: "Classical Gold",
-    thumbnailUrl: "/images/tamil-classic/gold_veena_arch_bg.jpg",
   },
 ];
 
@@ -80,7 +55,7 @@ export default function CurlingHeroCarousel() {
   const rafIdRef = useRef<number | null>(null);
   const lastActiveReportedRef = useRef(0);
 
-  const totalCount = CLASSIC_10_TEMPLATES.length;
+  const totalCount = CLASSIC_TEMPLATES.length;
 
   useEffect(() => {
     const checkMobile = () => {
@@ -127,8 +102,10 @@ export default function CurlingHeroCarousel() {
 
       // Smooth opacity fading at the outer periphery so wrapping is completely invisible
       let opacity = 1;
-      if (absD > 3.3) {
-        opacity = Math.max(0, Math.min(1, 1 - Math.pow((absD - 3.3) / 1.4, 2.2)));
+      const fadeStart = totalCount <= 6 ? 1.8 : 3.3;
+      const fadeSpan = totalCount <= 6 ? 0.65 : 1.4;
+      if (absD > fadeStart) {
+        opacity = Math.max(0, Math.min(1, 1 - Math.pow((absD - fadeStart) / fadeSpan, 2.2)));
       }
 
       // Base zIndex: center card has highest priority, outer cards lower
@@ -270,8 +247,8 @@ export default function CurlingHeroCarousel() {
         {/* Subtle radial ground glow beneath cards */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-4xl h-56 bg-radial from-amber-100/35 via-zinc-100/20 to-transparent blur-3xl pointer-events-none -z-10" />
 
-        {/* 10 Classic Invitation Cards - Pure Clean Artwork (No Text, No Price, No Badges) */}
-        {CLASSIC_10_TEMPLATES.map((item, idx) => {
+        {/* Classic Invitation Cards - Pure Clean Artwork (No Text, No Price, No Badges) */}
+        {CLASSIC_TEMPLATES.map((item, idx) => {
           const isCentered = idx === activeIdx;
 
           return (

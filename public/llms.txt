@@ -18,7 +18,7 @@ Varnam Invites offers digital wedding invitations designed around Indian wedding
 ## What Varnam Invites Offers
 
 - Personalized digital wedding invitation websites.
-- Classic and premium cinematic invitation designs.
+- Handcrafted classic invitation designs.
 - Interactive entrance animations and visual reveals.
 - Customizable couple names, wedding dates, event details, venues, and invitation content.
 - Event schedules and location directions, where supported by the selected template.
@@ -41,7 +41,7 @@ Varnam Invites offers digital wedding invitations designed around Indian wedding
 Varnam Invites lists two invitation tiers:
 
 - Classic: ₹799.
-- Premium 3D: ₹999.
+- Premium: ₹1,499.
 
 Drafting and previewing are available before purchase. Payment is required to activate the eligible live invitation. Features depend on the selected template and plan.
 
@@ -51,20 +51,15 @@ Pricing and included features may change. Refer to the official pricing section 
 
 ### Classic Templates
 
+- [Sage Classic](https://www.varnaminvites.store/templates/sage-classic) — Botanical sage wedding design with serene garden aesthetics and South Indian elegance.
+- [Lavender Classic](https://www.varnaminvites.store/templates/lavender-classic) — Romantic wisteria and soft pastel floral design for evening soirees and mandapams.
 - [Rose Classic](https://www.varnaminvites.store/templates/rose-classic) — Romantic floral design with blush roses, a chandelier-inspired archway, and a gold scratch-to-reveal card.
-- [Red Classic](https://www.varnaminvites.store/templates/red-classic) — Traditional crimson wedding design featuring a Ganesha-inspired archway and gold mandala details.
 - [Mayura Classic](https://www.varnaminvites.store/templates/mayura-classic) — Peacock-inspired design with palace-style architecture, jewel tones, and gold mandala motifs.
-
-### Premium Cinematic Templates
-
 - [Palace Garden](https://www.varnaminvites.store/templates/palace-garden) — Palace-inspired design featuring marble architecture, blue hydrangeas, and peacock motifs.
-- [Crimson Red](https://www.varnaminvites.store/templates/crimson-red) — Deep crimson invitation with a gold lotus archway and elegant typography.
-- [Lotus & Swans](https://www.varnaminvites.store/templates/lotus-swans) — Serene design featuring lotus blossoms, swans, and traditional hanging bells.
-- [Marigold Festive](https://www.varnaminvites.store/templates/marigold-festive) — Festive design with marigold garlands, peacock-inspired motifs, and terracotta lamps.
-- [Classical Gold](https://www.varnaminvites.store/templates/classical-gold) — Gold ornamental design inspired by traditional Indian musical instruments and classical motifs.
-- [Temple Heritage](https://www.varnaminvites.store/templates/temple-heritage) — Temple-inspired design featuring carved stone architecture, oil lamps, and gold reveal effects.
-- [Royal Palace](https://www.varnaminvites.store/templates/royal-palace) — Palace-inspired mandapam design with heritage pillars, a scroll-style event timeline, and gold filigree.
-- [Heritage Courtyard](https://www.varnaminvites.store/templates/heritage-courtyard) — Heritage-inspired design featuring a traditional wooden doorway, brass lamps, and courtyard details.
+
+### Premium Templates
+
+- [Temple Invitation](https://www.varnaminvites.store/templates/temple-invitation) — Bespoke South Indian temple celebration featuring a layered gopuram scroll reveal, ornate mandap arches, hanging garland photo gallery, and EB Garamond typography.
 
 ## Intended Audience
 

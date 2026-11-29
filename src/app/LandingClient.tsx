@@ -35,119 +35,6 @@ import CurlingHeroCarousel from "@/components/CurlingHeroCarousel";
 import ComparisonSection from "@/components/ComparisonSection";
 import { supabase } from "@/lib/supabase";
 
-const getCoupleName = (slug: string) => {
-  switch (slug) {
-    case "sage-classic":
-    case "pista-classic":
-    case "mint-classic":
-    case "emerald-classic":
-    case "lavender-classic":
-    case "lilac-classic":
-    case "purple-classic":
-    case "wisteria-classic":
-    case "rose-classic":
-    case "classic-rose":
-    case "swarna-rose":
-    case "blush-classic":
-    case "red-classic":
-    case "royal-classic":
-    case "swarna-classic":
-    case "vinayaka-classic":
-    case "ganesha-classic":
-    case "shubha-classic":
-    case "mayura-classic":
-    case "peacock-classic":
-    case "mayura-palace":
-    case "palace-garden":
-      return "Ananya & Siddharth";
-    case "crimson-red":
-    case "kamalam-kalyanam":
-      return "Meenakshi & Sundar";
-    case "temple-heritage":
-    case "kovil-thirumanam":
-      return "Sriya & Karthik";
-    case "royal-palace":
-    case "kalyana-mandapam":
-      return "Nila & Aravind";
-    case "heritage-courtyard":
-    case "konaseema-kalyanam":
-      return "Tejaswi & Aditya";
-    case "lotus-swans":
-    case "theertha-mandapam":
-    case "malligai-manam":
-      return "Eleanor & Alexander";
-    case "marigold-festive":
-    case "marigold-vizha":
-    case "chettinad-rajamaligai":
-      return "Victoria & Julian";
-    case "classical-gold":
-    case "kadhal-editorial":
-    case "thanjavur-heritage":
-      return "Clara & Sebastian";
-    default:
-      return "Meenakshi & Sundar";
-  }
-};
-
-const getCategoryName = (template: any) => {
-  switch (template.slug) {
-    case "sage-classic":
-    case "pista-classic":
-    case "mint-classic":
-    case "emerald-classic":
-      return "Royal Sage Classic";
-    case "lavender-classic":
-    case "lilac-classic":
-    case "purple-classic":
-    case "wisteria-classic":
-      return "Royal Wisteria Classic";
-    case "rose-classic":
-    case "classic-rose":
-    case "swarna-rose":
-    case "blush-classic":
-      return "Royal Rose Romance";
-    case "red-classic":
-    case "royal-classic":
-    case "swarna-classic":
-    case "vinayaka-classic":
-    case "ganesha-classic":
-    case "shubha-classic":
-      return "Royal Temple Classic";
-    case "mayura-classic":
-    case "peacock-classic":
-      return "Royal Peacock Classic";
-    case "mayura-palace":
-    case "palace-garden":
-      return "Royal Garden & Peacock";
-    case "crimson-red":
-    case "kamalam-kalyanam":
-      return "Royal Lotus & Crimson";
-    case "temple-heritage":
-    case "kovil-thirumanam":
-      return "Temple Mandapam";
-    case "royal-palace":
-    case "kalyana-mandapam":
-      return "Palace Mandapam";
-    case "heritage-courtyard":
-    case "konaseema-kalyanam":
-      return "River Heritage";
-    case "lotus-swans":
-    case "theertha-mandapam":
-    case "malligai-manam":
-      return "Royal Swan & Lotus";
-    case "marigold-festive":
-    case "marigold-vizha":
-    case "chettinad-rajamaligai":
-      return "Marigold Celebration";
-    case "classical-gold":
-    case "kadhal-editorial":
-    case "thanjavur-heritage":
-      return "Classical Melodies";
-    default:
-      return template.category || "Wedding Template";
-  }
-};
-
 export default function LandingClient() {
   const [user, setUser] = useState<any>(null);
   const [mounted, setMounted] = useState(false);
@@ -332,7 +219,7 @@ export default function LandingClient() {
             </div>
           </div>
 
-          {/* 3D Curling Continuous Loop Carousel with All 10 Classic Invitations */}
+          {/* 3D Curling Continuous Loop Carousel with All 5 Classic Invitations */}
           <div className="w-full relative mt-3 sm:mt-5 mb-2 sm:mb-4 z-20">
             <CurlingHeroCarousel />
           </div>
@@ -414,7 +301,9 @@ export default function LandingClient() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {TEMPLATES.slice(0, 4).map((tpl) => (
+              {[...TEMPLATES.filter((t) => t.category === "Premium"), ...TEMPLATES.filter((t) => t.category !== "Premium")]
+                .slice(0, 4)
+                .map((tpl) => (
                 <div
                   key={tpl.slug}
                   className="group relative flex flex-col bg-white rounded-[22px] sm:rounded-[24px] overflow-hidden border border-zinc-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_16px_36px_rgba(179,129,27,0.08)] hover:border-[#eed57c]/60 transition-all duration-300"
@@ -613,8 +502,8 @@ export default function LandingClient() {
 
               {/* Premium Tier Card (Featured) */}
               <div className="bg-white p-6 sm:p-10 border-2 border-[#b3811b] rounded-[24px] sm:rounded-[28px] shadow-lg flex flex-col relative">
-                <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-zinc-950 text-[#eed57c] text-[9.5px] sm:text-[10px] font-bold tracking-widest uppercase px-4 sm:px-5 py-1.5 sm:py-2 shadow-sm rounded-full border border-[#eed57c]/40">
-                  MOST POPULAR • CINEMATIC 3D
+                <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-zinc-950 text-[#eed57c] text-[9.5px] sm:text-[10px] font-bold tracking-widest uppercase px-4 sm:px-5 py-1.5 sm:py-2 shadow-sm rounded-full border border-[#eed57c]/40 whitespace-nowrap">
+                  FLAGSHIP • BESPOKE ILLUSTRATED
                 </div>
 
                 <div className="flex items-center justify-between mb-4 mt-2 sm:mt-0">
@@ -622,17 +511,17 @@ export default function LandingClient() {
                     PREMIUM TIER
                   </span>
                   <span className="bg-[#fff9f2] text-[#916710] border border-[#eed57c]/40 text-[10px] font-bold tracking-wider uppercase px-3 py-1 rounded-full">
-                    Flagship
+                    Signature
                   </span>
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-bold font-serif text-zinc-900 mb-2">Premium License</h3>
                 <p className="text-xs text-zinc-600 leading-relaxed mb-6">
-                  Cinematic 3D temple animations, scratch-reveal date, and falling petal effects.
+                  Bespoke temple architecture artwork, scroll-layered hero reveal, hanging photo gallery, and interactive RSVP.
                 </p>
 
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className="text-4xl sm:text-5xl font-extrabold font-serif text-[#916710]">₹999</span>
+                  <span className="text-4xl sm:text-5xl font-extrabold font-serif text-[#916710]">₹1,499</span>
                   <span className="text-xs text-zinc-500 font-medium">/ one-time event</span>
                 </div>
 
@@ -640,12 +529,12 @@ export default function LandingClient() {
                 <ul className="text-left text-xs text-zinc-700 space-y-3 mb-8 border-t border-b border-zinc-100 py-6 flex-grow">
                   {[
                     "Everything in Classic, plus:",
-                    "1 Premium 3D template license of your choice",
-                    "Interactive Scratch-to-Reveal date with falling petals",
-                    "Cinematic temple archways & 3D scroll motion",
-                    "Interactive expanding ceremony agenda cards",
-                    "Live countdown timer with custom typography",
-                    "Priority WhatsApp concierge support",
+                    "1 Premium template license of your choice",
+                    "Layered scroll-reveal temple gopuram hero",
+                    "Custom illustrated couple & mandapam scenes",
+                    "Hanging garland interactive photo gallery",
+                    "Integrated live countdown & program scroll",
+                    "Dedicated in-card interactive RSVP experience",
                     "Ultra-high resolution asset rendering",
                     "Edit details freely until 5 days after event",
                   ].map((feat, idx) => (
@@ -657,10 +546,10 @@ export default function LandingClient() {
                 </ul>
 
                 <Link
-                  href="/templates"
+                  href="/templates/temple-invitation"
                   className="w-full py-3.5 sm:py-4 bg-zinc-950 hover:bg-zinc-900 active:scale-[0.98] text-white font-extrabold text-xs tracking-widest uppercase transition-all duration-200 border border-[#eed57c] flex items-center justify-center gap-2 group shadow-sm min-h-[48px] rounded-xl"
                 >
-                  SELECT PREMIUM (₹999)
+                  SELECT PREMIUM (₹1,499)
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#eed57c]" />
                 </Link>
               </div>

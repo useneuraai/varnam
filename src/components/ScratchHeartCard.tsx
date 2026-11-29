@@ -50,15 +50,6 @@ export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
     particleColors: ["#d9708f", "#b84f6d", "#ea93ac", "#fae8b2", "#eed57c", "#ffffff"],
     label: "Rose",
   },
-  red: {
-    primary: "#941323",
-    gradientTop: "#b82436",
-    gradientBottom: "#6e0814",
-    border: "#ffffff",
-    foil: "#ffd54f",
-    particleColors: ["#b82436", "#941323", "#d93c4e", "#ffd54f", "#f5e6a3", "#ffffff"],
-    label: "Red",
-  },
   mayura: {
     primary: "#14596f",
     gradientTop: "#1f7590",
@@ -76,69 +67,6 @@ export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
     foil: "#fde047",
     particleColors: ["#187a70", "#0e5c54", "#2dd4bf", "#fde047", "#f5e6a3", "#ffffff"],
     label: "Palace Emerald",
-  },
-  kamalam: {
-    primary: "#801636",
-    gradientTop: "#a3244c",
-    gradientBottom: "#5c0922",
-    border: "#ffffff",
-    foil: "#fde047",
-    particleColors: ["#a3244c", "#801636", "#f43f5e", "#fde047", "#f5e6a3", "#ffffff"],
-    label: "Kamalam Lotus",
-  },
-  konaseema: {
-    primary: "#9c3210",
-    gradientTop: "#bf451d",
-    gradientBottom: "#731f06",
-    border: "#ffffff",
-    foil: "#fde047",
-    particleColors: ["#bf451d", "#9c3210", "#fb923c", "#fde047", "#f5e6a3", "#ffffff"],
-    label: "Konaseema Terracotta",
-  },
-  kovil: {
-    primary: "#791919",
-    gradientTop: "#992525",
-    gradientBottom: "#570d0d",
-    border: "#ffffff",
-    foil: "#fde047",
-    particleColors: ["#992525", "#791919", "#ef4444", "#fde047", "#f5e6a3", "#ffffff"],
-    label: "Kovil Maroon",
-  },
-  kalyana: {
-    primary: "#995f10",
-    gradientTop: "#bc7b1c",
-    gradientBottom: "#734305",
-    border: "#ffffff",
-    foil: "#fef08a",
-    particleColors: ["#bc7b1c", "#995f10", "#fbbf24", "#fef08a", "#ffffff"],
-    label: "Kalyana Gold",
-  },
-  marigold: {
-    primary: "#c2410c",
-    gradientTop: "#ea580c",
-    gradientBottom: "#8f2b03",
-    border: "#ffffff",
-    foil: "#fef08a",
-    particleColors: ["#ea580c", "#c2410c", "#f97316", "#fef08a", "#fde047", "#ffffff"],
-    label: "Marigold Saffron",
-  },
-  kadhal: {
-    primary: "#7a4c16",
-    gradientTop: "#9e6724",
-    gradientBottom: "#56320a",
-    border: "#ffffff",
-    foil: "#fef08a",
-    particleColors: ["#9e6724", "#7a4c16", "#d4af37", "#fef08a", "#f5e6a3", "#ffffff"],
-    label: "Kadhal Bronze",
-  },
-  theertha: {
-    primary: "#0d6b67",
-    gradientTop: "#148782",
-    gradientBottom: "#074a47",
-    border: "#ffffff",
-    foil: "#fde047",
-    particleColors: ["#148782", "#0d6b67", "#2dd4bf", "#f472b6", "#fde047", "#ffffff"],
-    label: "Theertha Teal",
   },
 };
 
@@ -160,19 +88,11 @@ export function getTheme(templateType?: string, templateColor?: string): Templat
 
   if (TEMPLATE_THEMES[key]) return TEMPLATE_THEMES[key];
 
-  if (key.includes("sage") || key.includes("pista") || key.includes("mint")) return TEMPLATE_THEMES.sage;
+  if (key.includes("sage") || key.includes("pista") || key.includes("mint") || key.includes("emerald")) return TEMPLATE_THEMES.sage;
   if (key.includes("lavender") || key.includes("lilac") || key.includes("purple") || key.includes("wisteria")) return TEMPLATE_THEMES.lavender;
   if (key.includes("rose") || key.includes("blush")) return TEMPLATE_THEMES.rose;
-  if (key.includes("palace") || key.includes("emerald")) return TEMPLATE_THEMES["mayura-palace"];
+  if (key.includes("palace")) return TEMPLATE_THEMES["mayura-palace"];
   if (key.includes("mayura") || key.includes("peacock")) return TEMPLATE_THEMES.mayura;
-  if (key.includes("kamalam") || key.includes("lotus-arch")) return TEMPLATE_THEMES.kamalam;
-  if (key.includes("konaseema") || key.includes("courtyard")) return TEMPLATE_THEMES.konaseema;
-  if (key.includes("kovil") || key.includes("heritage")) return TEMPLATE_THEMES.kovil;
-  if (key.includes("kalyana") || key.includes("mandapam")) return TEMPLATE_THEMES.kalyana;
-  if (key.includes("marigold") || key.includes("chettinad")) return TEMPLATE_THEMES.marigold;
-  if (key.includes("kadhal") || key.includes("gold") || key.includes("editorial")) return TEMPLATE_THEMES.kadhal;
-  if (key.includes("theertha") || key.includes("swan")) return TEMPLATE_THEMES.theertha;
-  if (key.includes("red") || key.includes("crimson") || key.includes("shubha") || key.includes("ganesha")) return TEMPLATE_THEMES.red;
 
   return TEMPLATE_THEMES.rose;
 }
@@ -260,9 +180,9 @@ export default function ScratchHeartCard({
 
   const theme = getTheme(templateType, templateColor);
 
-  // Card dimensions: 190px width x 185px height
-  const STICKER_WIDTH = 190;
-  const STICKER_HEIGHT = 185;
+  // Card dimensions: 224px width x 210px height (Prominent romantic heart sticker matching date square outline)
+  const STICKER_WIDTH = 224;
+  const STICKER_HEIGHT = 210;
 
   // --------------------------------------------------------------------------
   // 1. PARTICLES ENGINE: Romantic Heart Confetti, Color Flakes & Gold Sparkles
@@ -374,14 +294,14 @@ export default function ScratchHeartCard({
 
     const cx = STICKER_WIDTH / 2;
     const cy = STICKER_HEIGHT / 2 - 2;
-    const heartSize = 175;
+    const heartSize = 206;
 
     ctx.clearRect(0, 0, STICKER_WIDTH, STICKER_HEIGHT);
 
     // Step 1: Die-cut White Sticker Border with Soft Drop Shadow
     createHeartPath(ctx, cx, cy, heartSize);
     ctx.save();
-    ctx.lineWidth = 7;
+    ctx.lineWidth = 7.5;
     ctx.strokeStyle = "#ffffff";
     ctx.shadowColor = "rgba(15, 8, 4, 0.28)";
     ctx.shadowBlur = 12;
@@ -447,7 +367,7 @@ export default function ScratchHeartCard({
     ctx.clip();
 
     // Dashed inner heart line
-    createHeartPath(ctx, cx, cy, heartSize * 0.72);
+    createHeartPath(ctx, cx, cy, heartSize * 0.73);
     ctx.lineWidth = 1;
     ctx.strokeStyle = theme.foil;
     ctx.globalAlpha = 0.45;
@@ -462,18 +382,18 @@ export default function ScratchHeartCard({
     ctx.shadowBlur = 3;
     ctx.shadowOffsetY = 1;
 
-    ctx.font = "bold 16px serif";
+    ctx.font = "bold 18px serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("✦", cx, cy - 16);
+    ctx.fillText("✦", cx, cy - 18);
 
     // Scratch prompt
-    ctx.font = "bold 10px 'Cinzel', serif, sans-serif";
-    ctx.fillText("SCRATCH TO REVEAL", cx, cy + 6);
+    ctx.font = "bold 11px 'Cinzel', serif, sans-serif";
+    ctx.fillText("SCRATCH TO REVEAL", cx, cy + 8);
 
     // Sub-caption
-    ctx.font = "italic 9.5px 'Cormorant Garamond', serif";
-    ctx.fillText("our wedding date", cx, cy + 22);
+    ctx.font = "italic 10.5px 'Cormorant Garamond', serif";
+    ctx.fillText("our wedding date", cx, cy + 25);
 
     ctx.restore();
 
@@ -500,8 +420,8 @@ export default function ScratchHeartCard({
   useEffect(() => {
     const canvas = particleCanvasRef.current;
     if (!canvas) return;
-    canvas.width = 380;
-    canvas.height = 380;
+    canvas.width = 416;
+    canvas.height = 402;
   }, []);
 
   // --------------------------------------------------------------------------
@@ -528,7 +448,7 @@ export default function ScratchHeartCard({
         hasTriggeredReveal.current = true;
         setIsScratched(true);
         // Celebratory heart burst from center
-        spawnParticles(190, 190, 42, true);
+        spawnParticles(208, 201, 46, true);
       }
     } catch {
       // ignore
@@ -552,13 +472,13 @@ export default function ScratchHeartCard({
 
       ctx.save();
       ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = 42 * dpr;
+      ctx.lineWidth = 46 * dpr;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
       if (isInitial || !lastPoint.current) {
         ctx.beginPath();
-        ctx.arc(x * dpr, y * dpr, 22 * dpr, 0, Math.PI * 2);
+        ctx.arc(x * dpr, y * dpr, 24 * dpr, 0, Math.PI * 2);
         ctx.fill();
       } else {
         ctx.beginPath();
@@ -597,7 +517,7 @@ export default function ScratchHeartCard({
   useEffect(() => {
     if (isScratched && !hasTriggeredReveal.current) {
       hasTriggeredReveal.current = true;
-      spawnParticles(190, 190, 42, true);
+      spawnParticles(208, 201, 46, true);
     }
   }, [isScratched, spawnParticles]);
 
@@ -649,9 +569,6 @@ export default function ScratchHeartCard({
         <h2 className="font-cinzel text-2xl sm:text-[26px] font-bold text-[#240e02] tracking-[0.14em] uppercase mt-1 leading-tight">
           Save the Date
         </h2>
-        <p className="font-cormorant italic text-sm sm:text-[15px] text-[#6f4b23] mt-0.5">
-          A beautiful beginning awaits
-        </p>
         <div className="flex items-center justify-center gap-2 mt-2 text-[#b38827]">
           <div className="w-10 h-[1px] bg-gradient-to-r from-transparent via-[#b38827] to-transparent" />
           <span className="text-[8px]">❖</span>
@@ -662,13 +579,8 @@ export default function ScratchHeartCard({
       {/* ===================================================================== */}
       {/* 2. CENTRAL INTERACTIVE AREA: Date Card + Scratch Heart Sticker        */}
       {/* ===================================================================== */}
-      <div className="relative flex flex-col items-center justify-center my-1">
-        {/* Subtle Label Above Sticker */}
-        <span className="font-cinzel text-[9px] tracking-[0.26em] text-[#936625] uppercase font-bold mb-2">
-          {isScratched ? "THE WEDDING DAY" : "OUR SPECIAL DATE"}
-        </span>
-
-        {/* Housing Box for Date & Heart Sticker */}
+      <div className="relative flex flex-col items-center justify-center my-2">
+        {/* Housing Box for Date & Heart Sticker (Same dimensions: 224px x 210px) */}
         <div
           className="relative flex items-center justify-center"
           style={{ width: `${STICKER_WIDTH}px`, height: `${STICKER_HEIGHT}px` }}
@@ -680,7 +592,7 @@ export default function ScratchHeartCard({
               className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.05]"
               style={{ color: theme.primary }}
             >
-              <svg viewBox="0 0 100 100" className="w-28 h-28 fill-current">
+              <svg viewBox="0 0 100 100" className="w-32 h-32 fill-current">
                 <path d="M50,32 C34,6 2,10 2,38 C2,64 30,82 50,96 C70,82 98,64 98,38 C98,10 66,6 50,32 Z" />
               </svg>
             </div>

@@ -26,143 +26,53 @@ export default function DoorReveal({ brideName, groomName, templateSlug, onOpen 
   // Get theme styles based on template slug
   const getTheme = () => {
     switch (templateSlug) {
-      case "thiruvizha":
+      case "sage-classic":
         return {
-          doorBg: "bg-gradient-to-br from-[#38040e] via-[#200207] to-[#0d0103]",
-          goldBorder: "border-[#d4af37]/40",
-          accentColor: "text-[#eed57c]",
-          sealBg: "bg-gradient-to-r from-[#b3811b] via-[#eed57c] to-[#b3811b]",
-          sealText: "text-black",
-          badge: "🛕",
-          sub: "திருக்கல்யாண அழைப்பிதழ்"
-        };
-      case "manamagan":
-        return {
-          doorBg: "bg-gradient-to-br from-[#faf8f5] via-[#f7ede8] to-[#ebdcd3]",
-          goldBorder: "border-[#c4b5a5]/30",
-          accentColor: "text-[#52463e]",
-          sealBg: "bg-gradient-to-r from-[#f7ede8] via-[#ffffff] to-[#f7ede8]",
-          sealText: "text-[#52463e]",
-          badge: "🌸",
-          sub: "TWO PEOPLE · ONE LOVE STORY"
-        };
-      case "mangalam":
-        return {
-          doorBg: "bg-gradient-to-br from-[#120a0e] via-[#0c080a] to-[#040305]",
-          goldBorder: "border-[#eed57c]/40",
-          accentColor: "text-[#eed57c]",
-          sealBg: "bg-gradient-to-r from-[#b3811b] via-[#eed57c] to-[#b3811b]",
-          sealText: "text-black",
-          badge: "ॐ",
-          sub: "THE SACRED SANCTUM"
-        };
-      case "vizha":
-        return {
-          doorBg: "bg-gradient-to-br from-[#fff7eb] via-[#fa8231] to-[#eb3b5a]",
-          goldBorder: "border-[#fed330]/60",
-          accentColor: "text-white",
-          sealBg: "bg-gradient-to-r from-[#fed330] via-[#ffffff] to-[#fa8231]",
-          sealText: "text-[#d35400]",
-          badge: "🌼",
-          sub: "கல்யாண வைபவம்"
-        };
-      case "kadhal":
-        return {
-          doorBg: "bg-gradient-to-br from-[#f7f6f2] via-[#e5e4de] to-[#d4d2cb]",
-          goldBorder: "border-black/20",
-          accentColor: "text-black",
-          sealBg: "bg-gradient-to-r from-black via-[#333] to-black",
-          sealText: "text-white",
-          badge: "🖤",
-          sub: "இணையும் இரு இதயங்கள்"
-        };
-      case "temple-gold":
-        return {
-          doorBg: "bg-gradient-to-br from-[#2a0101] via-[#1a0000] to-[#0d0000]",
+          doorBg: "bg-gradient-to-br from-[#1f3324] via-[#132117] to-[#08100a]",
           goldBorder: "border-[#eed57c]/30",
           accentColor: "text-[#eed57c]",
           sealBg: "bg-gradient-to-r from-[#b3811b] via-[#eed57c] to-[#b3811b]",
           sealText: "text-black",
-          badge: "ॐ",
-          sub: "WITH THE BLESSINGS OF LORD GANESHA"
+          badge: "🌿",
+          sub: "SERENE BOTANICAL UNION"
         };
-      case "traditional-red":
+      case "lavender-classic":
         return {
-          doorBg: "bg-gradient-to-br from-[#4a0404] via-[#2d0202] to-[#150000]",
-          goldBorder: "border-[#e0b743]/30",
-          accentColor: "text-[#eed57c]",
-          sealBg: "bg-gradient-to-r from-[#e0b743] via-[#fff3cc] to-[#e0b743]",
-          sealText: "text-black",
-          badge: "❀",
-          sub: "SHUBH VIVAH"
+          doorBg: "bg-gradient-to-br from-[#2a1d3d] via-[#1a1128] to-[#0c0714]",
+          goldBorder: "border-[#d8c4eb]/30",
+          accentColor: "text-[#e9dcf7]",
+          sealBg: "bg-gradient-to-r from-[#d8c4eb] via-[#ffffff] to-[#d8c4eb]",
+          sealText: "text-[#3b2559]",
+          badge: "✿",
+          sub: "WISTERIA CELEBRATION"
         };
-      case "floral-luxury":
+      case "rose-classic":
         return {
-          doorBg: "bg-gradient-to-br from-[#1e1319] via-[#0f070b] to-[#050103]",
-          goldBorder: "border-[#d4af37]/20",
+          doorBg: "bg-gradient-to-br from-[#2d121c] via-[#1a0910] to-[#0a0205]",
+          goldBorder: "border-[#fbcfe8]/30",
           accentColor: "text-[#fbcfe8]",
           sealBg: "bg-gradient-to-r from-[#fbcfe8] via-[#ffffff] to-[#fbcfe8]",
           sealText: "text-[#831843]",
-          badge: "🌸",
+          badge: "❀",
           sub: "ELEGANT CELEBRATION"
         };
-      case "modern-minimal":
+      case "mayura-classic":
         return {
-          doorBg: "bg-gradient-to-br from-[#faf8f5] via-[#f5f2eb] to-[#e8e4d9]",
-          goldBorder: "border-[#1c1a17]/10",
-          accentColor: "text-[#1c1a17]",
-          sealBg: "bg-gradient-to-r from-[#1c1a17] via-[#6b6660] to-[#1c1a17]",
-          sealText: "text-white",
-          badge: "⚪",
-          sub: "THE WEDDING INVITATION"
+          doorBg: "bg-gradient-to-br from-[#0b2f3d] via-[#061c26] to-[#020c11]",
+          goldBorder: "border-[#fcd34d]/35",
+          accentColor: "text-[#fcd34d]",
+          sealBg: "bg-gradient-to-r from-[#b3811b] via-[#eed57c] to-[#b3811b]",
+          sealText: "text-black",
+          badge: "✦",
+          sub: "ROYAL WEDDING CELEBRATION"
         };
-      case "royal-heritage":
+      case "palace-garden":
+      default:
         return {
           doorBg: "bg-gradient-to-br from-[#06241a] via-[#02130d] to-[#000503]",
           goldBorder: "border-[#d4af37]/40",
           accentColor: "text-[#d4af37]",
           sealBg: "bg-gradient-to-r from-[#b3811b] via-[#eed57c] to-[#b3811b]",
-          sealText: "text-black",
-          badge: "👑",
-          sub: "ROYAL WEDDING PROCLAMATION"
-        };
-      case "royal-tamil":
-        return {
-          doorBg: "bg-gradient-to-br from-[#3d0202] via-[#240101] to-[#120000]",
-          goldBorder: "border-[#d4af37]/30",
-          accentColor: "text-[#d4af37]",
-          sealBg: "bg-gradient-to-r from-[#b3811b] via-[#eed57c] to-[#b3811b]",
-          sealText: "text-black",
-          badge: "ॐ",
-          sub: "SHUBH VIVAH"
-        };
-      case "elegant-muslim":
-        return {
-          doorBg: "bg-gradient-to-br from-[#031d14] via-[#01110b] to-[#000805]",
-          goldBorder: "border-[#d9b658]/30",
-          accentColor: "text-[#d9b658]",
-          sealBg: "bg-gradient-to-r from-[#d9b658] via-[#f7e2c9] to-[#d9b658]",
-          sealText: "text-black",
-          badge: "﷽",
-          sub: "NIKAAH CEREMONY"
-        };
-      case "modern-christian":
-        return {
-          doorBg: "bg-gradient-to-br from-[#fbf8f3] via-[#f2ece0] to-[#e5dbcb]",
-          goldBorder: "border-[#b39566]/20",
-          accentColor: "text-[#8c6d3d]",
-          sealBg: "bg-gradient-to-r from-[#8c6d3d] via-[#d6c8a8] to-[#8c6d3d]",
-          sealText: "text-white",
-          badge: "✝",
-          sub: "HOLY MATRIMONY"
-        };
-      case "luxury-floral":
-      default:
-        return {
-          doorBg: "bg-gradient-to-br from-[#0c0c0d] via-[#060607] to-[#010101]",
-          goldBorder: "border-[#c2a353]/30",
-          accentColor: "text-[#c2a353]",
-          sealBg: "bg-gradient-to-r from-[#c2a353] via-[#f8e0a6] to-[#c2a353]",
           sealText: "text-black",
           badge: "❤",
           sub: "WEDDING CELEBRATION"
@@ -180,10 +90,8 @@ export default function DoorReveal({ brideName, groomName, templateSlug, onOpen 
       {/* Theme-specific particles before opening */}
       {!isOpening && (
         <>
-          {templateSlug === "temple-gold" && <FloatingFlowers type="sparkle" count={25} />}
-          {templateSlug === "traditional-red" && <FloatingFlowers type="jasmine" count={20} />}
-          {templateSlug === "floral-luxury" && <FloatingFlowers type="rose" count={20} />}
-          {templateSlug === "royal-heritage" && <FloatingFlowers type="gold" count={20} />}
+          {templateSlug === "rose-classic" && <FloatingFlowers type="rose" count={20} />}
+          {templateSlug === "palace-garden" && <FloatingFlowers type="gold" count={20} />}
         </>
       )}
 

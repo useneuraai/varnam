@@ -69,7 +69,7 @@ export default function RefundPolicyPage() {
             <p>Varnam offers the following one-time licenses:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-zinc-800">
               <li><strong>Classic Template:</strong> ₹799.</li>
-              <li><strong>Premium 3D Template:</strong> ₹999.</li>
+              <li><strong>Premium Template:</strong> ₹1,499.</li>
             </ul>
             <p>
               Prices are intended to be inclusive of applicable taxes, subject to tax obligations and checkout configuration.

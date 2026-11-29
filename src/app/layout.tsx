@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Playfair_Display, Inter, Great_Vibes } from "next/font/google";
+import { Cinzel, Playfair_Display, Inter, Great_Vibes, EB_Garamond } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -27,6 +27,13 @@ const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
   weight: "400",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -198,7 +205,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cinzel.variable} ${playfair.variable} ${inter.variable} ${greatVibes.variable} antialiased`}
+      className={`${cinzel.variable} ${playfair.variable} ${inter.variable} ${greatVibes.variable} ${ebGaramond.variable} antialiased`}
     >
       <head>
         <link rel="icon" href="/favicon.ico?v=5" sizes="any" />

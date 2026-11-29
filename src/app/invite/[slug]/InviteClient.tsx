@@ -2,16 +2,19 @@
 
 import { useState, useEffect } from "react";
 import { templatesMap } from "@/templates";
+import { getTemplateBySlug } from "@/lib/templates";
 import { InvitationRecord } from "@/lib/db";
 import MusicToggle from "@/components/animations/MusicToggle";
 import DoorReveal from "@/components/animations/DoorReveal";
 import VideoOpeningAnimation, { getOpeningAnimationVideo } from "@/components/animations/VideoOpeningAnimation";
-import { Calendar, MapPin, Send, MessageSquare, Check, X, Sparkles } from "lucide-react";
+import { Send, Check, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TEMPLATES, getVenueMapUrls } from "@/lib/templates";
 
 export default function InviteClient({ invitation }: { invitation: InvitationRecord }) {
-  const [isDoorOpened, setIsDoorOpened] = useState(false);
+  const templateMeta = getTemplateBySlug(invitation.template_slug);
+  const shouldShowOpeningAnimation = templateMeta?.hasOpeningAnimation !== false;
+
+  const [isDoorOpened, setIsDoorOpened] = useState(!shouldShowOpeningAnimation);
   const [showRsvpModal, setShowRsvpModal] = useState(false);
   const [guestName, setGuestName] = useState("");
   const [guestContact, setGuestContact] = useState("");
@@ -26,7 +29,7 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
   const [wishesList, setWishesList] = useState<any[]>([]);
   const [isLoadingWishes, setIsLoadingWishes] = useState(false);
 
-  const TemplateComponent = templatesMap[invitation.template_slug] || templatesMap["kamalam-kalyanam"] || templatesMap["royal-tamil"];
+  const TemplateComponent = templatesMap[invitation.template_slug] || templatesMap["rose-classic"];
 
   // Archived checking (5 days after event completes)
   const isArchived = new Date() > new Date(new Date(invitation.wedding_date).getTime() + 5 * 24 * 60 * 60 * 1000);
@@ -104,30 +107,8 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
     }
   };
 
-  const handleCalendarAdd = () => {
-    try {
-      const date = new Date(invitation.wedding_date);
-      const title = `Wedding: ${invitation.bride_name} & ${invitation.groom_name}`;
-      const location = invitation.wedding_venue;
-      
-      const startTime = date.toISOString().replace(/-|:|\.\d\d\d/g, "");
-      const endDate = new Date(date.getTime() + 3 * 60 * 60 * 1000); // 3 hours duration
-      const endTime = endDate.toISOString().replace(/-|:|\.\d\d\d/g, "");
-      
-      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-        title
-      )}&dates=${startTime}/${endTime}&details=Cinematic+wedding+invitation+announcement.&location=${encodeURIComponent(
-        location
-      )}`;
-      
-      window.open(gcalUrl, "_blank");
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
   return (
-    <div className="relative min-h-screen pb-24 template-container bg-black text-[#fbf6df]">
+    <div className="relative min-h-screen pb-12 template-container bg-black text-[#fbf6df]">
       {/* Archived / Locked Banner */}
       {isArchived && (
         <div className="bg-zinc-950/90 border-b border-gold-500/20 py-2.5 px-4 text-center sticky top-0 z-50 backdrop-blur-md">
@@ -137,8 +118,8 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
         </div>
       )}
 
-      {/* Opening Animation: Video for supported templates, DoorReveal fallback */}
-      {!isDoorOpened && (
+      {/* Opening Animation: Video for supported templates, DoorReveal fallback (skipped if template disables opening animation) */}
+      {shouldShowOpeningAnimation && !isDoorOpened && (
         getOpeningAnimationVideo(invitation.template_slug) ? (
           <VideoOpeningAnimation
             templateSlug={invitation.template_slug}
@@ -159,48 +140,19 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
       {/* Template Component */}
       <TemplateComponent data={invitation as any} />
 
-      {/* Floating Bottom Navigation Bar */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md glass-panel border border-gold-500/20 px-4 py-3 flex items-center justify-between shadow-[0_15px_30px_rgba(0,0,0,0.8)] rounded-none">
-        {/* RSVP Button */}
-        <button
-          onClick={() => setShowRsvpModal(true)}
-          className="flex-1 flex flex-col items-center gap-1 text-gold-300 hover:text-gold-200 transition-colors py-1 cursor-pointer"
-        >
-          <MessageSquare className="w-5 h-5 text-gold-400" />
-          <span className="font-montserrat text-[9px] tracking-widest uppercase font-bold">RSVP NOW</span>
-        </button>
-
-        <div className="w-[1px] h-8 bg-gold-600/20" />
-
-        {/* Add to Calendar */}
-        <button
-          onClick={handleCalendarAdd}
-          className="flex-1 flex flex-col items-center gap-1 text-gold-300 hover:text-gold-200 transition-colors py-1 cursor-pointer"
-        >
-          <Calendar className="w-5 h-5 text-gold-400" />
-          <span className="font-montserrat text-[9px] tracking-widest uppercase font-bold">CALENDAR</span>
-        </button>
-
-        <div className="w-[1px] h-8 bg-gold-600/20" />
-
-        {/* Google Maps directions */}
-        <a
-          href={getVenueMapUrls(invitation.gmap_coordinates, invitation.wedding_venue).searchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 flex flex-col items-center gap-1 text-gold-300 hover:text-gold-200 transition-colors py-1 text-center"
-        >
-          <MapPin className="w-5 h-5 text-gold-400" />
-          <span className="font-montserrat text-[9px] tracking-widest uppercase font-bold">DIRECTIONS</span>
-        </a>
-      </div>
-
       {/* Guest Wishes Board Section */}
       {isDoorOpened && (
-        <div className="max-w-4xl mx-auto py-16 px-6 text-center border-t border-gold-600/20 relative z-10 bg-black/60 backdrop-blur-md mb-20">
+        <div className="max-w-4xl mx-auto py-16 px-6 text-center border-t border-gold-600/20 relative z-10 bg-black/60 backdrop-blur-md mb-12">
           <span className="font-serif text-[10px] tracking-[0.25em] text-gold-400 uppercase block">GUEST WISHES BOARD</span>
-          <h2 className="font-cinzel text-2xl md:text-3xl text-gold-300 tracking-wider uppercase mt-2 mb-6">Blessings & Prayers</h2>
-          <div className="h-[2px] w-12 bg-gold-500 mx-auto mb-10 rounded-full" />
+          <h2 className="font-cinzel text-2xl md:text-3xl text-gold-300 tracking-wider uppercase mt-2 mb-4">Blessings & Prayers</h2>
+          <div className="h-[2px] w-12 bg-gold-500 mx-auto mb-6 rounded-full" />
+
+          <button
+            onClick={() => setShowRsvpModal(true)}
+            className="mb-8 px-6 py-2.5 bg-gold-500/10 hover:bg-gold-500/20 border border-gold-500/30 text-gold-300 font-montserrat text-[10px] tracking-widest uppercase font-bold transition-all duration-300 cursor-pointer"
+          >
+            ✦ Leave a Blessing / RSVP ✦
+          </button>
 
           {isLoadingWishes ? (
             <div className="py-8 flex flex-col items-center justify-center">

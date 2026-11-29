@@ -37,6 +37,7 @@
   --font-montserrat: var(--font-inter);
   --font-inter: var(--font-inter);
   --font-great-vibes: var(--font-great-vibes);
+  --font-eb-garamond: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
   --font-suranna: "Suranna", serif;
   --font-ramabhadra: "Ramabhadra", sans-serif;
   --font-runiga: "Runiga", serif;
@@ -84,6 +85,10 @@ body {
 
 .font-meliding {
   font-family: "Meliding", "Maleding", cursive;
+}
+
+.font-eb-garamond {
+  font-family: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
 }
 
 /* Custom Scrollbar */
@@ -476,17 +481,17 @@ header.h-20.border-b.border-\[\#eed57c\]\/20 .text-\[\#b3811b\] {
   color: #ffffff !important;
 }
 
-.min-h-screen.flex-col select,
-.min-h-screen.flex-col input[type="text"]:not([class*="pl-"]),
-.min-h-screen.flex-col input[type="date"],
-.min-h-screen.flex-col input[type="time"] {
+.min-h-screen.flex-col select:not(.temple-invitation-root select),
+.min-h-screen.flex-col input[type="text"]:not([class*="pl-"]):not(.temple-invitation-root input),
+.min-h-screen.flex-col input[type="date"]:not(.temple-invitation-root input),
+.min-h-screen.flex-col input[type="time"]:not(.temple-invitation-root input) {
   border-radius: 12px;
   border-color: #e4e4e7;
   padding-left: 1rem;
   padding-right: 1rem;
 }
 
-.min-h-screen.flex-col button {
+.min-h-screen.flex-col button:not(.temple-invitation-root button) {
   border-radius: 12px !important;
 }
 

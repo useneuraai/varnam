@@ -87,7 +87,7 @@ export default function AboutPage() {
               <ShieldCheck className="w-6 h-6 text-[#916710] mb-3" />
               <h2 className="text-base font-bold text-zinc-900 mb-2">Transparent Licensing</h2>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Try before you pay. Customize your template for free, and activate your live link with a simple one-time payment (Classic ₹799 / Premium ₹999).
+                Try before you pay. Customize your template for free, and activate your live link with a simple one-time payment (Classic ₹799 / Premium ₹1,499).
               </p>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function AboutPage() {
             How Varnam Works
           </h2>
           <p>
-            Couples can choose from our curated collection of Classic (₹799) and Premium (₹999) templates. In our live studio, you can fill in your ceremonial dates, venue coordinates, wedding verses, photo slideshows, and favorite music tracks.
+            Couples can choose from our curated collection of Classic (₹799) and Premium (₹1,499) templates. In our live studio, you can fill in your ceremonial dates, venue coordinates, wedding verses, photo slideshows, and favorite music tracks.
           </p>
           <p>
             Once you are completely satisfied with how your invitation looks and feels, a secure one-time payment publishes your custom URL. Your invitation remains live, active, and freely editable until 5 days after your wedding celebrations conclude.

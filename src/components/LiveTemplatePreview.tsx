@@ -89,7 +89,7 @@ export default function LiveTemplatePreview({ slug, autoScroll = false }: { slug
     return (
       <div className="w-full h-full relative overflow-hidden bg-zinc-950 group">
         <img
-          src={template?.thumbnailUrl || "/images/kamalam-kalyanam/hero_lotus_arch.jpg"}
+          src={template?.thumbnailUrl || "/images/rose-classic/hero.jpg"}
           alt={template?.name || "Template preview"}
           loading="lazy"
           decoding="async"

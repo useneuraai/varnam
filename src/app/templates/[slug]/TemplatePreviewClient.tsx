@@ -3,11 +3,12 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { ArrowLeft, Wand2, Smartphone, Tablet, Monitor } from "lucide-react";
+import { ArrowLeft, Wand2, Smartphone, Tablet, Monitor, Play } from "lucide-react";
 import { getTemplateBySlug, getDefaultTemplateData } from "@/lib/templates";
 import { templatesMap } from "@/templates";
 import { supabase } from "@/lib/supabase";
 import MusicToggle from "@/components/animations/MusicToggle";
+import VideoOpeningAnimation, { getOpeningAnimationVideo } from "@/components/animations/VideoOpeningAnimation";
 
 interface TemplatePreviewClientProps {
   slug: string;
@@ -25,6 +26,8 @@ export default function TemplatePreviewClient({ slug }: TemplatePreviewClientPro
   const [device, setDevice] = useState<"mobile" | "tablet" | "desktop">("desktop");
   const [mounted, setMounted] = useState(false);
   const [isFreeUser, setIsFreeUser] = useState(false);
+  const [isAnimationOpened, setIsAnimationOpened] = useState(false);
+  const hasOpeningVideo = Boolean(getOpeningAnimationVideo(slug));
 
   useEffect(() => {
     setMounted(true);
@@ -147,8 +150,19 @@ export default function TemplatePreviewClient({ slug }: TemplatePreviewClientPro
           </div>
         )}
 
-        {/* Right Side: Price + CTA Button */}
+        {/* Right Side: Replay Intro + Price + CTA Button */}
         <div className="flex items-center gap-2 sm:gap-4">
+          {hasOpeningVideo && isAnimationOpened && (
+            <button
+              type="button"
+              onClick={() => setIsAnimationOpened(false)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-amber-300/80 bg-amber-50/70 hover:bg-amber-100/80 text-amber-900 text-[10px] uppercase tracking-wider font-bold transition-all shadow-xs cursor-pointer active:scale-95"
+              title="Watch Opening Animation"
+            >
+              <Play className="w-3 h-3 fill-current text-amber-600" />
+              <span>Intro</span>
+            </button>
+          )}
           <span className="hidden sm:inline text-zinc-800 text-xs sm:text-sm font-bold">
             {isFreeUser ? "FREE" : `₹${template.price}`}
           </span>
@@ -162,6 +176,16 @@ export default function TemplatePreviewClient({ slug }: TemplatePreviewClientPro
           </Link>
         </div>
       </div>
+
+      {/* Cinematic Opening Animation (if template has video) */}
+      {!isAnimationOpened && hasOpeningVideo && (
+        <VideoOpeningAnimation
+          templateSlug={slug}
+          brideName={demoData.bride_name || "Ananya"}
+          groomName={demoData.groom_name || "Siddharth"}
+          onComplete={() => setIsAnimationOpened(true)}
+        />
+      )}
 
       {/* Dynamic Template Content */}
       <main className="w-full min-h-screen pt-20 sm:pt-24 pb-12 flex items-center justify-center bg-transparent relative z-10">
@@ -227,8 +251,10 @@ export default function TemplatePreviewClient({ slug }: TemplatePreviewClientPro
         </p>
       </footer>
 
-      {/* Floating Ambient Music */}
-      <MusicToggle audioUrl={template.previewMusicUrl} autoPlay={true} />
+      {/* Floating Ambient Music (Only after intro animation completes so audio does not clash) */}
+      {(!hasOpeningVideo || isAnimationOpened) && (
+        <MusicToggle audioUrl={template.previewMusicUrl} autoPlay={true} />
+      )}
     </div>
   );
 }

@@ -81,8 +81,8 @@ export function parseTimelineEvents(raw?: string | any[]): TimelineEvent[] {
 
   return list
     .filter((item) => {
-      const t = String(item.title || item.name || "").toLowerCase();
-      return !t.includes("snanam");
+      const t = String(item.title || item.name || "").trim().toLowerCase();
+      return !t.includes("snanam") && !t.includes("add program events with date, time, and venue");
     })
     .map((item, idx) => {
       let title = String(item.title || item.name || `Program ${idx + 1}`).trim();
@@ -309,6 +309,7 @@ export interface TemplateDefinition {
   price: number;
   thumbnailUrl: string;
   previewMusicUrl: string;
+  hasOpeningAnimation?: boolean;
   fields: TemplateConfigField[];
 }
 
@@ -455,53 +456,6 @@ export const TEMPLATES: TemplateDefinition[] = [
     ],
   },
   {
-    slug: "red-classic",
-    name: "Red Classic",
-    description:
-      "Perfect for auspicious temple thirumanams, sacred Vedic ceremonies, and families honouring traditional crimson silk heritage and Lord Ganesha blessings.",
-    category: "Classic",
-    religion: "",
-    language: "",
-    price: 799,
-    thumbnailUrl: "/images/red-classic/hero_ganesha_arch.jpg",
-    previewMusicUrl:
-      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
-    fields: [
-      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Ananya", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Siddharth", required: true },
-      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
-      {
-        id: "wedding_venue",
-        label: "Wedding Venue",
-        type: "textarea",
-        placeholder: "The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028",
-        required: true,
-      },
-      {
-        id: "quote",
-        label: "Wedding Verse / Quote",
-        type: "text",
-        placeholder: "Two souls united amidst royal blessings and sacred traditions, embarking on an eternal sacred journey together.",
-        required: false,
-      },
-      {
-        id: "family_names",
-        label: "Welcoming Families",
-        type: "text",
-        placeholder: "The Sundararajan & Ranganathan Families",
-        required: false,
-      },
-      { id: "rsvp_phone", label: "RSVP Contact", type: "text", placeholder: "+91 98401 23456", required: true },
-      {
-        id: "custom_message",
-        label: "Ceremonial Note",
-        type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings on our special day.",
-        required: false,
-      },
-    ],
-  },
-  {
     slug: "mayura-classic",
     name: "Mayura Classic",
     description:
@@ -596,33 +550,34 @@ export const TEMPLATES: TemplateDefinition[] = [
     ],
   },
   {
-    slug: "crimson-red",
-    name: "Crimson Red",
+    slug: "temple-invitation",
+    name: "Temple Invitation",
     description:
-      "Perfect for intimate classical ceremonies, auspicious temple unions, and couples wanting sacred golden lotus motifs paired with minimalist royal luxury.",
-    category: "Classic",
+      "A bespoke South Indian temple celebration featuring a soaring carved gopuram scroll reveal, ornate mandap arches, hanging jasmine photo gallery, and classic EB Garamond typography.",
+    category: "Premium",
     religion: "",
     language: "",
-    price: 799,
-    thumbnailUrl: "/images/kamalam-kalyanam/hero_lotus_arch.jpg",
+    price: 1499,
+    hasOpeningAnimation: false,
+    thumbnailUrl: "/images/temple-invitation/thumbnail.png",
     previewMusicUrl:
       "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
     fields: [
       { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Ananya", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Siddharth", required: true },
+      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Arjun", required: true },
       { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
       {
         id: "wedding_venue",
         label: "Wedding Venue",
         type: "textarea",
-        placeholder: "The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028",
+        placeholder: "Sri Kapaleeshwarar Temple Mandapam, Mylapore, Chennai - 600004",
         required: true,
       },
       {
         id: "quote",
         label: "Wedding Verse / Quote",
         type: "text",
-        placeholder: "Two souls united amidst royal gardens and serene blessings, embarking on an eternal sacred journey together.",
+        placeholder: "Two souls united in sacred harmony, embarking on an eternal journey of love, grace, and lifelong companionship.",
         required: false,
       },
       {
@@ -637,289 +592,7 @@ export const TEMPLATES: TemplateDefinition[] = [
         id: "custom_message",
         label: "Ceremonial Note",
         type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings on our special day.",
-        required: false,
-      },
-    ],
-  },
-  {
-    slug: "lotus-swans",
-    name: "Lotus & Swans",
-    description:
-      "Perfect for serene waterfront ceremonies, temple theertha mandapams, and sacred unions celebrated with graceful white swans and floating lotus flowers.",
-    category: "Classic",
-    religion: "",
-    language: "",
-    price: 799,
-    thumbnailUrl: "/images/tamil-classic/swan_lotus_arch_bg.jpg",
-    previewMusicUrl:
-      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
-    fields: [
-      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Ananya", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Siddharth", required: true },
-      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
-      {
-        id: "wedding_venue",
-        label: "Wedding Venue",
-        type: "textarea",
-        placeholder: "The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028",
-        required: true,
-      },
-      {
-        id: "quote",
-        label: "Wedding Verse / Quote",
-        type: "text",
-        placeholder: "Two souls united amidst royal gardens and serene blessings, embarking on an eternal sacred journey together.",
-        required: false,
-      },
-      {
-        id: "family_names",
-        label: "Welcoming Families",
-        type: "text",
-        placeholder: "The Sundararajan & Ranganathan Families",
-        required: false,
-      },
-      { id: "rsvp_phone", label: "RSVP Contact Phone", type: "text", placeholder: "+91 98401 23456", required: true },
-      {
-        id: "custom_message",
-        label: "Ceremonial Note",
-        type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings on our special day.",
-        required: false,
-      },
-    ],
-  },
-  {
-    slug: "marigold-festive",
-    name: "Marigold Festive",
-    description:
-      "Perfect for joyful haldi and mehendi rituals, temple courtyard weddings, and festive gatherings filled with vibrant marigold garlands and glowing diyas.",
-    category: "Classic",
-    religion: "",
-    language: "",
-    price: 799,
-    thumbnailUrl: "/images/tamil-classic/marigold_arch_bg.jpg",
-    previewMusicUrl:
-      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
-    fields: [
-      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Ananya", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Siddharth", required: true },
-      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
-      {
-        id: "wedding_venue",
-        label: "Wedding Venue",
-        type: "textarea",
-        placeholder: "The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028",
-        required: true,
-      },
-      {
-        id: "quote",
-        label: "Wedding Verse / Quote",
-        type: "text",
-        placeholder: "Two souls united amidst royal gardens and serene blessings, embarking on an eternal sacred journey together.",
-        required: false,
-      },
-      {
-        id: "family_names",
-        label: "Welcoming Families",
-        type: "text",
-        placeholder: "The Sundararajan & Ranganathan Families",
-        required: false,
-      },
-      { id: "rsvp_phone", label: "RSVP Contact Phone", type: "text", placeholder: "+91 98401 23456", required: true },
-      {
-        id: "custom_message",
-        label: "Ceremonial Note",
-        type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings on our special day.",
-        required: false,
-      },
-    ],
-  },
-  {
-    slug: "classical-gold",
-    name: "Classical Gold",
-    description:
-      "Perfect for Carnatic music connoisseurs, grand ancestral homes, and couples honoring classical veena melodies, divine traditions, and gold filigree heritage.",
-    category: "Classic",
-    religion: "",
-    language: "",
-    price: 799,
-    thumbnailUrl: "/images/tamil-classic/gold_veena_arch_bg.jpg",
-    previewMusicUrl:
-      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
-    fields: [
-      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Ananya", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Siddharth", required: true },
-      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
-      {
-        id: "wedding_venue",
-        label: "Wedding Venue",
-        type: "textarea",
-        placeholder: "The Leela Palace Courtyard, Adyar Seaface, MRC Nagar, Chennai - 600028",
-        required: true,
-      },
-      {
-        id: "quote",
-        label: "Wedding Verse / Quote",
-        type: "text",
-        placeholder: "Two souls united amidst royal gardens and serene blessings, embarking on an eternal sacred journey together.",
-        required: false,
-      },
-      {
-        id: "family_names",
-        label: "Welcoming Families",
-        type: "text",
-        placeholder: "The Sundararajan & Ranganathan Families",
-        required: false,
-      },
-      { id: "rsvp_phone", label: "RSVP Contact Phone", type: "text", placeholder: "+91 98401 23456", required: true },
-      {
-        id: "custom_message",
-        label: "Ceremonial Note",
-        type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings on our special day.",
-        required: false,
-      },
-    ],
-  },
-  {
-    slug: "temple-heritage",
-    name: "Temple Heritage",
-    description:
-      "Perfect for grand Dravidian temple weddings, sacred traditional vows, and couples deeply inspired by carved stone gopurams and ceremonial sanctity.",
-    category: "Premium",
-    religion: "",
-    language: "",
-    price: 999,
-    thumbnailUrl: "/images/kovil/kovil_temple_entrance.jpg",
-    previewMusicUrl:
-      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
-    fields: [
-      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Sriya", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Karthik", required: true },
-      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
-      {
-        id: "wedding_venue",
-        label: "Temple Mandapam Venue",
-        type: "textarea",
-        placeholder: "Sri Krishna Mahal, 123, GST Road, Chromepet, Chennai - 600044",
-        required: true,
-      },
-      {
-        id: "quote",
-        label: "Love Verse / Quote",
-        type: "text",
-        placeholder: "A beautiful beginning to forever.",
-        required: false,
-      },
-      {
-        id: "family_names",
-        label: "Welcoming Parents & Families",
-        type: "text",
-        placeholder: "The Krishnan and Natarajan Families",
-        required: false,
-      },
-      { id: "rsvp_phone", label: "RSVP Contact Desk", type: "text", placeholder: "+91 98765 43210", required: true },
-      {
-        id: "custom_message",
-        label: "Ceremonial Note",
-        type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings for our sacred union.",
-        required: false,
-      },
-    ],
-  },
-  {
-    slug: "royal-palace",
-    name: "Royal Palace",
-    description:
-      "Perfect for grand heritage palace banquets, majestic evening receptions, and couples desiring imperial Rajasthani grandeur with antique lantern ambiance.",
-    category: "Premium",
-    religion: "",
-    language: "",
-    price: 999,
-    thumbnailUrl: "/images/kalyana-mandapam/mandapam_hall_hero.jpg",
-    previewMusicUrl:
-      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
-    fields: [
-      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Nila", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Aravind", required: true },
-      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
-      {
-        id: "wedding_venue",
-        label: "Wedding Mandapam Venue",
-        type: "textarea",
-        placeholder: "Sri Krishna Mahal, 123, GST Road, Chromepet, Chennai - 600044",
-        required: true,
-      },
-      {
-        id: "quote",
-        label: "Wedding Verse / Quote",
-        type: "text",
-        placeholder: "A beautiful beginning to forever.",
-        required: false,
-      },
-      {
-        id: "family_names",
-        label: "Welcoming Parents & Families",
-        type: "text",
-        placeholder: "The Krishnan and Natarajan Families",
-        required: false,
-      },
-      { id: "rsvp_phone", label: "RSVP Contact Desk", type: "text", placeholder: "+91 98765 43210", required: true },
-      {
-        id: "custom_message",
-        label: "Ceremonial Note",
-        type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings for our sacred union.",
-        required: false,
-      },
-    ],
-  },
-  {
-    slug: "heritage-courtyard",
-    name: "Heritage Courtyard",
-    description:
-      "Perfect for traditional ancestral courtyard weddings, coastal grove celebrations, and families cherishing warm Konaseema hospitality, brass urlis, and heirloom customs.",
-    category: "Premium",
-    religion: "",
-    language: "",
-    price: 999,
-    thumbnailUrl: "/images/konaseema/konaseema_door_hero.jpg",
-    previewMusicUrl:
-      "https://archive.org/download/r-12356661-1632393571-2601/01.%20Raag%20Bhimpalasi%20-%20Teen%20Taal.mp3",
-    fields: [
-      { id: "bride_name", label: "Bride Name", type: "text", placeholder: "Tejaswi", required: true },
-      { id: "groom_name", label: "Groom Name", type: "text", placeholder: "Aditya", required: true },
-      { id: "wedding_date", label: "Wedding Date & Time", type: "datetime", required: true },
-      {
-        id: "wedding_venue",
-        label: "Heritage Mandapam Venue",
-        type: "textarea",
-        placeholder: "Godavari Heritage House, Riverfront Road, Ravulapalem",
-        required: true,
-      },
-      {
-        id: "quote",
-        label: "Wedding Verse / Quote",
-        type: "text",
-        placeholder: "Two souls united in love and blessed with lifelong joy.",
-        required: false,
-      },
-      {
-        id: "family_names",
-        label: "Inviting Families",
-        type: "text",
-        placeholder: "The Alluri & Dandu Families",
-        required: false,
-      },
-      { id: "rsvp_phone", label: "RSVP Contact Phone", type: "text", placeholder: "+91 98480 12345", required: true },
-      {
-        id: "custom_message",
-        label: "Invitation Message",
-        type: "textarea",
-        placeholder: "We seek your gracious presence and heartfelt blessings for our wedding celebration.",
+        placeholder: "Together with our families, we joyfully invite you to grace our wedding ceremony with your presence and heartfelt blessings.",
         required: false,
       },
     ],
@@ -930,62 +603,19 @@ export const getTemplateBySlug = (slug: string): TemplateDefinition | undefined 
   let t = TEMPLATES.find((tpl) => tpl.slug === slug);
   if (!t) {
     const legacyAliases: Record<string, string> = {
-      // Primary redirects from old names to new template slugs
-      "kadhal-editorial": "classical-gold",
-      "kalyana-mandapam": "royal-palace",
-      "konaseema-kalyanam": "heritage-courtyard",
-      "kovil-thirumanam": "temple-heritage",
       "mayura-palace": "palace-garden",
-      "theertha-mandapam": "lotus-swans",
-      "kamalam-kalyanam": "crimson-red",
-      "marigold-vizha": "marigold-festive",
-
-      // Historical name aliases & variants
       "pista-classic": "sage-classic",
       "mint-classic": "sage-classic",
       "emerald-classic": "sage-classic",
       "lilac-classic": "lavender-classic",
       "purple-classic": "lavender-classic",
       "wisteria-classic": "lavender-classic",
-      "royal-classic": "red-classic",
       "classic-rose": "rose-classic",
       "swarna-rose": "rose-classic",
       "blush-classic": "rose-classic",
-      "swarna-classic": "red-classic",
-      "vinayaka-classic": "red-classic",
-      "ganesha-classic": "red-classic",
-      "shubha-classic": "red-classic",
-      "classic-royal": "red-classic",
       "royal-garden": "palace-garden",
       "mayura-mandapam": "palace-garden",
       "peacock-classic": "mayura-classic",
-      thiruvizha: "marigold-festive",
-      vizha: "marigold-festive",
-      kamalam: "crimson-red",
-      padmam: "crimson-red",
-      "padma-kalyanam": "crimson-red",
-      "radha-krishna": "crimson-red",
-      manamagan: "lotus-swans",
-      "malligai-manam": "lotus-swans",
-      mangalam: "temple-heritage",
-      kadhal: "classical-gold",
-      "thanjavur-heritage": "classical-gold",
-      "chettinad-rajamaligai": "marigold-festive",
-      "chettinad-vintage": "marigold-festive",
-      "jasmine-romance": "lotus-swans",
-      "temple-grandeur": "temple-heritage",
-      "modern-tamil-minimal": "classical-gold",
-      gopuram: "classical-gold",
-      koyil: "temple-heritage",
-      "royal-tamil": "temple-heritage",
-      "temple-gold": "temple-heritage",
-      "traditional-red": "royal-palace",
-      "floral-luxury": "lotus-swans",
-      "modern-minimal": "classical-gold",
-      "royal-heritage": "temple-heritage",
-      "elegant-muslim": "royal-palace",
-      "modern-christian": "royal-palace",
-      "luxury-floral": "lotus-swans",
     };
     const targetSlug = legacyAliases[slug];
     if (targetSlug) {
@@ -1015,9 +645,11 @@ export const getDefaultTemplateData = (slug: string): TemplateData => {
     defaultData[field.id] = field.placeholder || "";
   });
 
-  // Default dates and coordinates
-  defaultData["wedding_date"] = new Date(Date.now() + 95 * 24 * 60 * 60 * 1000).toISOString();
-  defaultData["reception_date"] = new Date(Date.now() + 95 * 24 * 60 * 60 * 1000 + 4 * 60 * 60 * 1000).toISOString();
+  // Default dates, events, and coordinates (rounded to the minute to avoid SSR/CSR hydration drift)
+  const baseDateMs = Math.floor(Date.now() / 60000) * 60000 + 95 * 24 * 60 * 60 * 1000;
+  defaultData["wedding_date"] = new Date(baseDateMs).toISOString();
+  defaultData["reception_date"] = new Date(baseDateMs + 4 * 60 * 60 * 1000).toISOString();
+  defaultData["wedding_events"] = "";
   defaultData["gmap_coordinates"] = "";
   defaultData["slideshow_images"] =
     "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&q=80&w=900";

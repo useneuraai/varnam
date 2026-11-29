@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Play } from "lucide-react";
 
 interface VideoOpeningAnimationProps {
   templateSlug: string;
@@ -15,24 +16,31 @@ interface VideoOpeningAnimationProps {
  * All aliases for the same template point to the same video.
  */
 const VIDEO_MAP: Record<string, string> = {
-  // Batch 1
-  "marigold-festive": "/videos/opening-animations/marigold-festive.mp4",
-  "red-classic": "/videos/opening-animations/red-classic.mp4",
+  // Rose Classic
   "rose-classic": "/videos/opening-animations/rose-classic.mp4",
+  "classic-rose": "/videos/opening-animations/rose-classic.mp4",
+  "swarna-rose": "/videos/opening-animations/rose-classic.mp4",
+  "blush-classic": "/videos/opening-animations/rose-classic.mp4",
 
-  // Batch 2: Lotus & Swan, Palace Garden, Mayura Classic
-  "lotus-swans": "/videos/opening-animations/lotus-swans.mp4",
-  "theertha-mandapam": "/videos/opening-animations/lotus-swans.mp4",
+  // Palace Garden & Mayura Classic
   "palace-garden": "/videos/opening-animations/palace-garden.mp4",
+  "mayura-palace": "/videos/opening-animations/palace-garden.mp4",
+  "royal-garden": "/videos/opening-animations/palace-garden.mp4",
+  "mayura-mandapam": "/videos/opening-animations/palace-garden.mp4",
   "mayura-classic": "/videos/opening-animations/mayura-classic.mp4",
+  "peacock-classic": "/videos/opening-animations/mayura-classic.mp4",
 
-  // Crimson Red (uses red classic opening animation)
-  "crimson-red": "/videos/opening-animations/red-classic.mp4",
-  "kamalam-kalyanam": "/videos/opening-animations/red-classic.mp4",
+  // Sage Classic
+  "sage-classic": "/videos/opening-animations/sage-classic.mp4",
+  "pista-classic": "/videos/opening-animations/sage-classic.mp4",
+  "mint-classic": "/videos/opening-animations/sage-classic.mp4",
+  "emerald-classic": "/videos/opening-animations/sage-classic.mp4",
 
-  // Classical Gold
-  "classical-gold": "/videos/opening-animations/classical-gold.mp4",
-  "kadhal-editorial": "/videos/opening-animations/classical-gold.mp4",
+  // Lavender Classic
+  "lavender-classic": "/videos/opening-animations/lavender-classic.mp4",
+  "lilac-classic": "/videos/opening-animations/lavender-classic.mp4",
+  "purple-classic": "/videos/opening-animations/lavender-classic.mp4",
+  "wisteria-classic": "/videos/opening-animations/lavender-classic.mp4",
 };
 
 /**
@@ -53,30 +61,52 @@ export default function VideoOpeningAnimation({
   const [phase, setPhase] = useState<"waiting" | "playing" | "fading">("waiting");
   const [videoLoaded, setVideoLoaded] = useState(false);
 
-  const videoSrc = VIDEO_MAP[templateSlug];
+  const rawSrc = VIDEO_MAP[templateSlug];
+  // #t=0.001 instructs browsers (including iOS Safari and Chrome) to render the first frame immediately while paused
+  const videoSrc = rawSrc ? `${rawSrc}#t=0.001` : null;
 
-  // Preload the video as soon as component mounts
+  // Preload and seek to first frame immediately
   useEffect(() => {
-    if (videoRef.current && videoSrc) {
-      videoRef.current.load();
-    }
-  }, [videoSrc]);
+    const video = videoRef.current;
+    if (!video || !rawSrc) return;
 
-  const handleVideoLoaded = useCallback(() => {
-    setVideoLoaded(true);
-  }, []);
+    const handleReady = () => {
+      if (video.currentTime === 0) {
+        try {
+          video.currentTime = 0.001;
+        } catch {
+          // ignore
+        }
+      }
+      setVideoLoaded(true);
+    };
+
+    video.addEventListener("loadedmetadata", handleReady);
+    video.addEventListener("loadeddata", handleReady);
+
+    if (video.readyState >= 2) {
+      handleReady();
+    } else {
+      video.load();
+    }
+
+    return () => {
+      video.removeEventListener("loadedmetadata", handleReady);
+      video.removeEventListener("loadeddata", handleReady);
+    };
+  }, [rawSrc]);
 
   const handleTapToPlay = useCallback(() => {
     if (phase !== "waiting" || !videoRef.current) return;
+    const video = videoRef.current;
     setPhase("playing");
 
-    const video = videoRef.current;
     video.currentTime = 0;
     video.muted = false;
     video.volume = 1.0;
     video.play().catch((err) => {
-      console.warn("Video play error:", err);
-      // Fallback: if browser blocks unmuted audio on tap, fallback to muted
+      console.warn("Video play error with audio, trying muted:", err);
+      // Fallback: if browser blocks unmuted audio on user gesture, play muted
       video.muted = true;
       video.play().catch(() => onComplete());
     });
@@ -90,218 +120,85 @@ export default function VideoOpeningAnimation({
     }, 700); // Match fade-out animation duration
   }, [onComplete]);
 
-  // Get theme-appropriate colors for the tap prompt
-  const getThemeColors = () => {
-    switch (templateSlug) {
-      case "marigold-festive":
-        return {
-          bg: "bg-gradient-to-br from-[#1a0800] via-[#0d0400] to-[#000000]",
-          text: "text-[#f5a623]",
-          ring: "border-[#f5a623]/50",
-          glow: "shadow-[0_0_40px_rgba(245,166,35,0.3)]",
-          sub: "திருக்கல்யாண அழைப்பிதழ்",
-        };
-      case "red-classic":
-      case "crimson-red":
-      case "kamalam-kalyanam":
-        return {
-          bg: "bg-gradient-to-br from-[#2a0101] via-[#150000] to-[#000000]",
-          text: "text-[#eed57c]",
-          ring: "border-[#eed57c]/50",
-          glow: "shadow-[0_0_40px_rgba(238,213,124,0.3)]",
-          sub: "SHUBH VIVAH",
-        };
-      case "rose-classic":
-        return {
-          bg: "bg-gradient-to-br from-[#1a0510] via-[#0d020a] to-[#000000]",
-          text: "text-[#e8b4b8]",
-          ring: "border-[#e8b4b8]/50",
-          glow: "shadow-[0_0_40px_rgba(232,180,184,0.3)]",
-          sub: "SACRED WEDDING CELEBRATION",
-        };
-      case "lotus-swans":
-      case "theertha-mandapam":
-        return {
-          bg: "bg-gradient-to-br from-[#02181e] via-[#010e14] to-[#000000]",
-          text: "text-[#82e0d4]",
-          ring: "border-[#82e0d4]/50",
-          glow: "shadow-[0_0_40px_rgba(130,224,212,0.3)]",
-          sub: "THE SACRED SANCTUM",
-        };
-      case "palace-garden":
-        return {
-          bg: "bg-gradient-to-br from-[#061826] via-[#030d17] to-[#000000]",
-          text: "text-[#93c5fd]",
-          ring: "border-[#93c5fd]/50",
-          glow: "shadow-[0_0_40px_rgba(147,197,253,0.3)]",
-          sub: "ROYAL PALACE GARDEN",
-        };
-      case "mayura-classic":
-        return {
-          bg: "bg-gradient-to-br from-[#021612] via-[#010c0a] to-[#000000]",
-          text: "text-[#eed57c]",
-          ring: "border-[#eed57c]/50",
-          glow: "shadow-[0_0_40px_rgba(238,213,124,0.3)]",
-          sub: "REGAL PEACOCK SANCTUM",
-        };
-      case "classical-gold":
-      case "kadhal-editorial":
-        return {
-          bg: "bg-gradient-to-br from-[#1a1204] via-[#0d0902] to-[#000000]",
-          text: "text-[#eed57c]",
-          ring: "border-[#eed57c]/50",
-          glow: "shadow-[0_0_40px_rgba(238,213,124,0.3)]",
-          sub: "ROYAL GOLDEN SANCTUM",
-        };
-      default:
-        return {
-          bg: "bg-gradient-to-br from-[#0c0c0d] via-[#060607] to-[#010101]",
-          text: "text-[#c2a353]",
-          ring: "border-[#c2a353]/50",
-          glow: "shadow-[0_0_40px_rgba(194,163,83,0.3)]",
-          sub: "WEDDING CELEBRATION",
-        };
-    }
-  };
-
-  const theme = getThemeColors();
-
   if (!videoSrc) return null;
 
   return (
     <AnimatePresence>
-      {phase !== "fading" || phase === "fading" ? (
-        <motion.div
-          key="video-opening"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: phase === "fading" ? 0 : 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: "easeInOut" }}
-          className={`fixed inset-0 z-50 ${theme.bg} select-none ${
-            phase === "fading" ? "pointer-events-none" : ""
-          }`}
+      <motion.div
+        key="video-opening"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: phase === "fading" ? 0 : 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.7, ease: "easeInOut" }}
+        className={`fixed inset-0 z-50 bg-black select-none ${
+          phase === "fading" ? "pointer-events-none" : ""
+        }`}
+        style={{ willChange: "opacity" }}
+      >
+        {/* Full-screen video element: first frame is directly visible when waiting */}
+        <video
+          ref={videoRef}
+          src={videoSrc}
+          playsInline
+          preload="auto"
+          muted={phase === "waiting"}
+          onEnded={handleVideoEnded}
+          className="absolute inset-0 w-full h-full object-cover"
           style={{ willChange: "opacity" }}
-        >
-          {/* Preloaded video element with native video audio */}
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            playsInline
-            preload="auto"
-            onLoadedData={handleVideoLoaded}
-            onEnded={handleVideoEnded}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-              phase !== "waiting" ? "opacity-100" : "opacity-0"
-            }`}
-            style={{ willChange: "opacity" }}
-          />
+        />
 
-          {/* Tap-to-open screen (shown before video plays) */}
-          {phase === "waiting" && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.4 }}
-              className="absolute inset-0 flex flex-col items-center justify-center z-10 cursor-pointer"
-              onClick={handleTapToPlay}
+        {/* Center "Click to Open" prompt overlaid directly on top of the first frame */}
+        {phase === "waiting" && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.35 }}
+            className="absolute inset-0 flex items-center justify-center z-20 cursor-pointer bg-black/15"
+            onClick={handleTapToPlay}
+          >
+            {/* Subtle background glow */}
+            <div className="absolute w-52 h-52 rounded-full bg-black/25 blur-2xl pointer-events-none" />
+
+            {/* Center Click To Open Button */}
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.92 }}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleTapToPlay();
+              }}
+              className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-white/70 hover:border-amber-300 bg-black/45 hover:bg-black/65 backdrop-blur-md shadow-[0_16px_50px_rgba(0,0,0,0.7)] flex flex-col items-center justify-center cursor-pointer select-none transition-all group"
             >
-              {/* Ornate corner accents */}
-              <div className={`absolute top-6 left-6 w-10 h-10 border-t border-l ${theme.ring} opacity-40`} />
-              <div className={`absolute top-6 right-6 w-10 h-10 border-t border-r ${theme.ring} opacity-40`} />
-              <div className={`absolute bottom-6 left-6 w-10 h-10 border-b border-l ${theme.ring} opacity-40`} />
-              <div className={`absolute bottom-6 right-6 w-10 h-10 border-b border-r ${theme.ring} opacity-40`} />
-
-              {/* Sub-heading */}
-              <motion.span
-                initial={{ y: -15, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-                className={`font-montserrat text-[9px] sm:text-[10px] tracking-[0.25em] ${theme.text} font-semibold uppercase mb-6`}
-              >
-                {theme.sub}
-              </motion.span>
-
-              {/* Couple Names */}
+              {/* Pulsing Outer Aura Ring */}
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5, duration: 0.8 }}
-                className="text-center mb-10"
-              >
-                <h2 className={`font-cinzel text-xl sm:text-2xl md:text-3xl tracking-widest ${theme.text} uppercase font-bold`}>
-                  {brideName}
-                </h2>
-                <span className={`font-great-vibes text-lg sm:text-xl ${theme.text} opacity-70 block my-1`}>
-                  and
-                </span>
-                <h2 className={`font-cinzel text-xl sm:text-2xl md:text-3xl tracking-widest ${theme.text} uppercase font-bold`}>
-                  {groomName}
-                </h2>
-              </motion.div>
+                animate={{ scale: [1, 1.25, 1], opacity: [0.55, 0.15, 0.55] }}
+                transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+                className="absolute -inset-2.5 rounded-full border border-amber-300/60 pointer-events-none"
+              />
 
-              {/* Animated tap circle */}
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.7, duration: 0.5 }}
-                className="relative"
-              >
-                {/* Pulsing ring */}
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.1, 0.4] }}
-                  transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                  className={`absolute inset-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 ${theme.ring}`}
-                />
-                {/* Tap button */}
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.9 }}
-                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 ${theme.ring} ${theme.glow} flex flex-col items-center justify-center cursor-pointer bg-black/30 backdrop-blur-sm`}
-                >
-                  <span className={`font-cinzel text-2xl sm:text-3xl ${theme.text}`}>✦</span>
-                  <span className={`font-montserrat text-[8px] sm:text-[9px] font-bold tracking-[0.2em] uppercase mt-1 ${theme.text}`}>
-                    OPEN
-                  </span>
-                </motion.button>
-              </motion.div>
+              {/* Play Icon */}
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-amber-300 group-hover:bg-amber-400 group-hover:text-zinc-950 transition-all mb-1 shadow-sm">
+                <Play className="w-4 h-4 fill-current ml-0.5" />
+              </div>
 
-              {/* Pulsing instruction text */}
-              <motion.p
-                animate={{ opacity: [0.4, 1, 0.4] }}
-                transition={{ repeat: Infinity, duration: 2 }}
-                className={`font-serif text-[9px] sm:text-[10px] italic tracking-wider mt-6 ${theme.text} opacity-60`}
-              >
-                Tap to open invitation
-              </motion.p>
+              {/* Button Text */}
+              <span className="font-cinzel text-[9.5px] sm:text-[10px] font-bold tracking-[0.22em] uppercase text-zinc-100 group-hover:text-amber-200 transition-colors text-center px-2">
+                CLICK TO OPEN
+              </span>
+            </motion.button>
+          </motion.div>
+        )}
 
-              {/* Loading indicator if video not ready yet */}
-              {!videoLoaded && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="absolute bottom-12 flex items-center gap-2"
-                >
-                  <div className={`w-3 h-3 border-2 ${theme.ring} border-t-transparent rounded-full animate-spin`} />
-                  <span className={`font-montserrat text-[8px] tracking-widest uppercase ${theme.text} opacity-40`}>
-                    Loading...
-                  </span>
-                </motion.div>
-              )}
-            </motion.div>
-          )}
-
-          {/* During video playback – subtle gradient overlay at edges for polish */}
-          {phase === "playing" && (
-            <div className="absolute inset-0 pointer-events-none z-20">
-              {/* Top gradient fade for seamless feel */}
-              <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-black/20 to-transparent" />
-              {/* Bottom gradient fade */}
-              <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/20 to-transparent" />
-            </div>
-          )}
-        </motion.div>
-      ) : null}
+        {/* During video playback: subtle top/bottom shadow gradients for film polish */}
+        {phase === "playing" && (
+          <div className="absolute inset-0 pointer-events-none z-10">
+            <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-black/25 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/25 to-transparent" />
+          </div>
+        )}
+      </motion.div>
     </AnimatePresence>
   );
 }

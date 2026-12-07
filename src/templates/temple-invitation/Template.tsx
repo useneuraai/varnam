@@ -75,10 +75,10 @@ const TempleSparklesOverlay = () => {
 
 function getHeroNameSizeStyle(name: string): string {
   const len = name.trim().length;
-  if (len > 16) return "text-[clamp(26px,6.2cqw,88px)]";
-  if (len > 11) return "text-[clamp(32px,8.2cqw,118px)]";
-  if (len > 8) return "text-[clamp(38px,9.4cqw,136px)]";
-  return "text-[clamp(42px,10.9cqw,157px)]";
+  if (len > 16) return "text-[clamp(22px,5.8cqw,84px)]";
+  if (len > 11) return "text-[clamp(26px,7.5cqw,108px)]";
+  if (len > 8) return "text-[clamp(32px,8.8cqw,126px)]";
+  return "text-[clamp(36px,10.2cqw,148px)]";
 }
 
 function getCouplePairSizeStyle(combined: string): string {
@@ -226,10 +226,10 @@ export default function TempleInvitationTemplate({
   }, [dateObj]);
 
   // Hero Scroll Animation:
-  // Names start centered in the upper sky stage (0..33.5%) and descend behind the temple gopuram (33.5%+) on scroll.
+  // Names stay in the upper sky and descend smoothly behind the temple gopuram on scroll.
   const scrollProgress = useMotionValue(0);
-  const namesTranslateY = useTransform(scrollProgress, [0, 1], ["0%", "175%"]);
-  const namesOpacity = useTransform(scrollProgress, [0, 0.78, 0.98], [1, 1, 0]);
+  const namesTranslateY = useMotionValue(0);
+  const namesOpacity = useTransform(scrollProgress, [0, 0.72, 0.96], [1, 1, 0]);
 
   useEffect(() => {
     const heroEl = heroRef.current;
@@ -249,9 +249,11 @@ export default function TempleInvitationTemplate({
         scrolledPastTop = -rect.top;
       }
 
+      const clampedScroll = Math.max(0, scrolledPastTop);
       const travelDistance = Math.max(1, rect.height * 0.48);
-      const next = Math.min(1, Math.max(0, scrolledPastTop / travelDistance));
+      const next = Math.min(1, clampedScroll / travelDistance);
       scrollProgress.set(next);
+      namesTranslateY.set(Math.min(clampedScroll * 1.15, rect.height * 0.52));
       rafId = null;
     };
 
@@ -276,7 +278,7 @@ export default function TempleInvitationTemplate({
       }
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [scrollProgress]);
+  }, [scrollProgress, namesTranslateY]);
 
   // Gallery photos: show Figma artwork by default unless user customized slideshow_images in Editor
   const galleryPhotos = useMemo(() => {
@@ -378,20 +380,14 @@ export default function TempleInvitationTemplate({
       <TempleSparklesOverlay />
 
       {/* =================================================================== */}
-      {/* 1. HERO SECTION: CENTERED NAMES IN SKY + SCROLL BEHIND TEMPLE + BUSH */}
+      {/* 1. HERO SECTION: SKY NAMES + TEMPLE GOPURAM + TROPICAL FOLIAGE      */}
       {/* =================================================================== */}
       <section
         ref={heroRef}
-        className="relative w-full aspect-[1440/2750] overflow-hidden bg-gradient-to-b from-[#026eeb] via-[#187fe8] to-[#7fd0fd]"
+        className="relative w-full aspect-[599/1160] @xl:aspect-[1440/2850] overflow-hidden bg-gradient-to-b from-[#026eeb] via-[#187fe8] to-[#7fd0fd]"
       >
-        {/* Layer 1: Serene Blue Sky & Clouds (blended seamlessly into top sky) */}
-        <div
-          className="absolute inset-[6%_-3.19%_0_-3.13%] z-[1] pointer-events-none"
-          style={{
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 15%, black 100%)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 15%, black 100%)",
-          }}
-        >
+        {/* Layer 1: Serene Blue Sky & Clouds */}
+        <div className="absolute inset-0 z-[1] pointer-events-none">
           <img
             src="/images/temple-invitation/sky-bg.png"
             alt="Serene Temple Sky"
@@ -399,27 +395,23 @@ export default function TempleInvitationTemplate({
           />
         </div>
 
-        {/* Layer 2: Couple Names centered vertically & horizontally in the sky stage (0..33.5%) */}
+        {/* Layer 2: Couple Names centered in the upper sky stage above the temple gopuram */}
         <motion.div
           style={{ y: namesTranslateY, opacity: namesOpacity }}
-          className="absolute inset-x-[6%] top-0 h-[33.5%] z-[2] flex flex-col items-center justify-center text-center pointer-events-none will-change-transform"
+          className="absolute inset-x-[6%] top-0 h-[31%] @xl:h-[34%] z-[2] flex flex-col items-center justify-center text-center pointer-events-none will-change-transform"
         >
           <h1
-            className={`font-eb-garamond font-bold uppercase tracking-[0.04em] leading-[1.02] bg-gradient-to-b from-white via-[#fffcf2] to-[#fbe7b2] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(12,48,104,0.4)] ${getHeroNameSizeStyle(
+            className={`font-eb-garamond font-bold uppercase tracking-[0.04em] leading-[1.02] text-white drop-shadow-[0_2px_14px_rgba(6,44,104,0.35)] ${getHeroNameSizeStyle(
               groom
             )}`}
           >
             {groom}
           </h1>
-          <div className="flex items-center justify-center gap-[1.4cqw] my-[0.5cqw]">
-            <span className="h-[1px] w-[5cqw] bg-gradient-to-r from-transparent to-[#fff6d6]/90" />
-            <span className="font-eb-garamond italic font-medium uppercase tracking-[0.32em] text-[#fff8e0] text-[clamp(11px,3.4cqw,48px)] drop-shadow-[0_2px_10px_rgba(12,48,104,0.35)]">
-              WEDS
-            </span>
-            <span className="h-[1px] w-[5cqw] bg-gradient-to-l from-transparent to-[#fff6d6]/90" />
-          </div>
+          <span className="font-eb-garamond font-medium uppercase tracking-[0.18em] text-white text-[clamp(12px,3.3cqw,48px)] my-[0.7cqw] drop-shadow-[0_2px_10px_rgba(6,44,104,0.35)]">
+            WEDS
+          </span>
           <h2
-            className={`font-eb-garamond font-bold uppercase tracking-[0.04em] leading-[1.02] bg-gradient-to-b from-white via-[#fffcf2] to-[#fbe7b2] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(12,48,104,0.4)] ${getHeroNameSizeStyle(
+            className={`font-eb-garamond font-bold uppercase tracking-[0.04em] leading-[1.02] text-white drop-shadow-[0_2px_14px_rgba(6,44,104,0.35)] ${getHeroNameSizeStyle(
               bride
             )}`}
           >
@@ -427,55 +419,21 @@ export default function TempleInvitationTemplate({
           </h2>
         </motion.div>
 
-        {/* Layer 3: Ornate South Indian Temple Gopuram PNG (starts below initial desktop fold at 33.5%) */}
-        <div className="absolute inset-[33.5%_7.92%_0_7.78%] z-[3] pointer-events-none">
+        {/* Layer 3: Ornate South Indian Temple Gopuram */}
+        <div className="absolute inset-x-[2%] @xl:inset-x-[4%] top-[29%] @xl:top-[34%] bottom-[-0.5%] z-[3] flex items-end justify-center pointer-events-none">
           <img
-            src="/images/temple-invitation/temple-gopuram.png"
+            src="/images/temple-invitation/temple-gopuram-hero.png?v=2"
             alt="South Indian Temple Gopuram"
-            className="w-full h-full object-cover object-top"
+            className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_12px_28px_rgba(8,30,68,0.28)]"
           />
         </div>
 
-        {/* Layer 4: Foreground Banana Leaf Framing */}
-        <motion.div
-          animate={{ rotate: [-0.8, 0.8, -0.8] }}
-          transition={{ repeat: Infinity, duration: 7, ease: "easeInOut" }}
-          style={{ transformOrigin: "bottom left" }}
-          className="absolute inset-[45.7%_60.37%_-17.2%_0] z-[4] overflow-hidden pointer-events-none"
-        >
+        {/* Layer 4: Foreground Lush Trees, Coconut Palm & Flowering Bushes */}
+        <div className="absolute inset-x-0 bottom-0 z-[4] pointer-events-none">
           <img
-            src="/images/temple-invitation/banana-leaf.png"
-            alt=""
-            className="absolute h-full left-[-0.06%] max-w-none top-0 w-[227.58%]"
-          />
-        </motion.div>
-
-        <motion.div
-          animate={{ rotate: [0.8, -0.8, 0.8] }}
-          transition={{ repeat: Infinity, duration: 7.5, ease: "easeInOut" }}
-          style={{ transformOrigin: "bottom right" }}
-          className="absolute inset-[48.8%_-6.8%_-20.8%_66.9%] z-[4] overflow-hidden pointer-events-none"
-        >
-          <img
-            src="/images/temple-invitation/banana-leaf.png"
-            alt=""
-            className="absolute h-[106.27%] left-[-158.54%] max-w-none top-[-9.48%] w-[241.84%]"
-          />
-        </motion.div>
-
-        {/* Layer 5: Side Bushes framing and hiding the bottom corners of the temple & banana stems */}
-        <div className="absolute bottom-[-1.5%] left-[-5%] w-[34%] z-[5] pointer-events-none">
-          <img
-            src="/images/temple-invitation/bush.png"
-            alt=""
-            className="w-full h-auto object-contain drop-shadow-[0_6px_16px_rgba(12,40,12,0.35)]"
-          />
-        </div>
-        <div className="absolute bottom-[-1.5%] right-[-5%] w-[34%] z-[5] pointer-events-none">
-          <img
-            src="/images/temple-invitation/bush.png"
-            alt=""
-            className="w-full h-auto object-contain -scale-x-100 drop-shadow-[0_6px_16px_rgba(12,40,12,0.35)]"
+            src="/images/temple-invitation/hero-foliage.png"
+            alt="Lush Temple Garden Foliage"
+            className="w-full h-auto block"
           />
         </div>
       </section>
@@ -483,11 +441,11 @@ export default function TempleInvitationTemplate({
       {/* =================================================================== */}
       {/* 2. INVITE SECTION: SACRED ARCH PARCHMENT SCROLL WITH WEDDING TEXT   */}
       {/* =================================================================== */}
-      <section className="relative w-full aspect-[1440/2151.86] overflow-hidden bg-[#f8e7c5]">
+      <section className="relative w-full aspect-[9/15] @xl:aspect-[1440/2151.86] overflow-hidden bg-[#f8e7c5]">
         <img
           src="/images/temple-invitation/invite-bg.png"
           alt="Ornate South Indian Temple Invitation Frame"
-          className="absolute inset-[-0.28%_0_0_0] w-full h-[100.28%] object-cover pointer-events-none"
+          className="absolute inset-[-0.28%_0_0_0] w-full h-[100.28%] object-cover object-center pointer-events-none"
         />
 
         {/* Warm flickering glow near left & right brass lamps */}
@@ -500,41 +458,41 @@ export default function TempleInvitationTemplate({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.85, ease: "easeOut" }}
-          className="absolute top-[29.5%] bottom-[19%] left-[27.5%] right-[27.5%] z-10 flex flex-col items-center justify-center text-center px-[2.5cqw]"
+          className="absolute top-[28.5%] bottom-[18%] left-[24.8%] right-[24.8%] @xl:top-[29.5%] @xl:bottom-[19%] @xl:left-[27.5%] @xl:right-[27.5%] z-10 flex flex-col items-center justify-center text-center px-[2.5cqw]"
         >
-          <span className="font-eb-garamond uppercase tracking-[0.28em] text-[#7a1c14] font-bold text-[clamp(8px,1.25cqw,18px)]">
+          <span className="font-eb-garamond uppercase tracking-[0.22em] @xl:tracking-[0.28em] text-[#7a1c14] font-bold text-[clamp(9px,1.25cqw,18px)]">
             ॐ SHUBHA MUHURTHAM ॐ
           </span>
 
-          <p className="font-eb-garamond italic text-[#5c3917] font-medium text-[clamp(10px,1.7cqw,24px)] mt-[1.2cqw] leading-snug">
+          <p className="font-eb-garamond italic text-[#5c3917] font-medium text-[clamp(11px,1.7cqw,24px)] mt-[1.2cqw] leading-snug">
             {familyNames}
           </p>
 
           <div className="flex items-center justify-center gap-[1.2cqw] my-[1.8cqw] w-[62%]">
             <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b6863d] to-transparent" />
-            <span className="text-[#8a5514] text-[clamp(9px,1.3cqw,18px)]">❖</span>
+            <span className="text-[#8a5514] text-[clamp(10px,1.3cqw,18px)]">❖</span>
             <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#b6863d] to-transparent" />
           </div>
 
-          <h2 className="font-eb-garamond font-bold bg-gradient-to-b from-[#6e3f0e] via-[#4a2605] to-[#8a5514] bg-clip-text text-transparent text-[clamp(16px,3.4cqw,48px)] leading-[1.12] tracking-wide">
+          <h2 className="font-eb-garamond font-bold bg-gradient-to-b from-[#6e3f0e] via-[#4a2605] to-[#8a5514] bg-clip-text text-transparent text-[clamp(18px,3.4cqw,48px)] leading-[1.12] tracking-wide">
             Wedding Invitation
           </h2>
 
-          <p className="font-eb-garamond font-bold text-[#7a1c14] text-[clamp(13px,2.75cqw,39px)] mt-[1.4cqw] tracking-[0.08em] uppercase drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]">
+          <p className="font-eb-garamond font-bold text-[#7a1c14] text-[clamp(14px,2.75cqw,39px)] mt-[1.4cqw] tracking-[0.08em] uppercase drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]">
             {groom} <span className="italic font-normal text-[#8a5514] lowercase px-[0.3cqw]">&amp;</span> {bride}
           </p>
 
-          <p className="font-eb-garamond text-[#4a2c11] text-[clamp(10px,1.75cqw,25px)] leading-[1.6] mt-[1.8cqw] max-w-[92%]">
+          <p className="font-eb-garamond text-[#4a2c11] text-[clamp(11px,1.75cqw,25px)] leading-[1.5] @xl:leading-[1.6] mt-[1.8cqw] max-w-[94%] @xl:max-w-[92%]">
             {customMessage}
           </p>
 
           <div className="flex items-center justify-center gap-[0.8cqw] my-[2cqw] w-[42%]">
             <div className="h-[1px] flex-1 bg-[#b6863d]/50" />
-            <span className="text-[#a4742d] text-[clamp(7px,1cqw,13px)]">✦</span>
+            <span className="text-[#a4742d] text-[clamp(8px,1cqw,13px)]">✦</span>
             <div className="h-[1px] flex-1 bg-[#b6863d]/50" />
           </div>
 
-          <blockquote className="font-eb-garamond italic text-[#75522d] text-[clamp(9.5px,1.6cqw,22px)] leading-[1.55] max-w-[90%]">
+          <blockquote className="font-eb-garamond italic text-[#75522d] text-[clamp(10.5px,1.6cqw,22px)] leading-[1.48] @xl:leading-[1.55] max-w-[94%] @xl:max-w-[90%]">
             &ldquo;{quote}&rdquo;
           </blockquote>
         </motion.div>
@@ -591,19 +549,26 @@ export default function TempleInvitationTemplate({
       {/* =================================================================== */}
       {/* 4. DATE (SCRATCH TO REVEAL) & SPECTACULAR LIVE COUNTDOWN SECTION    */}
       {/* =================================================================== */}
-      <section className="relative w-full aspect-[1440/900.52] overflow-hidden bg-[#f5e3be]">
+      <section className="relative w-full aspect-[9/16] @xl:aspect-[1440/900.52] overflow-hidden bg-[#f5e3be]">
+        {/* Mobile Backdrop (9:16 stacked big square + 4-compartment countdown) */}
+        <img
+          src="/images/temple-invitation/date-bg-mobile.jpg"
+          alt="Wedding Date & Countdown Backdrop"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none @xl:hidden"
+        />
+        {/* Desktop/Tablet Backdrop (ornate side-by-side frame) */}
         <img
           src="/images/temple-invitation/date-bg.png"
           alt="Wedding Date & Countdown Backdrop"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          className="hidden @xl:block absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
 
         {/* Warm flickering diya glows */}
-        <div className="anim-flame-glow absolute left-[9%] bottom-[22%] w-[8cqw] h-[8cqw] rounded-full bg-amber-400/25 blur-xl pointer-events-none" />
-        <div className="anim-flame-glow absolute right-[6%] bottom-[16%] w-[8cqw] h-[8cqw] rounded-full bg-amber-400/25 blur-xl pointer-events-none" />
+        <div className="anim-flame-glow absolute left-[6%] @xl:left-[9%] bottom-[16%] @xl:bottom-[22%] w-[10cqw] @xl:w-[8cqw] h-[10cqw] @xl:h-[8cqw] rounded-full bg-amber-400/25 blur-xl pointer-events-none" />
+        <div className="anim-flame-glow absolute right-[6%] bottom-[16%] w-[10cqw] @xl:w-[8cqw] h-[10cqw] @xl:h-[8cqw] rounded-full bg-amber-400/25 blur-xl pointer-events-none" />
 
-        {/* Left Ornate Frame: Interactive Gold-Foil Scratch-to-Reveal Date Plaque */}
-        <div className="absolute left-[11.4%] right-[56.8%] top-[29.8%] bottom-[25.2%] z-10">
+        {/* Big Square Frame (Mobile) / Left Frame (Desktop): Interactive Gold-Foil Scratch-to-Reveal Date Plaque */}
+        <div className="absolute left-[17.5%] right-[17.5%] top-[34.2%] bottom-[39.4%] @xl:left-[11.4%] @xl:right-[56.8%] @xl:top-[29.8%] @xl:bottom-[25.2%] z-10">
           <TempleScratchDate
             weekday={formattedWeekday}
             month={formattedMonth}
@@ -614,20 +579,20 @@ export default function TempleInvitationTemplate({
           />
         </div>
 
-        {/* Right 4-Compartment Countdown Timer (Aligned to the 3 Golden Dividers) */}
+        {/* Four Small Squares Countdown Below (Mobile) / Right 4-Compartment Countdown Timer (Desktop) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="absolute left-[50.8%] right-[7.4%] top-[51.2%] bottom-[29.4%] z-10 grid grid-cols-4 gap-[0.7cqw] items-center px-[0.4cqw]"
+          className="absolute left-[13.5%] right-[13.5%] top-[68.8%] bottom-[18.8%] @xl:left-[50.8%] @xl:right-[7.4%] @xl:top-[51.2%] @xl:bottom-[29.4%] z-10 grid grid-cols-4 gap-[2.2cqw] @xl:gap-[0.7cqw] items-center px-[0.6cqw] @xl:px-[0.4cqw]"
         >
           {countdownUnits.map((unit) => {
             const displayVal = String(unit.value).padStart(2, "0");
             return (
               <div
                 key={unit.label}
-                className="h-[92%] flex flex-col items-center justify-center rounded-[0.8cqw] bg-gradient-to-b from-[#fffcf4]/85 via-[#fdecc8]/55 to-[#f3d08a]/50 border border-[#c8963e]/55 shadow-[inset_0_1px_8px_rgba(255,255,255,0.9),0_6px_16px_rgba(128,81,19,0.16)] px-[0.3cqw] relative overflow-hidden"
+                className="h-[92%] flex flex-col items-center justify-center rounded-[1.8cqw] @xl:rounded-[0.8cqw] bg-gradient-to-b from-[#fffcf4]/85 via-[#fdecc8]/55 to-[#f3d08a]/50 border border-[#c8963e]/55 shadow-[inset_0_1px_8px_rgba(255,255,255,0.9),0_6px_16px_rgba(128,81,19,0.16)] px-[0.8cqw] @xl:px-[0.3cqw] relative overflow-hidden"
               >
                 {/* Top & bottom hairline gold glow */}
                 <div className="absolute top-0 inset-x-[12%] h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent" />
@@ -635,12 +600,12 @@ export default function TempleInvitationTemplate({
 
                 <span
                   suppressHydrationWarning
-                  className="font-eb-garamond font-bold bg-gradient-to-b from-[#8f5714] via-[#4a2605] to-[#7a1c14] bg-clip-text text-transparent leading-none text-[clamp(16px,4cqw,58px)] tabular-nums drop-shadow-[0_1px_1px_rgba(255,252,240,0.95)]"
+                  className="font-eb-garamond font-bold bg-gradient-to-b from-[#8f5714] via-[#4a2605] to-[#7a1c14] bg-clip-text text-transparent leading-none text-[clamp(18px,6.2cqw,38px)] @xl:text-[clamp(16px,4cqw,58px)] tabular-nums drop-shadow-[0_1px_1px_rgba(255,252,240,0.95)]"
                 >
                   {displayVal}
                 </span>
 
-                <span className="mt-[0.5cqw] px-[0.75cqw] py-[0.14cqw] rounded-full bg-gradient-to-r from-[#7a1c14] to-[#96241b] border border-[#e3b95c]/70 font-eb-garamond font-bold uppercase tracking-[0.18em] text-[#fff8e6] text-[clamp(5.5px,0.85cqw,12px)] shadow-xs">
+                <span className="mt-[1.2cqw] @xl:mt-[0.5cqw] px-[1.6cqw] @xl:px-[0.75cqw] py-[0.35cqw] @xl:py-[0.14cqw] rounded-full bg-gradient-to-r from-[#7a1c14] to-[#96241b] border border-[#e3b95c]/70 font-eb-garamond font-bold uppercase tracking-[0.14em] @xl:tracking-[0.18em] text-[#fff8e6] text-[clamp(6.5px,1.9cqw,11px)] @xl:text-[clamp(5.5px,0.85cqw,12px)] shadow-xs">
                   {unit.label}
                 </span>
               </div>
@@ -650,31 +615,38 @@ export default function TempleInvitationTemplate({
       </section>
 
       {/* =================================================================== */}
-      {/* 5. FULL RECTANGULAR PROGRAM BOX (2-SECOND AUTO-ROTATING SHOWCASE)   */}
+      {/* 5. FULL RECTANGULAR PROGRAM BOX (AUTO-ROTATING SHOWCASE)            */}
       {/* =================================================================== */}
-      <section className="relative w-full aspect-[1440/1439.24] overflow-hidden bg-[#f6e4bf]">
+      <section className="relative w-full aspect-[9/16] @xl:aspect-[1440/1439.24] overflow-hidden bg-[#f6e4bf]">
+        {/* Mobile Backdrop (9:16 ornate mandapam arch + full mobile program frame) */}
+        <img
+          src="/images/temple-invitation/program-bg-mobile.jpg"
+          alt="Wedding Mandap Program Backdrop"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none @xl:hidden"
+        />
+        {/* Desktop/Tablet Backdrop */}
         <img
           src="/images/temple-invitation/program-bg.png"
           alt="Wedding Mandap Program Backdrop"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          className="hidden @xl:block absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
 
         {/* Warm flickering diya glows */}
-        <div className="anim-flame-glow absolute left-[10%] bottom-[28%] w-[8cqw] h-[8cqw] rounded-full bg-amber-400/20 blur-xl pointer-events-none" />
-        <div className="anim-flame-glow absolute right-[10%] bottom-[28%] w-[8cqw] h-[8cqw] rounded-full bg-amber-400/20 blur-xl pointer-events-none" />
+        <div className="anim-flame-glow absolute left-[8%] @xl:left-[10%] bottom-[22%] @xl:bottom-[28%] w-[10cqw] @xl:w-[8cqw] h-[10cqw] @xl:h-[8cqw] rounded-full bg-amber-400/20 blur-xl pointer-events-none" />
+        <div className="anim-flame-glow absolute right-[8%] @xl:right-[10%] bottom-[22%] @xl:bottom-[28%] w-[10cqw] @xl:w-[8cqw] h-[10cqw] @xl:h-[8cqw] rounded-full bg-amber-400/20 blur-xl pointer-events-none" />
 
-        {/* Full Rectangular Ornate Frame (Measured inner bounds: left 20.8%, right 20.8%, top 44.2%, bottom 22.8%) */}
-        <div className="absolute left-[20.8%] right-[20.8%] top-[44.2%] bottom-[22.8%] z-10 flex flex-col justify-between p-[1.2cqw]">
-          {/* Top Bar: Heading + Program Selector Dots */}
-          <div className="flex items-center justify-between gap-[1cqw] pb-[0.75cqw] px-[0.6cqw] border-b border-[#b6863d]/40">
-            <div className="flex items-center gap-[0.8cqw]">
-              <span className="font-eb-garamond uppercase tracking-[0.22em] text-[#7a1c14] font-bold text-[clamp(7px,1.05cqw,15px)]">
+        {/* Full Rectangular Ornate Frame (Mobile: inside corner flourishes; Desktop: measured inner bounds) */}
+        <div className="absolute left-[17.2%] right-[17.2%] top-[35.8%] bottom-[24%] @xl:left-[20.8%] @xl:right-[20.8%] @xl:top-[44.2%] @xl:bottom-[22.8%] z-10 flex flex-col justify-between p-[1.8cqw] @xl:p-[1.2cqw]">
+          {/* Top Bar: Heading + Program Selector Pills */}
+          <div className="flex flex-col @xl:flex-row items-center justify-center @xl:justify-between gap-[1.2cqw] @xl:gap-[1cqw] pb-[1.4cqw] @xl:pb-[0.75cqw] px-[4.5cqw] @xl:px-[0.6cqw] border-b border-[#b6863d]/40">
+            <div className="flex items-center justify-center gap-[0.8cqw]">
+              <span className="font-eb-garamond uppercase tracking-[0.18em] @xl:tracking-[0.22em] text-[#7a1c14] font-bold text-[clamp(8px,2.2cqw,12px)] @xl:text-[clamp(7px,1.05cqw,15px)] whitespace-nowrap">
                 ✦ AUSPICIOUS PROGRAM ✦
               </span>
             </div>
 
             {timelineEvents.length > 1 && (
-              <div className="flex items-center gap-[0.45cqw]">
+              <div className="flex flex-wrap items-center justify-center gap-[1.2cqw] @xl:gap-[0.45cqw]">
                 {timelineEvents.map((evt, idx) => {
                   const isActive = idx === safeProgramIdx;
                   return (
@@ -682,7 +654,7 @@ export default function TempleInvitationTemplate({
                       key={evt.id}
                       type="button"
                       onClick={() => setActiveProgramIdx(idx)}
-                      className={`px-[0.75cqw] py-[0.18cqw] rounded-full font-eb-garamond font-bold uppercase tracking-[0.12em] text-[clamp(6px,0.85cqw,12px)] transition-all cursor-pointer ${
+                      className={`px-[2.4cqw] @xl:px-[0.75cqw] py-[0.45cqw] @xl:py-[0.18cqw] rounded-full font-eb-garamond font-bold uppercase tracking-[0.1em] @xl:tracking-[0.12em] text-[clamp(7.5px,1.9cqw,10.5px)] @xl:text-[clamp(6px,0.85cqw,12px)] transition-all cursor-pointer ${
                         isActive
                           ? "bg-[#7a1c14] text-[#fff8e6] border border-[#e3b95c] shadow-xs"
                           : "bg-[#f9e7be]/80 text-[#6e3f0e] border border-[#b6863d]/40 hover:bg-[#f2d699]"
@@ -697,7 +669,7 @@ export default function TempleInvitationTemplate({
           </div>
 
           {/* Full Rectangular Program Card with 4.5s Auto-Rotation */}
-          <div className="relative flex-1 w-full mt-[0.9cqw] rounded-[1cqw] overflow-hidden bg-gradient-to-br from-[#fffcf4]/90 via-[#fdf0d3]/85 to-[#f6dca4]/80 border border-[#c8963e]/65 shadow-[inset_0_1px_8px_rgba(255,255,255,0.9),0_8px_22px_rgba(92,46,8,0.14)]">
+          <div className="relative flex-1 min-h-0 w-full mt-[1.6cqw] @xl:mt-[0.9cqw] rounded-[2cqw] @xl:rounded-[1cqw] overflow-hidden bg-gradient-to-br from-[#fffcf4]/90 via-[#fdf0d3]/85 to-[#f6dca4]/80 border border-[#c8963e]/65 shadow-[inset_0_1px_8px_rgba(255,255,255,0.9),0_8px_22px_rgba(92,46,8,0.14)]">
             <AnimatePresence mode="wait">
               {activeEvent && (
                 <motion.div
@@ -706,10 +678,10 @@ export default function TempleInvitationTemplate({
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -18 }}
                   transition={{ duration: 0.45, ease: "easeInOut" }}
-                  className="w-full h-full grid grid-cols-12"
+                  className="w-full h-full flex flex-col @xl:grid @xl:grid-cols-12"
                 >
-                  {/* Left Venue Image Panel */}
-                  <div className="col-span-5 relative h-full overflow-hidden border-r border-[#c8963e]/50">
+                  {/* Venue Image Panel (Top Full-Width on Mobile, Left Split on Desktop) */}
+                  <div className="relative w-full h-[35%] @xl:h-full @xl:col-span-5 overflow-hidden border-b @xl:border-b-0 @xl:border-r border-[#c8963e]/50 shrink-0">
                     <motion.img
                       key={activeVenueImage}
                       initial={{ scale: 1.08 }}
@@ -720,33 +692,33 @@ export default function TempleInvitationTemplate({
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15 pointer-events-none" />
-                    <span className="absolute bottom-[0.8cqw] left-[0.8cqw] px-[0.7cqw] py-[0.2cqw] rounded-full bg-black/65 backdrop-blur-xs border border-[#e3b95c]/60 font-eb-garamond uppercase tracking-[0.16em] text-[#fde8b6] font-semibold text-[clamp(6px,0.85cqw,12px)]">
+                    <span className="absolute bottom-[1.2cqw] left-[1.2cqw] @xl:bottom-[0.8cqw] @xl:left-[0.8cqw] px-[1.8cqw] @xl:px-[0.7cqw] py-[0.3cqw] @xl:py-[0.2cqw] rounded-full bg-black/65 backdrop-blur-xs border border-[#e3b95c]/60 font-eb-garamond uppercase tracking-[0.16em] text-[#fde8b6] font-semibold text-[clamp(7.5px,1.9cqw,11px)] @xl:text-[clamp(6px,0.85cqw,12px)]">
                       {safeProgramIdx + 1} / {timelineEvents.length}
                     </span>
                   </div>
 
-                  {/* Right Program Details Panel */}
-                  <div className="col-span-7 h-full flex flex-col justify-between p-[1.6cqw] text-left">
+                  {/* Program Details Panel */}
+                  <div className="flex-1 min-h-0 @xl:col-span-7 @xl:h-full flex flex-col justify-between px-[2.4cqw] py-[1.8cqw] @xl:p-[1.6cqw] text-left">
                     <div>
-                      <div className="inline-flex items-center gap-[0.4cqw] px-[0.9cqw] py-[0.22cqw] rounded-full bg-[#7a1c14]/12 border border-[#b6863d]/45 text-[#7a1c14] font-eb-garamond font-bold uppercase tracking-[0.15em] text-[clamp(6.5px,0.95cqw,13px)]">
-                        <Clock className="w-[clamp(7px,0.95cqw,13px)] h-[clamp(7px,0.95cqw,13px)] shrink-0" />
+                      <div className="inline-flex items-center gap-[1cqw] @xl:gap-[0.4cqw] px-[2cqw] @xl:px-[0.9cqw] py-[0.35cqw] @xl:py-[0.22cqw] rounded-full bg-[#7a1c14]/12 border border-[#b6863d]/45 text-[#7a1c14] font-eb-garamond font-bold uppercase tracking-[0.12em] @xl:tracking-[0.15em] text-[clamp(7.5px,2cqw,10.5px)] @xl:text-[clamp(6.5px,0.95cqw,13px)]">
+                        <Clock className="w-[clamp(8px,2cqw,11px)] h-[clamp(8px,2cqw,11px)] @xl:w-[clamp(7px,0.95cqw,13px)] @xl:h-[clamp(7px,0.95cqw,13px)] shrink-0" />
                         <span suppressHydrationWarning>{activeEvent.time}</span>
                       </div>
 
-                      <h3 className="font-eb-garamond font-bold bg-gradient-to-b from-[#6e3f0e] via-[#4a2605] to-[#7a1c14] bg-clip-text text-transparent text-[clamp(14px,2.8cqw,40px)] leading-[1.1] mt-[0.65cqw]">
+                      <h3 className="font-eb-garamond font-bold bg-gradient-to-b from-[#6e3f0e] via-[#4a2605] to-[#7a1c14] bg-clip-text text-transparent text-[clamp(14px,4.1cqw,22px)] @xl:text-[clamp(14px,2.8cqw,40px)] leading-[1.06] mt-[0.8cqw] @xl:mt-[0.65cqw]">
                         {activeEvent.name}
                       </h3>
 
                       {activeEvent.description && (
-                        <p className="font-eb-garamond italic text-[#80591F] text-[clamp(8px,1.25cqw,18px)] leading-snug mt-[0.2cqw]">
+                        <p className="font-eb-garamond italic text-[#80591F] text-[clamp(8.5px,2.3cqw,12px)] @xl:text-[clamp(8px,1.25cqw,18px)] leading-tight mt-[0.3cqw] @xl:mt-[0.2cqw]">
                           {activeEvent.description}
                         </p>
                       )}
                     </div>
 
-                    {/* Center Ceremonial Note (2-3 lines filling the middle space gracefully) */}
-                    <div className="border-l-2 border-[#c8963e]/65 pl-[0.9cqw] py-[0.2cqw]">
-                      <p className="font-eb-garamond text-[#5a3918] text-[clamp(8px,1.22cqw,17px)] leading-[1.45] line-clamp-3">
+                    {/* Center Ceremonial Note */}
+                    <div className="border-l-2 border-[#c8963e]/65 pl-[1.6cqw] @xl:pl-[0.9cqw] py-[0.2cqw]">
+                      <p className="font-eb-garamond text-[#5a3918] text-[clamp(8px,2.2cqw,11.5px)] @xl:text-[clamp(8px,1.22cqw,17px)] leading-[1.3] @xl:leading-[1.45] line-clamp-2 @xl:line-clamp-3">
                         {activeEvent.name.toLowerCase().includes("reception")
                           ? "Celebrate our new beginning with an evening of warm blessings, joyous music, and a grand festive feast with family and friends."
                           : activeEvent.isMuhurtham
@@ -755,10 +727,10 @@ export default function TempleInvitationTemplate({
                       </p>
                     </div>
 
-                    <div className="space-y-[0.75cqw]">
-                      <div className="flex items-start gap-[0.45cqw] text-[#4a2c11]">
-                        <MapPin className="w-[clamp(9px,1.2cqw,17px)] h-[clamp(9px,1.2cqw,17px)] text-[#7a1c14] shrink-0 mt-[0.15cqw]" />
-                        <span className="font-eb-garamond font-semibold text-[clamp(8px,1.2cqw,17px)] leading-snug line-clamp-2">
+                    <div className="space-y-[1cqw] @xl:space-y-[0.75cqw]">
+                      <div className="flex items-center gap-[0.9cqw] @xl:gap-[0.45cqw] text-[#4a2c11]">
+                        <MapPin className="w-[clamp(9px,2.2cqw,12px)] h-[clamp(9px,2.2cqw,12px)] @xl:w-[clamp(9px,1.2cqw,17px)] @xl:h-[clamp(9px,1.2cqw,17px)] text-[#7a1c14] shrink-0" />
+                        <span className="font-eb-garamond font-semibold text-[clamp(8px,2.15cqw,11.5px)] @xl:text-[clamp(8px,1.2cqw,17px)] leading-tight line-clamp-1 @xl:line-clamp-2">
                           {activeEvent.venue}
                         </span>
                       </div>
@@ -767,9 +739,9 @@ export default function TempleInvitationTemplate({
                         href={activeEventMapUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-[0.45cqw] px-[1.4cqw] py-[0.5cqw] rounded-full bg-gradient-to-r from-[#7a1c14] via-[#96241b] to-[#7a1c14] hover:brightness-110 active:scale-[0.97] text-[#fff8e6] border border-[#e3b95c] shadow-[0_4px_12px_rgba(122,28,20,0.32)] font-eb-garamond font-bold uppercase tracking-[0.14em] text-[clamp(6.5px,0.95cqw,13px)] transition-all cursor-pointer"
+                        className="inline-flex items-center justify-center gap-[1cqw] @xl:gap-[0.45cqw] px-[2.8cqw] @xl:px-[1.4cqw] py-[0.9cqw] @xl:py-[0.5cqw] rounded-full bg-gradient-to-r from-[#7a1c14] via-[#96241b] to-[#7a1c14] hover:brightness-110 active:scale-[0.97] text-[#fff8e6] border border-[#e3b95c] shadow-[0_4px_12px_rgba(122,28,20,0.32)] font-eb-garamond font-bold uppercase tracking-[0.14em] text-[clamp(7.5px,1.95cqw,10.5px)] @xl:text-[clamp(6.5px,0.95cqw,13px)] transition-all cursor-pointer"
                       >
-                        <Navigation className="w-[clamp(7px,0.95cqw,13px)] h-[clamp(7px,0.95cqw,13px)] text-[#fde8b6] shrink-0" />
+                        <Navigation className="w-[clamp(8px,1.95cqw,10.5px)] h-[clamp(8px,1.95cqw,10.5px)] @xl:w-[clamp(7px,0.95cqw,13px)] @xl:h-[clamp(7px,0.95cqw,13px)] text-[#fde8b6] shrink-0" />
                         <span>Get Directions</span>
                       </a>
                     </div>
@@ -795,20 +767,20 @@ export default function TempleInvitationTemplate({
         </div>
 
         {/* Bottom Wide Pill Banner (Synced Venue & Quick Maps Link) */}
-        <div className="absolute left-[28%] right-[28%] top-[85%] bottom-[7.5%] z-10 flex items-center justify-center text-center px-[1.5cqw]">
+        <div className="absolute left-[20.5%] right-[20.5%] top-[83.8%] bottom-[10.2%] @xl:left-[28%] @xl:right-[28%] @xl:top-[85%] @xl:bottom-[7.5%] z-10 flex items-center justify-center text-center px-[2.4cqw] @xl:px-[1.5cqw]">
           <a
             href={activeEventMapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-[0.7cqw] max-w-full text-[#4a2605] hover:text-[#7a1c14] transition-colors cursor-pointer"
+            className="group inline-flex items-center justify-center gap-[1.2cqw] @xl:gap-[0.7cqw] max-w-full text-[#4a2605] hover:text-[#7a1c14] transition-colors cursor-pointer"
             title="Open Venue in Google Maps"
           >
-            <MapPin className="w-[clamp(10px,1.45cqw,20px)] h-[clamp(10px,1.45cqw,20px)] text-[#7a1c14] shrink-0" />
-            <span className="font-eb-garamond font-semibold text-[clamp(8px,1.32cqw,19px)] leading-tight line-clamp-1 truncate">
+            <MapPin className="w-[clamp(10px,2.8cqw,15px)] h-[clamp(10px,2.8cqw,15px)] @xl:w-[clamp(10px,1.45cqw,20px)] @xl:h-[clamp(10px,1.45cqw,20px)] text-[#7a1c14] shrink-0" />
+            <span className="font-eb-garamond font-semibold text-[clamp(9px,2.5cqw,14px)] @xl:text-[clamp(8px,1.32cqw,19px)] leading-tight line-clamp-1 truncate">
               {activeEvent?.venue || weddingVenue}
             </span>
-            <span className="shrink-0 inline-flex items-center gap-[0.25cqw] px-[0.75cqw] py-[0.18cqw] rounded-full bg-[#7a1c14] group-hover:bg-[#5c130d] text-[#fff8e6] font-eb-garamond font-semibold uppercase tracking-[0.14em] text-[clamp(6px,0.85cqw,12px)] transition-colors">
-              <Navigation className="w-[clamp(6px,0.8cqw,11px)] h-[clamp(6px,0.8cqw,11px)]" />
+            <span className="shrink-0 inline-flex items-center gap-[0.6cqw] @xl:gap-[0.25cqw] px-[1.8cqw] @xl:px-[0.75cqw] py-[0.4cqw] @xl:py-[0.18cqw] rounded-full bg-[#7a1c14] group-hover:bg-[#5c130d] text-[#fff8e6] font-eb-garamond font-semibold uppercase tracking-[0.14em] text-[clamp(7px,1.8cqw,10px)] @xl:text-[clamp(6px,0.85cqw,12px)] transition-colors">
+              <Navigation className="w-[clamp(7px,1.8cqw,10px)] h-[clamp(7px,1.8cqw,10px)] @xl:w-[clamp(6px,0.8cqw,11px)] @xl:h-[clamp(6px,0.8cqw,11px)]" />
               MAPS
             </span>
           </a>
@@ -837,7 +809,7 @@ export default function TempleInvitationTemplate({
               transition={{ duration: 0.5, delay: idx * 0.04 }}
               whileHover={{ scale: 1.05, zIndex: 20 }}
               onClick={() => setLightboxPhoto(photoUrl)}
-              className={`absolute ${insetClass} bg-white p-[0.7cqw] shadow-[0_8px_22px_rgba(82,55,31,0.22)] ring-1 ring-[#d7bd89]/60 overflow-hidden cursor-pointer focus:outline-none`}
+              className={`absolute ${insetClass} bg-white p-[2.5px] @xl:p-[0.7cqw] shadow-[0_8px_22px_rgba(82,55,31,0.22)] ring-1 ring-[#d7bd89]/60 overflow-hidden cursor-pointer focus:outline-none`}
               aria-label={`View gallery photo ${idx + 1}`}
             >
               <img
@@ -848,6 +820,12 @@ export default function TempleInvitationTemplate({
             </motion.button>
           );
         })}
+
+        <div className="absolute bottom-3 inset-x-0 flex justify-center pointer-events-none @xl:hidden">
+          <span className="px-3 py-1 rounded-full bg-[#fffaf0]/90 border border-[#c8963e]/70 text-[#7a1c14] font-eb-garamond font-bold uppercase tracking-[0.18em] text-[10px] shadow-xs">
+            ✦ TAP ANY PHOTO TO VIEW ✦
+          </span>
+        </div>
       </section>
 
       {/* =================================================================== */}
@@ -963,7 +941,7 @@ export default function TempleInvitationTemplate({
                   <span className="font-eb-garamond font-medium text-[#52371f] text-[clamp(17px,1.5cqw,20px)] leading-[1.2]">
                     Will you be attending?
                   </span>
-                  <div className="grid grid-cols-2 gap-[10px] @md:gap-[16px]">
+                  <div className="grid grid-cols-1 @md:grid-cols-2 gap-[10px] @md:gap-[16px]">
                     <button
                       type="button"
                       onClick={() => setAttendance("yes")}

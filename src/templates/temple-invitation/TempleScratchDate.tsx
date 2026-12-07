@@ -299,7 +299,8 @@ export default function TempleScratchDate({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full flex flex-col items-center justify-center text-center px-[1.4cqw] overflow-hidden rounded-[0.8cqw]"
+      style={{ containerType: "inline-size" }}
+      className="@container relative w-full h-full flex flex-col items-center justify-center text-center px-[4.5cqw] overflow-hidden rounded-[2.5cqw]"
     >
       {/* REVEALED ROYAL SAVE-THE-DATE PLAQUE */}
       <motion.div
@@ -307,28 +308,28 @@ export default function TempleScratchDate({
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="relative z-10 w-full flex flex-col items-center justify-center"
       >
-        <span className="font-eb-garamond uppercase tracking-[0.26em] text-[#7a1c14] font-bold text-[clamp(7px,1.15cqw,16px)]">
+        <span className="font-eb-garamond uppercase tracking-[0.24em] text-[#7a1c14] font-bold text-[clamp(9px,3.5cqw,16px)]">
           ✦ SAVE THE DATE ✦
         </span>
 
-        <div className="flex items-center justify-center gap-[0.8cqw] my-[0.55cqw] w-[62%]">
+        <div className="flex items-center justify-center gap-[2.5cqw] my-[1.2cqw] w-[66%]">
           <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b6863d] to-transparent" />
-          <Sparkles className="w-[clamp(9px,1.2cqw,16px)] h-[clamp(9px,1.2cqw,16px)] text-[#8a5514]" />
+          <Sparkles className="w-[clamp(10px,3.5cqw,16px)] h-[clamp(10px,3.5cqw,16px)] text-[#8a5514]" />
           <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#b6863d] to-transparent" />
         </div>
 
         <p
           suppressHydrationWarning
-          className="font-eb-garamond font-semibold tracking-[0.18em] text-[#52371F] uppercase text-[clamp(8px,1.3cqw,19px)]"
+          className="font-eb-garamond font-semibold tracking-[0.16em] text-[#52371F] uppercase text-[clamp(9.5px,3.9cqw,19px)]"
         >
           {weekday} · {month}
         </p>
 
-        <div className="relative flex items-center justify-center my-[0.15cqw]">
-          <div className="absolute w-[8.5cqw] h-[8.5cqw] rounded-full bg-[#f5cb6e]/40 blur-lg pointer-events-none" />
+        <div className="relative flex items-center justify-center my-[0.3cqw]">
+          <div className="absolute w-[24cqw] h-[24cqw] rounded-full bg-[#f5cb6e]/40 blur-lg pointer-events-none" />
           <p
             suppressHydrationWarning
-            className="relative font-eb-garamond font-bold bg-gradient-to-b from-[#8f5714] via-[#4a2605] to-[#7a1c14] bg-clip-text text-transparent leading-none text-[clamp(28px,6.8cqw,96px)] drop-shadow-[0_2px_1px_rgba(255,250,235,0.9)]"
+            className="relative font-eb-garamond font-bold bg-gradient-to-b from-[#8f5714] via-[#4a2605] to-[#7a1c14] bg-clip-text text-transparent leading-none text-[clamp(30px,18.5cqw,96px)] drop-shadow-[0_2px_1px_rgba(255,250,235,0.9)]"
           >
             {String(day).padStart(2, "0")}
           </p>
@@ -336,13 +337,13 @@ export default function TempleScratchDate({
 
         <p
           suppressHydrationWarning
-          className="font-eb-garamond font-bold tracking-[0.24em] text-[#80591F] text-[clamp(9px,1.5cqw,22px)]"
+          className="font-eb-garamond font-bold tracking-[0.22em] text-[#80591F] text-[clamp(10.5px,4.5cqw,22px)]"
         >
           {year}
         </p>
 
-        <div className="mt-[0.7cqw] inline-flex items-center justify-center gap-[0.45cqw] px-[1.2cqw] py-[0.3cqw] rounded-full bg-[#f9e7be]/85 border border-[#b6863d]/60 text-[#4a2c11] font-semibold text-[clamp(7.5px,1.1cqw,15px)]">
-          <Clock className="w-[clamp(8px,1cqw,14px)] h-[clamp(8px,1cqw,14px)] text-[#7a1c14] shrink-0" />
+        <div className="mt-[1.4cqw] inline-flex items-center justify-center gap-[1.4cqw] px-[3.6cqw] py-[0.8cqw] rounded-full bg-[#f9e7be]/85 border border-[#b6863d]/60 text-[#4a2c11] font-semibold text-[clamp(9px,3.2cqw,15px)]">
+          <Clock className="w-[clamp(9px,3.1cqw,14px)] h-[clamp(9px,3.1cqw,14px)] text-[#7a1c14] shrink-0" />
           <span suppressHydrationWarning>Muhurtham · {time}</span>
         </div>
 
@@ -351,9 +352,9 @@ export default function TempleScratchDate({
           href={calendarUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-[0.95cqw] inline-flex items-center justify-center gap-[0.55cqw] px-[1.6cqw] py-[0.55cqw] rounded-full bg-gradient-to-r from-[#7a1c14] via-[#96241b] to-[#7a1c14] hover:brightness-110 active:scale-[0.97] text-[#fff8e6] border border-[#e3b95c] shadow-[0_6px_16px_rgba(122,28,20,0.38)] font-eb-garamond font-bold uppercase tracking-[0.14em] text-[clamp(7px,1.02cqw,14px)] transition-all cursor-pointer"
+          className="mt-[1.8cqw] inline-flex items-center justify-center gap-[1.6cqw] px-[5cqw] py-[1.4cqw] rounded-full bg-gradient-to-r from-[#7a1c14] via-[#96241b] to-[#7a1c14] hover:brightness-110 active:scale-[0.97] text-[#fff8e6] border border-[#e3b95c] shadow-[0_6px_16px_rgba(122,28,20,0.38)] font-eb-garamond font-bold uppercase tracking-[0.14em] text-[clamp(9px,3.1cqw,14px)] transition-all cursor-pointer"
         >
-          <Calendar className="w-[clamp(8px,1.05cqw,14px)] h-[clamp(8px,1.05cqw,14px)] text-[#fde8b6] shrink-0" />
+          <Calendar className="w-[clamp(9px,3.1cqw,14px)] h-[clamp(9px,3.1cqw,14px)] text-[#fde8b6] shrink-0" />
           <span>Add to Calendar</span>
         </a>
       </motion.div>
@@ -364,7 +365,7 @@ export default function TempleScratchDate({
           <motion.div
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="absolute inset-[2%] z-20 rounded-[0.7cqw] overflow-hidden shadow-[0_10px_28px_rgba(92,46,8,0.32)] ring-1 ring-[#fff6d6]/70"
+            className="absolute inset-[2%] z-20 rounded-[2.2cqw] overflow-hidden shadow-[0_10px_28px_rgba(92,46,8,0.32)] ring-1 ring-[#fff6d6]/70"
           >
             <canvas
               ref={scratchCanvasRef}
@@ -402,7 +403,7 @@ export default function TempleScratchDate({
             <button
               type="button"
               onClick={triggerCelebrationReveal}
-              className="absolute bottom-[6%] left-1/2 -translate-x-1/2 px-[1cqw] py-[0.25cqw] rounded-full bg-[#4d2606]/80 hover:bg-[#4d2606] text-[#fff6d6] font-eb-garamond uppercase tracking-[0.14em] text-[clamp(6px,0.8cqw,11px)] border border-[#f5d061]/50 shadow-sm cursor-pointer transition-colors whitespace-nowrap"
+              className="absolute bottom-[6%] left-1/2 -translate-x-1/2 px-[3.5cqw] py-[1cqw] rounded-full bg-[#4d2606]/85 hover:bg-[#4d2606] text-[#fff6d6] font-eb-garamond uppercase tracking-[0.14em] text-[clamp(8.5px,2.5cqw,12px)] border border-[#f5d061]/60 shadow-sm cursor-pointer transition-colors whitespace-nowrap"
             >
               Tap to Reveal
             </button>

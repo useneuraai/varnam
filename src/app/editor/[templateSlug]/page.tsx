@@ -70,6 +70,22 @@ const SLIDESHOW_PRESETS = [
   { label: "Minimalist Wedding Set", value: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600, https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=600" }
 ];
 
+function toLocalDateTimeInput(val?: string | null): string {
+  if (!val) return "";
+  try {
+    const d = new Date(val);
+    if (isNaN(d.getTime())) return "";
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+  } catch {
+    return "";
+  }
+}
+
 function extractTemplateData(invitation: any, templateSlug: string): TemplateData {
   const defaults = getDefaultTemplateData(templateSlug);
   if (!invitation) return getEmptyTemplateData(templateSlug);
@@ -127,6 +143,8 @@ function EditorPageContent() {
 
   const templateSlug = typeof params?.templateSlug === "string" ? params.templateSlug : "";
   const template = getTemplateBySlug(templateSlug);
+  const isPremiumTemplate =
+    template?.category?.toLowerCase() === "premium" || templateSlug === "temple-invitation";
 
   const [formData, setFormData] = useState<TemplateData | null>(null);
   const [isDraftLoaded, setIsDraftLoaded] = useState<boolean>(!editSlug);
@@ -294,6 +312,7 @@ function EditorPageContent() {
   // Step 3: Program timeline schedule modal state
   const [showAddProgramModal, setShowAddProgramModal] = useState(false);
   const [newProgramName, setNewProgramName] = useState("");
+  const [newProgramSubtitle, setNewProgramSubtitle] = useState("");
   const [newProgramDate, setNewProgramDate] = useState("");
   const [newProgramTime, setNewProgramTime] = useState("");
   const [newProgramVenue, setNewProgramVenue] = useState("");
@@ -422,6 +441,7 @@ function EditorPageContent() {
     const newProg: TimelineEvent = {
       id: `evt-${Date.now()}`,
       title,
+      subtitle: newProgramSubtitle.trim(),
       date,
       time,
       venue,
@@ -430,6 +450,7 @@ function EditorPageContent() {
     savePrograms([...currentPrograms, newProg]);
 
     setNewProgramName("");
+    setNewProgramSubtitle("");
     setNewProgramDate("");
     setNewProgramTime("");
     setNewProgramVenue("");
@@ -751,7 +772,7 @@ function EditorPageContent() {
   const flushSave = async (force: boolean = false) => {
     if (!user || isArchived || !isDraftLoaded || isDraftDeletedRef.current) return;
     const currentData = formDataRef.current;
-    if (!currentData || (!force && !currentData.bride_name && !currentData.groom_name && !currentData.wedding_venue)) {
+    if (!currentData || (!force && !hasUnsavedChangesRef.current && !currentData.bride_name && !currentData.groom_name && !currentData.wedding_venue)) {
       return;
     }
 
@@ -873,11 +894,11 @@ function EditorPageContent() {
     }
   };
 
-  // Debounced autosave to database (500–1000ms debounce per spec)
+  // Debounced autosave to database (800ms debounce on any unsaved change)
   useEffect(() => {
     if (!user || !formData || isArchived || !isDraftLoaded || isDraftDeletedRef.current) return;
 
-    if (!formData.bride_name && !formData.groom_name && !formData.wedding_venue) {
+    if (!hasUnsavedChangesRef.current && !formData.bride_name && !formData.groom_name && !formData.wedding_venue) {
       return;
     }
 
@@ -1028,7 +1049,11 @@ function EditorPageContent() {
   };
 
   // Asset upload with Supabase Storage integration
-  const handleFileUpload = async (fieldId: string, e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (
+    fieldId: string,
+    e: React.ChangeEvent<HTMLInputElement>,
+    appendCommaSeparated: boolean = false
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -1036,6 +1061,19 @@ function EditorPageContent() {
       alert("File size exceeds 5MB limit. Please upload a smaller image.");
       return;
     }
+
+    const applyUploadedValue = (urlOrData: string) => {
+      if (appendCommaSeparated) {
+        const cur = (formDataRef.current?.[fieldId] || "").trim();
+        const isDefaultUnsplash =
+          cur ===
+          "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&q=80&w=900";
+        const nextList = cur && !isDefaultUnsplash ? `${cur}, ${urlOrData}` : urlOrData;
+        handleInputChange(fieldId, nextList);
+      } else {
+        handleInputChange(fieldId, urlOrData);
+      }
+    };
 
     try {
       setIsAutosaving(true);
@@ -1070,7 +1108,7 @@ function EditorPageContent() {
       if (res.ok) {
         const data = await res.json();
         if (data.url) {
-          handleInputChange(fieldId, data.url);
+          applyUploadedValue(data.url);
           setSaveStatus("saved");
         }
       } else {
@@ -1078,7 +1116,7 @@ function EditorPageContent() {
         const reader = new FileReader();
         reader.onload = (event) => {
           const base64 = event.target?.result as string;
-          handleInputChange(fieldId, base64);
+          applyUploadedValue(base64);
         };
         reader.readAsDataURL(file);
       }
@@ -1087,11 +1125,12 @@ function EditorPageContent() {
       const reader = new FileReader();
       reader.onload = (event) => {
         const base64 = event.target?.result as string;
-        handleInputChange(fieldId, base64);
+        applyUploadedValue(base64);
       };
       reader.readAsDataURL(file);
     } finally {
       setIsAutosaving(false);
+      e.target.value = "";
     }
   };
 
@@ -1455,19 +1494,6 @@ function EditorPageContent() {
         </button>
 
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          {/* Manual Save Draft Button */}
-          <button
-            type="button"
-            id="manual-save-draft-btn"
-            onClick={() => flushSave(true)}
-            disabled={isAutosaving}
-            className="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl border border-[#eed57c]/60 hover:border-[#b3811b] bg-white/80 hover:bg-[#fffbf0] text-[#8a725d] hover:text-[#b3811b] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
-            title="Save changes now"
-          >
-            <Save className={`w-3.5 h-3.5 ${isAutosaving ? "animate-spin" : ""}`} />
-            <span className="hidden sm:inline">Save Draft</span>
-          </button>
-
           {/* Delete Draft Button (ONLY for unpaid draft) */}
           {!isEditMode && (editSlug || draftSlug) && (
             <button
@@ -1708,7 +1734,7 @@ function EditorPageContent() {
                         >
                           <input
                             type="datetime-local"
-                            value={formData?.wedding_date ? new Date(formData.wedding_date).toISOString().slice(0, 16) : ""}
+                            value={toLocalDateTimeInput(formData?.wedding_date)}
                             onChange={(e) => {
                               const iso = e.target.value ? new Date(e.target.value).toISOString() : "";
                               handleInputChange("wedding_date", iso);
@@ -1736,56 +1762,58 @@ function EditorPageContent() {
                     </div>
                   </div>
 
-                  {/* Reception Feast */}
-                  <div className="p-4 bg-[#fffdfa] border border-[#eed57c]/30 rounded-2xl shadow-xs space-y-4">
-                    <div className="flex items-center gap-2 border-b border-[#eed57c]/20 pb-2">
-                      <Sparkles className="w-4 h-4 text-[#b3811b]" />
-                      <h3 className="font-montserrat text-xs tracking-wider uppercase font-bold text-[#8a725d]">
-                        {getAdjustedFieldLabel("reception_date", "Reception Feast & Celebration")}
-                      </h3>
-                    </div>
-                    <div className="space-y-4">
-                      <div>
-                        <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
-                          {getAdjustedFieldLabel("reception_date", "Reception Date & Time")}
-                        </label>
-                        <div
-                          onClick={(e) => {
-                            const input = e.currentTarget.querySelector("input");
-                            if (input) {
-                              try { input.showPicker(); } catch {}
-                            }
-                          }}
-                          className="w-full relative group cursor-pointer"
-                        >
-                          <input
-                            type="datetime-local"
-                            value={formData?.reception_date ? new Date(formData.reception_date).toISOString().slice(0, 16) : ""}
-                            onChange={(e) => {
-                              const iso = e.target.value ? new Date(e.target.value).toISOString() : "";
-                              handleInputChange("reception_date", iso);
+                  {/* Reception Feast (Classic Templates Only — Premium manages all events in Step 3 Schedule) */}
+                  {!isPremiumTemplate && (
+                    <div className="p-4 bg-[#fffdfa] border border-[#eed57c]/30 rounded-2xl shadow-xs space-y-4">
+                      <div className="flex items-center gap-2 border-b border-[#eed57c]/20 pb-2">
+                        <Sparkles className="w-4 h-4 text-[#b3811b]" />
+                        <h3 className="font-montserrat text-xs tracking-wider uppercase font-bold text-[#8a725d]">
+                          {getAdjustedFieldLabel("reception_date", "Reception Feast & Celebration")}
+                        </h3>
+                      </div>
+                      <div className="space-y-4">
+                        <div>
+                          <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                            {getAdjustedFieldLabel("reception_date", "Reception Date & Time")}
+                          </label>
+                          <div
+                            onClick={(e) => {
+                              const input = e.currentTarget.querySelector("input");
+                              if (input) {
+                                try { input.showPicker(); } catch {}
+                              }
                             }}
-                            className="w-full bg-white border border-neutral-200 group-hover:border-neutral-300 text-neutral-800 px-4 py-2.5 pr-10 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs cursor-pointer"
-                          />
-                          <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#b3811b] pointer-events-none">
-                            <Calendar className="w-4 h-4" />
+                            className="w-full relative group cursor-pointer"
+                          >
+                            <input
+                              type="datetime-local"
+                              value={toLocalDateTimeInput(formData?.reception_date)}
+                              onChange={(e) => {
+                                const iso = e.target.value ? new Date(e.target.value).toISOString() : "";
+                                handleInputChange("reception_date", iso);
+                              }}
+                              className="w-full bg-white border border-neutral-200 group-hover:border-neutral-300 text-neutral-800 px-4 py-2.5 pr-10 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs cursor-pointer"
+                            />
+                            <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#b3811b] pointer-events-none">
+                              <Calendar className="w-4 h-4" />
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      <div>
-                        <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
-                          {getAdjustedFieldLabel("reception_venue", "Reception Venue Address")}
-                        </label>
-                        <textarea
-                          rows={3}
-                          value={formData?.reception_venue || ""}
-                          onChange={(e) => handleInputChange("reception_venue", e.target.value)}
-                          placeholder={templateDefaults.reception_venue || "e.g. Grand Ballroom, The Leela Palace, Chennai"}
-                          className="w-full bg-white border border-neutral-200 text-neutral-800 px-4 py-2.5 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400"
-                        />
+                        <div>
+                          <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                            {getAdjustedFieldLabel("reception_venue", "Reception Venue Address")}
+                          </label>
+                          <textarea
+                            rows={3}
+                            value={formData?.reception_venue || ""}
+                            onChange={(e) => handleInputChange("reception_venue", e.target.value)}
+                            placeholder={templateDefaults.reception_venue || "e.g. Grand Ballroom, The Leela Palace, Chennai"}
+                            className="w-full bg-white border border-neutral-200 text-neutral-800 px-4 py-2.5 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400"
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Venue Map & Location */}
                   <div className="p-4 border border-[#eed57c]/30 bg-[#fffdfa] rounded-2xl shadow-xs space-y-3">
@@ -1828,6 +1856,7 @@ function EditorPageContent() {
                       type="button"
                       onClick={() => {
                         setNewProgramName("");
+                        setNewProgramSubtitle("");
                         setNewProgramDate(toYMD(formData?.wedding_date || templateDefaults.wedding_date));
                         setNewProgramTime("18:00");
                         setNewProgramVenue(formData?.wedding_venue || "");
@@ -1928,6 +1957,21 @@ function EditorPageContent() {
                                 />
                               </div>
 
+                              {isPremiumTemplate && (
+                                <div>
+                                  <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                    Ceremony Subtitle (Optional)
+                                  </label>
+                                  <input
+                                    type="text"
+                                    value={prog.subtitle || ""}
+                                    onChange={(e) => handleUpdateProgram(idx, "subtitle", e.target.value)}
+                                    placeholder="e.g. Sacred Muhurtham & Vows"
+                                    className="w-full bg-white border border-neutral-200 text-neutral-800 px-3 sm:px-3.5 py-2 text-xs rounded-xl focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs placeholder-neutral-400"
+                                  />
+                                </div>
+                              )}
+
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                                 <div>
                                   <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
@@ -1977,6 +2021,7 @@ function EditorPageContent() {
                     type="button"
                     onClick={() => {
                       setNewProgramName("");
+                      setNewProgramSubtitle("");
                       setNewProgramDate(toYMD(formData?.wedding_date || templateDefaults.wedding_date));
                       setNewProgramTime("18:00");
                       setNewProgramVenue(formData?.wedding_venue || "");
@@ -2070,6 +2115,21 @@ function EditorPageContent() {
                               className="w-full bg-neutral-50/50 border border-neutral-200 text-neutral-800 px-3.5 py-2.5 min-h-[42px] text-xs rounded-xl focus:bg-white focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs"
                             />
                           </div>
+
+                          {isPremiumTemplate && (
+                            <div>
+                              <label className="font-montserrat text-[10px] tracking-widest uppercase text-[#8a725d] font-bold block mb-1">
+                                Ceremony Subtitle (Optional)
+                              </label>
+                              <input
+                                type="text"
+                                placeholder="e.g. Sacred Muhurtham & Vows"
+                                value={newProgramSubtitle}
+                                onChange={(e) => setNewProgramSubtitle(e.target.value)}
+                                className="w-full bg-neutral-50/50 border border-neutral-200 text-neutral-800 px-3.5 py-2.5 min-h-[42px] text-xs rounded-xl focus:bg-white focus:border-[#b3811b] focus:outline-none focus:ring-1 focus:ring-[#b3811b]/30 shadow-xs"
+                              />
+                            </div>
+                          )}
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                             <div>
@@ -2185,7 +2245,7 @@ function EditorPageContent() {
                       >
                         {SLIDESHOW_PRESETS.map((p) => (
                           <option key={p.value} value={p.value} className="bg-white text-neutral-800">
-                            {p.label}
+                            {isPremiumTemplate && p.value === "" ? "Default Temple Artwork Set" : p.label}
                           </option>
                         ))}
                       </select>
@@ -2199,29 +2259,17 @@ function EditorPageContent() {
                           <input
                             type="file"
                             accept="image/*"
-                            onChange={(e) => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                const reader = new FileReader();
-                                reader.onload = (event) => {
-                                  const base64 = event.target?.result as string;
-                                  const cur = formData?.slideshow_images || "";
-                                  const newList = cur ? `${cur}, ${base64}` : base64;
-                                  handleInputChange("slideshow_images", newList);
-                                };
-                                reader.readAsDataURL(file);
-                              }
-                            }}
+                            onChange={(e) => handleFileUpload("slideshow_images", e, true)}
                             className="absolute inset-0 opacity-0 cursor-pointer w-full"
                           />
                         </div>
                         {formData?.slideshow_images && (
                           <div className="flex justify-between items-center text-[10px] text-[#8a725d]/70 font-semibold px-1">
-                            <span>{formData.slideshow_images.split(/,(?=\s*(?:https?:|data:))/i).filter(Boolean).length} Images Loaded</span>
+                            <span>{formData.slideshow_images.split(/,(?=\s*(?:https?:|data:|\/))/i).filter(Boolean).length} Images Loaded</span>
                             <button
                               type="button"
                               onClick={() => handleInputChange("slideshow_images", "")}
-                              className="text-red-400 hover:text-red-500 font-bold"
+                              className="text-red-400 hover:text-red-500 font-bold cursor-pointer"
                             >
                               CLEAR
                             </button>
@@ -2347,17 +2395,23 @@ function EditorPageContent() {
                             : "—"}
                         </span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-neutral-500 font-medium">Reception Date:</span>
-                        <span className="font-semibold text-neutral-800">
-                          {formData?.reception_date
-                            ? new Date(formData.reception_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
-                            : "Same Day Evening"}
+                      {!isPremiumTemplate && (
+                        <div className="flex justify-between">
+                          <span className="text-neutral-500 font-medium">Reception Date:</span>
+                          <span className="font-semibold text-neutral-800">
+                            {formData?.reception_date
+                              ? new Date(formData.reception_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+                              : "Same Day Evening"}
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex justify-between gap-2">
+                        <span className="text-neutral-500 font-medium shrink-0">Programs Configured:</span>
+                        <span className="font-bold text-[#b3811b] text-right truncate">
+                          {currentPrograms.length > 0
+                            ? `${currentPrograms.length} (${currentPrograms.map((p) => p.title).filter(Boolean).join(", ")})`
+                            : "Wedding & Reception Included"}
                         </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-neutral-500 font-medium">Programs Configured:</span>
-                        <span className="font-bold text-[#b3811b]">Wedding & Reception Included</span>
                       </div>
                     </div>
                   </div>

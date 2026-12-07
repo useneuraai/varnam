@@ -36,13 +36,17 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
 
   const getRsvpToken = () => {
     if (typeof window === "undefined") return "";
-    const key = `varnam_rsvp_token_${invitation.slug}`;
-    let token = localStorage.getItem(key);
-    if (!token) {
-      token = `tok_${Math.random().toString(36).substring(2, 10)}_${Date.now()}`;
-      localStorage.setItem(key, token);
+    try {
+      const key = `varnam_rsvp_token_${invitation.slug}`;
+      let token = localStorage.getItem(key);
+      if (!token) {
+        token = `tok_${Math.random().toString(36).substring(2, 10)}_${Date.now()}`;
+        localStorage.setItem(key, token);
+      }
+      return token;
+    } catch {
+      return "";
     }
-    return token;
   };
 
   const fetchWishes = async () => {
@@ -97,7 +101,8 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
           setRsvpCompleted(false);
         }, 3000);
       } else {
-        alert("Failed to submit RSVP. Please try again.");
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.message || "Failed to submit RSVP. Please try again.");
       }
     } catch (err) {
       console.error(err);
@@ -176,14 +181,16 @@ export default function InviteClient({ invitation }: { invitation: InvitationRec
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-2 pb-2 border-b border-gold-500/10">
                       <span className="font-cinzel text-xs font-bold text-gold-300 uppercase tracking-wide truncate max-w-[70%]">
-                        {item.name}
+                        {item.guest_name || item.name || "Guest"}
                       </span>
                       <span className="px-1.5 py-0.5 bg-gold-500/10 border border-gold-500/20 text-gold-400 font-montserrat text-[7px] tracking-widest uppercase font-bold">
-                        {item.attendance === "yes" ? "ATTENDING" : "DECLINED"}
+                        {item.attendance_status === "not_attending" || item.attendance === "no"
+                          ? "DECLINED"
+                          : "ATTENDING"}
                       </span>
                     </div>
                     <p className="font-serif text-xs text-gold-100/80 leading-relaxed italic whitespace-pre-line mb-4">
-                      "{item.wishes || "Wishing you both a lifetime of happiness!"}"
+                      "{item.wishes || item.message || "Wishing you both a lifetime of happiness!"}"
                     </p>
                   </div>
                   <span className="text-[8px] text-gold-500/40 font-montserrat text-right block">

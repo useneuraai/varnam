@@ -345,6 +345,36 @@ export function sanitizePayloadForDatabase(payload: Record<string, any>): Record
   return sanitized;
 }
 
+function extractMissingColumn(error: any): string | null {
+  const msg = String(error?.message || error?.details || error?.hint || "");
+  const pgrstMatch = msg.match(/Could not find the '([^']+)' column/i);
+  if (pgrstMatch) return pgrstMatch[1];
+  const pgMatch = msg.match(/column\s+"([^"]+)"(?:\s+of\s+relation\s+"[^"]+")?\s+does\s+not\s+exist/i);
+  if (pgMatch) return pgMatch[1];
+  const pgDotMatch = msg.match(/column\s+[a-zA-Z0-9_]+\.([a-zA-Z0-9_]+)\s+does\s+not\s+exist/i);
+  if (pgDotMatch) return pgDotMatch[1];
+  return null;
+}
+
+async function runInvitationWriteWithFallback(
+  exec: (payload: Record<string, any>) => PromiseLike<{ data: any; error: any }>,
+  initialPayload: Record<string, any>
+) {
+  const payload = { ...initialPayload };
+  let lastError: any = null;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const { data, error } = await exec(payload);
+    if (!error) return data;
+    lastError = error;
+    const missingCol = extractMissingColumn(error);
+    if (!missingCol || !(missingCol in payload) || missingCol === "slug" || missingCol === "content_json") {
+      throw error;
+    }
+    delete payload[missingCol];
+  }
+  throw lastError;
+}
+
 export async function saveInvitation(record: InvitationRecord): Promise<InvitationRecord> {
   const content_json = buildContentJson(record);
   const payload = sanitizePayloadForDatabase({
@@ -355,17 +385,16 @@ export async function saveInvitation(record: InvitationRecord): Promise<Invitati
   });
 
   if (isSupabaseConfigured) {
-    const { data, error } = await supabaseAdmin
-      .from("invitations")
-      .insert(payload)
-      .select()
-      .single();
-
-    if (error) {
+    try {
+      const data = await runInvitationWriteWithFallback(
+        (p) => supabaseAdmin.from("invitations").insert(p).select().single(),
+        payload
+      );
+      return mergeRecordContent(data) || data;
+    } catch (error) {
       console.error("Supabase error saving invitation:", error);
       throw error;
     }
-    return data;
   } else {
     const db = readJsonFile<Record<string, InvitationRecord>>(MOCK_INVITATIONS_PATH, {});
     const newRecord: InvitationRecord = {
@@ -501,18 +530,16 @@ export async function updateInvitation(
   });
 
   if (isSupabaseConfigured) {
-    const { data, error } = await supabaseAdmin
-      .from("invitations")
-      .update(updatePayload)
-      .eq("slug", slug)
-      .select()
-      .single();
-
-    if (error) {
+    try {
+      const data = await runInvitationWriteWithFallback(
+        (p) => supabaseAdmin.from("invitations").update(p).eq("slug", slug).select().single(),
+        updatePayload
+      );
+      return mergeRecordContent(data) || data;
+    } catch (error) {
       console.error(`Supabase error updating invitation with slug "${slug}":`, error);
       throw error;
     }
-    return data;
   } else {
     const db = readJsonFile<Record<string, InvitationRecord>>(MOCK_INVITATIONS_PATH, {});
     if (!db[slug]) {
@@ -542,17 +569,16 @@ export async function upsertInvitation(record: InvitationRecord): Promise<Invita
   });
 
   if (isSupabaseConfigured) {
-    const { data, error } = await supabaseAdmin
-      .from("invitations")
-      .upsert(payload, { onConflict: "slug" })
-      .select()
-      .single();
-
-    if (error) {
+    try {
+      const data = await runInvitationWriteWithFallback(
+        (p) => supabaseAdmin.from("invitations").upsert(p, { onConflict: "slug" }).select().single(),
+        payload
+      );
+      return mergeRecordContent(data) || data;
+    } catch (error) {
       console.error("Supabase error upserting invitation:", error);
       throw error;
     }
-    return data;
   } else {
     const db = readJsonFile<Record<string, InvitationRecord>>(MOCK_INVITATIONS_PATH, {});
     const existing = db[record.slug] || {};
@@ -921,9 +947,36 @@ export async function getPaymentByProviderPaymentId(paymentId: string): Promise<
 // 4. RSVPS & GUEST WISHES (STORED DIRECTLY IN RSVPS TABLE)
 // =====================================================================================
 
+function normalizeRsvpRecord(row: any): RsvpRecord {
+  const attendanceStatus: "attending" | "not_attending" | "undecided" =
+    row.attendance_status === "attending" || row.attendance_status === "not_attending" || row.attendance_status === "undecided"
+      ? row.attendance_status
+      : row.attendance === "no"
+      ? "not_attending"
+      : row.attendance === "yes"
+      ? "attending"
+      : "attending";
+  const guestName = row.guest_name || row.name || "Guest";
+  const wishes = row.wishes ?? row.message ?? undefined;
+  const contact = row.guest_contact ?? row.phone ?? row.email ?? undefined;
+  return {
+    ...row,
+    guest_name: guestName,
+    name: guestName,
+    guest_contact: contact,
+    phone: contact,
+    attendance_status: attendanceStatus,
+    attendance: attendanceStatus === "not_attending" ? "no" : "yes",
+    guest_count: Math.max(1, Number(row.guest_count) || 1),
+    wishes,
+    message: wishes,
+  };
+}
+
 export async function saveRsvp(record: RsvpRecord): Promise<RsvpRecord> {
   const guestName = (record.guest_name || record.name || "Guest").trim();
   const attendanceStatus = record.attendance_status || (record.attendance === "no" ? "not_attending" : "attending");
+  const legacyAttendance = attendanceStatus === "not_attending" ? "no" : "yes";
   const rawContact = record.guest_contact || record.phone || record.email || "";
   const guestContact = rawContact.trim();
   const wishesMessage = (record.wishes || record.message || "").trim();
@@ -942,68 +995,43 @@ export async function saveRsvp(record: RsvpRecord): Promise<RsvpRecord> {
   const normalizedContact = normalizeContact(guestContact);
 
   if (isSupabaseConfigured) {
-    // 1. Identify existing RSVP record strictly by explicit ID, verified contact, or device session token (NEVER by name alone)
-    let existingId: string | null = null;
+    // 1. Identify existing RSVP record safely using select("*") (resilient to missing legacy/new columns)
+    let existingId: string | null = explicitId || null;
 
-    if (explicitId) {
-      existingId = explicitId;
-    } else if (normalizedContact && normalizedContact.length >= 7) {
-      const { data: contactMatches } = await supabaseAdmin
-        .from("rsvps")
-        .select("id, guest_contact")
-        .eq("invitation_slug", record.invitation_slug)
-        .limit(20);
+    if (!existingId && ((normalizedContact && normalizedContact.length >= 7) || rsvpToken)) {
+      try {
+        const { data: existingRows } = await supabaseAdmin
+          .from("rsvps")
+          .select("*")
+          .eq("invitation_slug", record.invitation_slug)
+          .limit(100);
 
-      const match = (contactMatches || []).find(
-        (r) => normalizeContact(r.guest_contact) === normalizedContact
-      );
-      if (match) existingId = match.id;
-    }
-
-    if (!existingId && rsvpToken) {
-      const { data: tokenMatches } = await supabaseAdmin
-        .from("rsvps")
-        .select("id")
-        .eq("invitation_slug", record.invitation_slug)
-        .eq("rsvp_token", rsvpToken)
-        .limit(1);
-
-      if (tokenMatches && tokenMatches.length > 0) {
-        existingId = tokenMatches[0].id;
+        if (existingRows && existingRows.length > 0) {
+          if (normalizedContact && normalizedContact.length >= 7) {
+            const matchByContact = existingRows.find(
+              (r: any) => normalizeContact(r.guest_contact || r.phone || r.email) === normalizedContact
+            );
+            if (matchByContact) existingId = matchByContact.id;
+          }
+          if (!existingId && rsvpToken) {
+            const matchByToken = existingRows.find((r: any) => r.rsvp_token && r.rsvp_token === rsvpToken);
+            if (matchByToken) existingId = matchByToken.id;
+          }
+        }
+      } catch (lookupErr) {
+        console.warn("RSVP existing-record lookup skipped:", lookupErr);
       }
     }
 
-    // 2. If existing submission found, atomically update it
-    if (existingId) {
-      const { data: updated, error: updateError } = await supabaseAdmin
-        .from("rsvps")
-        .update({
-          guest_name: guestName,
-          guest_contact: guestContact || null,
-          attendance_status: attendanceStatus,
-          guest_count: record.guest_count || 1,
-          wishes: wishesMessage || null,
-          message: wishesMessage || null,
-          dietary_preferences: record.dietary_preferences || null,
-          rsvp_token: rsvpToken || null,
-          ip_address: record.ip_address || null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", existingId)
-        .select()
-        .single();
-
-      if (!updateError && updated) {
-        return updated;
-      }
-    }
-
-    // 3. Otherwise, insert a fresh unique guest RSVP record
-    const { data, error } = await supabaseAdmin
-      .from("rsvps")
-      .insert({
-        invitation_id: record.invitation_id || null,
-        invitation_slug: record.invitation_slug,
+    const executeWriteWithSchemaFallback = async (mode: "insert" | "update", targetId?: string) => {
+      const stripped = new Set<string>();
+      const payload: Record<string, any> = {
+        ...(mode === "insert"
+          ? {
+              invitation_id: record.invitation_id || null,
+              invitation_slug: record.invitation_slug,
+            }
+          : {}),
         guest_name: guestName,
         guest_contact: guestContact || null,
         attendance_status: attendanceStatus,
@@ -1013,16 +1041,68 @@ export async function saveRsvp(record: RsvpRecord): Promise<RsvpRecord> {
         dietary_preferences: record.dietary_preferences || null,
         rsvp_token: rsvpToken || null,
         ip_address: record.ip_address || null,
-      })
-      .select()
-      .single();
+        ...(mode === "update" ? { updated_at: new Date().toISOString() } : {}),
+      };
 
-    if (error) {
+      let lastError: any = null;
+      for (let attempt = 0; attempt < 14; attempt++) {
+        const query =
+          mode === "update" && targetId
+            ? supabaseAdmin.from("rsvps").update(payload).eq("id", targetId).select().single()
+            : supabaseAdmin.from("rsvps").insert(payload).select().single();
+
+        const { data, error } = await query;
+        if (!error && data) {
+          return normalizeRsvpRecord(data);
+        }
+
+        lastError = error;
+        const missingCol = extractMissingColumn(error);
+        if (!missingCol) {
+          throw error;
+        }
+
+        stripped.add(missingCol);
+        delete payload[missingCol];
+
+        // Remap modern column names to legacy column aliases (or vice versa) if the alias has not been stripped
+        if (missingCol === "guest_name" && !stripped.has("name")) {
+          payload.name = guestName;
+        } else if (missingCol === "name" && !stripped.has("guest_name")) {
+          payload.guest_name = guestName;
+        } else if (missingCol === "guest_contact" && !stripped.has("phone")) {
+          payload.phone = guestContact || null;
+        } else if (missingCol === "phone" && !stripped.has("guest_contact")) {
+          payload.guest_contact = guestContact || null;
+        } else if (missingCol === "attendance_status" && !stripped.has("attendance")) {
+          payload.attendance = legacyAttendance;
+        } else if (missingCol === "attendance" && !stripped.has("attendance_status")) {
+          payload.attendance_status = attendanceStatus;
+        } else if (missingCol === "wishes" && !stripped.has("message")) {
+          payload.message = wishesMessage || null;
+        } else if (missingCol === "message" && !stripped.has("wishes")) {
+          payload.wishes = wishesMessage || null;
+        }
+      }
+      throw lastError || new Error("Failed to save RSVP due to schema mismatch.");
+    };
+
+    // 2. If existing submission found, atomically update it (falling back to insert if update fails)
+    if (existingId) {
+      try {
+        return await executeWriteWithSchemaFallback("update", existingId);
+      } catch (updateErr) {
+        console.warn("RSVP update failed, attempting fresh insert:", updateErr);
+      }
+    }
+
+    // 3. Insert a fresh unique guest RSVP record
+    try {
+      return await executeWriteWithSchemaFallback("insert");
+    } catch (error) {
       console.error("Supabase error saving RSVP:", error);
       throw error;
     }
-
-    return data;
   } else {
     const rsvps = readJsonFile<RsvpRecord[]>(MOCK_RSVPS_PATH, []);
     
@@ -1114,14 +1194,26 @@ export async function getRsvpsByInvitationSlug(
       query = query.eq("invitation_slug", invSlug);
     }
 
-    const { data, error } = await query;
+    let { data, error } = await query;
+
+    if (error && extractMissingColumn(error) === "invitation_id") {
+      const retry = await supabaseAdmin
+        .from("rsvps")
+        .select("*")
+        .eq("invitation_slug", invSlug)
+        .order("created_at", { ascending: false });
+      data = retry.data;
+      error = retry.error;
+    }
 
     if (error) {
       console.error(`Supabase error fetching RSVPs for "${invitationIdentifier}":`, error);
       const localRsvps = readJsonFile<RsvpRecord[]>(MOCK_RSVPS_PATH, []);
-      return localRsvps.filter((r) => r.invitation_slug === invSlug || (invId && r.invitation_id === invId));
+      return localRsvps
+        .filter((r) => r.invitation_slug === invSlug || (invId && r.invitation_id === invId))
+        .map(normalizeRsvpRecord);
     }
-    return data || [];
+    return (data || []).map(normalizeRsvpRecord);
   } else {
     const rsvps = readJsonFile<RsvpRecord[]>(MOCK_RSVPS_PATH, []);
     return rsvps
@@ -1168,23 +1260,41 @@ export async function deleteRsvp(id: string, requesterUserId?: string): Promise<
  */
 export async function getPublicWishes(
   invitationSlug: string
-): Promise<{ guest_name: string; message: string; created_at?: string }[]> {
+): Promise<{
+  id?: string;
+  guest_name: string;
+  name: string;
+  attendance: "yes" | "no";
+  attendance_status: "attending" | "not_attending" | "undecided";
+  wishes: string;
+  message: string;
+  created_at?: string;
+}[]> {
   if (isSupabaseConfigured) {
     const { data, error } = await supabaseAdmin
       .from("rsvps")
-      .select("guest_name, wishes, message, created_at")
+      .select("*")
       .eq("invitation_slug", invitationSlug)
       .order("created_at", { ascending: false })
       .limit(50);
 
     if (!error && data) {
       return data
-        .filter((r) => (r.wishes && r.wishes.trim()) || (r.message && r.message.trim()))
-        .map((r) => ({
-          guest_name: r.guest_name,
-          message: (r.wishes || r.message || "").trim(),
-          created_at: r.created_at,
-        }));
+        .filter((r: any) => (r.wishes && String(r.wishes).trim()) || (r.message && String(r.message).trim()))
+        .map((r: any) => {
+          const norm = normalizeRsvpRecord(r);
+          const msg = (norm.wishes || norm.message || "").trim();
+          return {
+            id: norm.id,
+            guest_name: norm.guest_name || "Guest",
+            name: norm.guest_name || "Guest",
+            attendance: norm.attendance_status === "not_attending" ? "no" : "yes",
+            attendance_status: norm.attendance_status || "attending",
+            wishes: msg,
+            message: msg,
+            created_at: norm.created_at,
+          };
+        });
     }
   }
 
@@ -1192,11 +1302,20 @@ export async function getPublicWishes(
   const rsvps = readJsonFile<RsvpRecord[]>(MOCK_RSVPS_PATH, []);
   return rsvps
     .filter((r) => r.invitation_slug === invitationSlug && ((r.wishes && r.wishes.trim()) || (r.message && r.message.trim())))
-    .map((r) => ({
-      guest_name: r.guest_name || r.name || "Guest",
-      message: ((r.wishes || r.message) as string).trim(),
-      created_at: r.created_at,
-    }));
+    .map((r) => {
+      const norm = normalizeRsvpRecord(r);
+      const msg = (norm.wishes || norm.message || "").trim();
+      return {
+        id: norm.id,
+        guest_name: norm.guest_name || "Guest",
+        name: norm.guest_name || "Guest",
+        attendance: norm.attendance_status === "not_attending" ? "no" : "yes",
+        attendance_status: norm.attendance_status || "attending",
+        wishes: msg,
+        message: msg,
+        created_at: norm.created_at,
+      };
+    });
 }
 
 // =====================================================================================

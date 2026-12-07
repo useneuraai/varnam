@@ -280,20 +280,20 @@ export default function TempleInvitationTemplate({
     };
   }, [scrollProgress, namesTranslateY]);
 
-  // Gallery photos: show Figma artwork by default unless user customized slideshow_images in Editor
+  // Gallery photos: show custom artwork by default unless user customized slideshow_images in Editor
   const galleryPhotos = useMemo(() => {
     const raw = (data.slideshow_images || "").trim();
-    const isGenericStockDefault =
+    const isLegacyStockDefault =
       !raw ||
-      raw.includes("photo-1583939003579-730e3918a45a") ||
-      raw.includes("photo-1519741497674-611481863552");
+      raw ===
+        "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&q=80&w=900";
 
-    if (isGenericStockDefault) {
+    if (isLegacyStockDefault) {
       return DEFAULT_GALLERY_IMAGES;
     }
 
     const customUrls = raw
-      .split(",")
+      .split(/,(?=\s*(?:https?:|data:|\/))/i)
       .map((u) => u.trim())
       .filter(Boolean);
 
@@ -315,8 +315,13 @@ export default function TempleInvitationTemplate({
 
   const handleRsvpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!rsvpName.trim()) {
+    const cleanName = rsvpName.trim();
+    if (!cleanName) {
       setRsvpError("Please enter your full name.");
+      return;
+    }
+    if (cleanName.length < 2) {
+      setRsvpError("Please enter at least 2 characters for your name.");
       return;
     }
     setRsvpError(null);
@@ -328,11 +333,18 @@ export default function TempleInvitationTemplate({
 
     setIsSubmittingRsvp(true);
     try {
-      const storageKey = `varnam_rsvp_token_${data.slug}`;
-      let token = typeof window !== "undefined" ? localStorage.getItem(storageKey) : null;
-      if (!token && typeof window !== "undefined") {
-        token = `tok_${Math.random().toString(36).substring(2, 10)}_${Date.now()}`;
-        localStorage.setItem(storageKey, token);
+      let token = "";
+      if (typeof window !== "undefined") {
+        try {
+          const storageKey = `varnam_rsvp_token_${data.slug}`;
+          token = localStorage.getItem(storageKey) || "";
+          if (!token) {
+            token = `tok_${Math.random().toString(36).substring(2, 10)}_${Date.now()}`;
+            localStorage.setItem(storageKey, token);
+          }
+        } catch {
+          token = `tok_${Math.random().toString(36).substring(2, 10)}_${Date.now()}`;
+        }
       }
 
       const res = await fetch("/api/rsvps", {
@@ -340,7 +352,8 @@ export default function TempleInvitationTemplate({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           invitationSlug: data.slug,
-          name: rsvpName.trim(),
+          name: cleanName,
+          guest_name: cleanName,
           attendance,
           guestCount: attendance === "yes" ? guestCount : 1,
           wishes: rsvpWishes.trim(),

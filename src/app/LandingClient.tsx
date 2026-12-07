@@ -243,47 +243,6 @@ export default function LandingClient() {
               </p>
               <div className="h-[2px] w-12 bg-gold-500 mx-auto mt-3.5 sm:mt-4 rounded-full" />
             </div>
-
-            {/* Benefits: 2 columns on mobile, 4 columns on large screens */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-              {[
-                {
-                  icon: <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-[#916710]" strokeWidth={1.75} />,
-                  title: "Made Personal",
-                  desc: "Your wedding, your way."
-                },
-                {
-                  icon: <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#916710]" strokeWidth={1.75} />,
-                  title: "Beautiful by Design",
-                  desc: "Thoughtfully crafted Indian wedding templates."
-                },
-                {
-                  icon: <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#916710]" strokeWidth={1.75} />,
-                  title: "Easy to Share",
-                  desc: "One link, ready for WhatsApp."
-                },
-                {
-                  icon: <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-[#916710]" strokeWidth={1.75} />,
-                  title: "One-Time Payment",
-                  desc: "Pay once. No recurring subscriptions."
-                }
-              ].map((benefit, idx) => (
-                <div
-                  key={idx}
-                  className="bg-[#fdfcf9] border border-[#eed57c]/35 rounded-2xl p-4 sm:p-6 flex flex-col items-center text-center transition-all duration-300 hover:border-[#eed57c]/70 hover:bg-[#fffdf7] hover:shadow-[0_8px_24px_rgba(212,163,37,0.06)]"
-                >
-                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#fbf5ea] border border-[#eed57c]/40 flex items-center justify-center mb-3 sm:mb-3.5 shrink-0">
-                    {benefit.icon}
-                  </div>
-                  <h3 className="text-[13px] sm:text-base font-bold font-serif text-zinc-900 tracking-tight">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-xs md:text-[13px] text-zinc-600 font-normal leading-snug">
-                    {benefit.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 

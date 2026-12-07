@@ -652,7 +652,9 @@ export const getDefaultTemplateData = (slug: string): TemplateData => {
   defaultData["wedding_events"] = "";
   defaultData["gmap_coordinates"] = "";
   defaultData["slideshow_images"] =
-    "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&q=80&w=900";
+    template.category?.toLowerCase() === "premium" || template.slug === "temple-invitation"
+      ? ""
+      : "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=900, https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&q=80&w=900";
 
   return defaultData as unknown as TemplateData;
 };

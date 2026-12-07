@@ -252,8 +252,12 @@ create table if not exists public.rsvps (
 );
 
 -- Ensure all columns exist
+alter table public.rsvps add column if not exists invitation_id uuid references public.invitations(id) on delete cascade;
+alter table public.rsvps add column if not exists invitation_slug varchar;
+alter table public.rsvps add column if not exists guest_name varchar;
 alter table public.rsvps add column if not exists guest_contact varchar;
 alter table public.rsvps add column if not exists attendance_status varchar not null default 'attending';
+alter table public.rsvps add column if not exists guest_count integer not null default 1;
 alter table public.rsvps add column if not exists wishes text;
 alter table public.rsvps add column if not exists message text;
 alter table public.rsvps add column if not exists dietary_preferences text;

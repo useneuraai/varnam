@@ -93,7 +93,6 @@ export default function LandingClient() {
             <nav className="hidden md:flex items-center gap-10 text-xs tracking-widest text-zinc-600 font-bold uppercase">
               <Link href="/templates" className="py-2.5 hover:text-zinc-950 transition-colors">TEMPLATES</Link>
               <a href="#how-it-works" className="py-2.5 hover:text-zinc-950 transition-colors">HOW IT WORKS</a>
-              <a href="#why-choose" className="py-2.5 hover:text-zinc-950 transition-colors">WHY VARNAM</a>
               <a href="#faq" className="py-2.5 hover:text-zinc-950 transition-colors">FAQ</a>
             </nav>
 
@@ -148,13 +147,6 @@ export default function LandingClient() {
                 HOW IT WORKS
               </a>
               <a
-                href="#why-choose"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-sm font-bold tracking-wider text-zinc-800 py-2 border-b border-zinc-50"
-              >
-                WHY VARNAM
-              </a>
-              <a
                 href="#faq"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-sm font-bold tracking-wider text-zinc-800 py-2 border-b border-zinc-50"
@@ -196,14 +188,14 @@ export default function LandingClient() {
           <div className="max-w-4xl mx-auto flex flex-col items-center relative z-10 select-text">
 
             {/* Thick Hero Title */}
-            <h1 className="font-serif text-3xl min-[420px]:text-[2.1rem] sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] text-zinc-900 font-bold tracking-tight leading-[1.15] text-center max-w-4xl">
+            <h1 className="font-serif text-3xl min-[420px]:text-[2.1rem] sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] text-black-500 font-bold tracking-tight leading-[1.15] text-center max-w-4xl">
               Your Wedding Deserves
               <br className="hidden sm:inline" />{" "}
               A Beautiful Invitation.
             </h1>
 
             {/* Thick Subtitle */}
-            <p className="text-zinc-700 text-xs sm:text-sm md:text-base font-semibold max-w-xl sm:max-w-2xl mx-auto text-center mt-2.5 sm:mt-3 mb-5 sm:mb-6 leading-relaxed">
+            <p className="text-black-400 text-xs sm:text-sm md:text-base font-semibold max-w-xl sm:max-w-2xl mx-auto text-center mt-2.5 sm:mt-3 mb-5 sm:mb-6 leading-relaxed">
               Explore premium wedding invitation websites, personalise your favourite design in minutes, and share your special announcement with everyone you love.
             </p>
 
@@ -225,26 +217,6 @@ export default function LandingClient() {
           </div>
         </section>
 
-
-
-        {/* Why Choose Varnam */}
-        <section id="why-choose" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 relative bg-white border-t border-zinc-150 scroll-mt-20">
-          <div className="max-w-6xl mx-auto">
-            {/* Header */}
-            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-              <p className="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#916710] uppercase">
-                WHY VARNAM
-              </p>
-              <h2 className="mt-2.5 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-900 font-serif leading-tight">
-                A beautiful beginning, made simple.
-              </h2>
-              <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-base text-zinc-600 font-normal leading-relaxed max-w-lg mx-auto">
-                Everything you need to invite your favourite people to your special day.
-              </p>
-              <div className="h-[2px] w-12 bg-gold-500 mx-auto mt-3.5 sm:mt-4 rounded-full" />
-            </div>
-          </div>
-        </section>
 
         {/* Featured Templates Gallery */}
         <section className="py-14 sm:py-24 px-4 sm:px-6 bg-[#fafaf9] border-t border-zinc-150 relative z-10">
